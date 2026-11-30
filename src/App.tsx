@@ -4,12 +4,13 @@ import type { AnalysisResult, OutlineNode } from './core/types'
 import { roleLabel, t, LOCALES, type Locale, type MessageKey } from './i18n/messages'
 import { getPalette, PALETTES } from './palette/palettes'
 import { CodeView } from './ui/CodeView'
+import { capFindings, FindingsPanel, type SeverityFilter } from './ui/FindingsPanel'
 import { OutlinePanel } from './ui/OutlinePanel'
 import { analyzeInWorker } from './worker/client'
 
 type Status = 'empty' | 'analysing' | 'ready' | 'error'
 
-/** How far above the place an outline entry names the output stops. */
+/** How far above the place an entry names the output stops. */
 const SCROLL_MARGIN = 4
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
   const [result, setResult] = useState<AnalysisResult | null>(null)
   const [status, setStatus] = useState<Status>('empty')
   const [error, setError] = useState<string | null>(null)
+  const [severity, setSeverity] = useState<SeverityFilter>('all')
   const requestId = useRef(0)
   const codeViewRef = useRef<HTMLPreElement>(null)
 
@@ -70,9 +72,15 @@ export default function App() {
 
   const stats = result?.stats
 
-  // The outline points at offsets in the source. The code view writes an
-  // anchor at each of them, so picking an entry is a matter of finding that
-  // anchor and scrolling to it.
+  // The outline and the findings point at offsets in the source. The code view
+  // writes an anchor at each of them, so picking an entry is a matter of
+  // finding that anchor and scrolling to it.
+  const findings = useMemo(() => {
+    const all = result?.findings ?? []
+    const matching = severity === 'all' ? all : all.filter((one) => one.severity === severity)
+    return capFindings(matching)
+  }, [result, severity])
+
   const anchors = useMemo(() => {
     const offsets = new Set<number>()
     const collect = (nodes: readonly OutlineNode[]): void => {
@@ -82,13 +90,18 @@ export default function App() {
       }
     }
     collect(result?.outline ?? [])
+    // Only the findings the list shows need an anchor: the others cannot be
+    // picked, and an anchor for each of them would be a lot of markup.
+    for (const finding of findings.shown) {
+      offsets.add(finding.start)
+    }
     return [...offsets].sort((left, right) => left - right)
-  }, [result])
+  }, [result, findings])
 
-  const scrollToEntry = useCallback((node: OutlineNode) => {
+  const scrollToOffset = useCallback((offset: number) => {
     const view = codeViewRef.current
     if (view === null) return
-    const anchor = view.querySelector<HTMLElement>(`.outline-anchor[data-start="${node.start}"]`)
+    const anchor = view.querySelector<HTMLElement>(`.code-anchor[data-start="${offset}"]`)
     if (anchor === null) return
     // The anchor sits at the top of its line, so the distance between the two
     // boxes is where that line is in the output. The margin keeps the line
@@ -172,17 +185,31 @@ export default function App() {
             {error !== null && status === 'error' && <span className="error-detail">{error}</span>}
           </div>
           {result && (
-            <div className="output-body">
-              <OutlinePanel outline={result.outline} locale={locale} onSelect={scrollToEntry} />
-              <CodeView
-                source={source}
-                segments={result.segments}
-                anchors={anchors}
-                palette={palette}
+            <>
+              <div className="output-body">
+                <OutlinePanel
+                  outline={result.outline}
+                  locale={locale}
+                  onSelect={(node) => scrollToOffset(node.start)}
+                />
+                <CodeView
+                  source={source}
+                  segments={result.segments}
+                  anchors={anchors}
+                  palette={palette}
+                  locale={locale}
+                  ref={codeViewRef}
+                />
+              </div>
+              <FindingsPanel
+                findings={findings.shown}
+                counts={findings.counts}
+                severity={severity}
                 locale={locale}
-                ref={codeViewRef}
+                onSeverityChange={setSeverity}
+                onSelect={(finding) => scrollToOffset(finding.start)}
               />
-            </div>
+            </>
           )}
         </section>
       </main>

@@ -23,22 +23,45 @@
 export type LineIndex = {
   /** The 1-based number of the line an offset falls on. */
   lineAt(offset: number): number
+  /** How many lines the source has. */
+  lineCount(): number
+  /** The offset a line starts at. */
+  lineStart(line: number): number
+  /**
+   * How many characters a line holds.
+   *
+   * The line terminator is not part of the line, and a carriage return before
+   * a line feed belongs to the terminator rather than to the line: a line
+   * read from a file and a line read from a string are the same line.
+   */
+  lineLength(line: number): number
 }
 
 /** The character code of a line feed. */
 const LINE_FEED = 10
 
+/** The character code of a carriage return. */
+const CARRIAGE_RETURN = 13
+
 /**
  * Build the index for a source.
  *
- * One pass over the source, recording where each line starts. Every lookup
- * after that is a binary search.
+ * One pass over the source, recording where each line starts and how long it
+ * is. Every lookup after that is a binary search.
  */
 export function buildLineIndex(source: string): LineIndex {
   const starts: number[] = [0]
+  const lengths: number[] = []
+  let start = 0
   for (let offset = 0; offset < source.length; offset += 1) {
-    if (source.charCodeAt(offset) === LINE_FEED) starts.push(offset + 1)
+    if (source.charCodeAt(offset) !== LINE_FEED) continue
+    let end = offset
+    if (end > start && source.charCodeAt(end - 1) === CARRIAGE_RETURN) end -= 1
+    lengths.push(end - start)
+    start = offset + 1
+    starts.push(start)
   }
+  lengths.push(source.length - start)
   const lineCount = starts.length
 
   /**
@@ -60,5 +83,8 @@ export function buildLineIndex(source: string): LineIndex {
 
   return {
     lineAt: (offset: number) => indexOf(offset) + 1,
+    lineCount: () => lineCount,
+    lineStart: (line: number) => starts[line - 1]!,
+    lineLength: (line: number) => lengths[line - 1]!,
   }
 }

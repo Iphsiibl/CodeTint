@@ -58,7 +58,7 @@ function OutlineList({
               <span className="outline-name">{node.name}</span>
             </span>
             <span className="outline-meta">
-              {tWith(locale, 'outline.line', { line: node.line })}
+              {tWith(locale, 'line.label', { line: node.line })}
               {' · '}
               {node.lineCount === 1
                 ? t(locale, 'outline.oneLine')

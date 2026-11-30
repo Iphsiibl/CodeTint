@@ -135,6 +135,81 @@ export type OutlineNode = {
 }
 
 /**
+ * The rules that find problems in the Source.
+ *
+ * Each rule is one check that detects one class of smell. The nine rules
+ * below are the ones the spec publishes, with the thresholds it measured: the
+ * thresholds the first draft used were noise, and were moved.
+ */
+export const FINDING_RULES = [
+  'deep-nesting',
+  'long-line',
+  'long-function',
+  'long-parameter-list',
+  'loose-equality',
+  'console-statement',
+  'todo-comment',
+  'empty-catch',
+  'var-declaration',
+] as const
+
+export type FindingRule = (typeof FINDING_RULES)[number]
+
+/**
+ * How serious a finding is.
+ *
+ * The tiering is the spec's: `concern` fires on under 2 % of files and is
+ * near-always a real problem, `warning` fires on under 15 % of files and is
+ * actionable, and `info` is advice, or style only, or fires on a large share
+ * of files.
+ */
+export const FINDING_SEVERITIES = ['info', 'warning', 'concern'] as const
+
+export type FindingSeverity = (typeof FINDING_SEVERITIES)[number]
+
+/**
+ * Whether a rule finds a smell or a marker.
+ *
+ * A marker is a note the author left for themselves - a TODO, a FIXME, a
+ * HACK. It is reported apart from the smells, so that it cannot dilute their
+ * trip rate.
+ */
+export const FINDING_KINDS = ['smell', 'marker'] as const
+
+export type FindingKind = (typeof FINDING_KINDS)[number]
+
+/** What a rule measured. */
+export type FindingFacts = {
+  /** The value the rule found: a depth, a line length, a count. */
+  actual?: number
+  /** The limit the rule compares that value against. */
+  limit?: number
+}
+
+/**
+ * One detected problem.
+ *
+ * A finding carries the rule that found it, how serious that rule is, what
+ * the rule measured, and the span of the Source it points at.
+ */
+export type Finding = {
+  /** The rule that found it. */
+  rule: FindingRule
+  /** How serious the rule is. */
+  severity: FindingSeverity
+  /** Whether the rule finds a smell or a marker. */
+  kind: FindingKind
+  /** What the rule measured. */
+  facts: FindingFacts
+  /** Start offset in UTF-16 code units. */
+  start: number
+  /** End offset in UTF-16 code units, exclusive. */
+  end: number
+  /** The 1-based line the finding sits on. */
+  line: number
+}
+
+/**
  * The output of one analysis.
  *
  * The glossary's `AnalysisResult` is the complete output of one analysis:
@@ -150,6 +225,8 @@ export type AnalysisResult = {
   segments: Segment[]
   /** The skeleton of the Source: what it defines, and what that contains. */
   outline: OutlineNode[]
+  /** The problems the Source shows: the smells, and the markers. */
+  findings: Finding[]
   /** What the analysis measured: coverage, leaf counts, role counts. */
   stats: AnalysisStats
   /** True when the syntax tree contains an error node. */

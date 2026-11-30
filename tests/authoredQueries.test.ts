@@ -2,18 +2,9 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ruleFor } from '../src/core/roles'
+import { captureNames } from './helpers/queryCaptures'
 
 const AUTHORED_QUERY = join(__dirname, '..', 'src', 'core', 'queries', 'authored', 'typescript.scm')
-
-/** Every capture name the authored query file uses. */
-function captureNames(source: string): string[] {
-  const names = new Set<string>()
-  for (const match of source.matchAll(/@([A-Za-z_][\w.]*)/g)) {
-    const name = match[1]
-    if (name) names.add(name)
-  }
-  return [...names].sort()
-}
 
 describe('the authored query file', () => {
   it('uses only capture names the role table knows', () => {

@@ -5,7 +5,13 @@
  * translated without touching a component. Keys are dotted names of what the
  * string is, not of where it appears.
  */
-import type { OutlineKind, SemanticRole } from '../core/types'
+import type {
+  FindingFacts,
+  FindingRule,
+  FindingSeverity,
+  OutlineKind,
+  SemanticRole,
+} from '../core/types'
 
 export const LOCALES = ['en', 'zh'] as const
 export type Locale = (typeof LOCALES)[number]
@@ -23,9 +29,9 @@ export const MESSAGES = {
     'output.codeView': 'Tinted source',
     'outline.label': 'Outline',
     'outline.empty': 'Nothing is defined here yet.',
-    'outline.line': 'Line {line}',
     'outline.lines': '{count} lines',
     'outline.oneLine': '1 line',
+    'line.label': 'Line {line}',
     'outline.kind.import': 'import',
     'outline.kind.export': 'export',
     'outline.kind.function': 'function',
@@ -36,6 +42,42 @@ export const MESSAGES = {
     'outline.kind.enum': 'enum',
     'outline.kind.constant': 'const',
     'outline.kind.property': 'property',
+    'findings.label': 'Findings',
+    'findings.count': '{count} findings',
+    'findings.empty': 'Nothing to report here.',
+    'findings.showing': 'Showing {shown} of {total} findings.',
+    'findings.filter.label': 'Filter by severity',
+    'findings.filter.all': 'All',
+    'findings.smells': 'Smells',
+    'findings.markers': 'Markers',
+    'findings.severity.info': 'Info',
+    'findings.severity.warning': 'Warning',
+    'findings.severity.concern': 'Concern',
+    'finding.rule.deep-nesting': 'Deep nesting',
+    'finding.rule.long-line': 'Long line',
+    'finding.rule.long-function': 'Long function',
+    'finding.rule.long-parameter-list': 'Long parameter list',
+    'finding.rule.loose-equality': 'Loose equality',
+    'finding.rule.console-statement': 'Console statement',
+    'finding.rule.todo-comment': 'TODO marker',
+    'finding.rule.empty-catch': 'Empty catch',
+    'finding.rule.var-declaration': 'var declaration',
+    'finding.explain.deep-nesting':
+      'This decision sits {actual} levels deep, at the limit of {limit}.',
+    'finding.explain.long-line':
+      'This line is {actual} characters long, over the limit of {limit}.',
+    'finding.explain.long-function':
+      'This function is {actual} lines long, over the limit of {limit}.',
+    'finding.explain.long-parameter-list':
+      'This function takes {actual} parameters, over the limit of {limit}.',
+    'finding.explain.loose-equality':
+      'This comparison uses == or !=, which compares the values as text.',
+    'finding.explain.console-statement':
+      'This writes to the console, which is rarely wanted in code that ships.',
+    'finding.explain.todo-comment': 'This comment leaves a TODO, FIXME or HACK marker behind.',
+    'finding.explain.empty-catch': 'This catch handles nothing, so the error goes unnoticed.',
+    'finding.explain.var-declaration':
+      'This declares a var, whose scope is the whole function rather than a block.',
     'ui.language': 'Language',
     'stats.coverage': 'Byte coverage',
     'stats.segments': 'Segments',
@@ -82,9 +124,9 @@ export const MESSAGES = {
     'output.codeView': '着色后的源码',
     'outline.label': '结构大纲',
     'outline.empty': '这里还没有定义任何内容。',
-    'outline.line': '第 {line} 行',
     'outline.lines': '{count} 行',
     'outline.oneLine': '1 行',
+    'line.label': '第 {line} 行',
     'outline.kind.import': '导入',
     'outline.kind.export': '导出',
     'outline.kind.function': '函数',
@@ -95,6 +137,35 @@ export const MESSAGES = {
     'outline.kind.enum': '枚举',
     'outline.kind.constant': '常量',
     'outline.kind.property': '属性',
+    'findings.label': '问题清单',
+    'findings.count': '{count} 个问题',
+    'findings.empty': '这里没有问题。',
+    'findings.showing': '显示 {shown} 项，共 {total} 项。',
+    'findings.filter.label': '按严重程度筛选',
+    'findings.filter.all': '全部',
+    'findings.smells': '坏味道',
+    'findings.markers': '标记',
+    'findings.severity.info': '提示',
+    'findings.severity.warning': '警告',
+    'findings.severity.concern': '严重',
+    'finding.rule.deep-nesting': '嵌套过深',
+    'finding.rule.long-line': '行过长',
+    'finding.rule.long-function': '函数过长',
+    'finding.rule.long-parameter-list': '参数过多',
+    'finding.rule.loose-equality': '宽松相等',
+    'finding.rule.console-statement': '控制台输出',
+    'finding.rule.todo-comment': 'TODO 标记',
+    'finding.rule.empty-catch': '空的 catch',
+    'finding.rule.var-declaration': 'var 声明',
+    'finding.explain.deep-nesting': '这个判断已经嵌套了 {actual} 层，达到 {limit} 层的上限。',
+    'finding.explain.long-line': '这一行有 {actual} 个字符，超过了 {limit} 个的上限。',
+    'finding.explain.long-function': '这个函数有 {actual} 行，超过了 {limit} 行的上限。',
+    'finding.explain.long-parameter-list': '这个函数有 {actual} 个参数，超过了 {limit} 个的上限。',
+    'finding.explain.loose-equality': '这里用 == 或 != 比较，会把值按文本比较。',
+    'finding.explain.console-statement': '这里向控制台输出，发布的代码里通常不需要这样。',
+    'finding.explain.todo-comment': '这条注释留下了 TODO、FIXME 或 HACK 标记。',
+    'finding.explain.empty-catch': '这个 catch 什么也没处理，错误会被悄悄吞掉。',
+    'finding.explain.var-declaration': '这里用了 var，它的作用域是整个函数，而不是一个代码块。',
     'ui.language': '语言',
     'stats.coverage': '字节覆盖率',
     'stats.segments': '片段数',
@@ -165,4 +236,28 @@ export function roleLabel(locale: Locale, role: SemanticRole): string {
 /** The catalogue name of an outline kind. */
 export function outlineKindLabel(locale: Locale, kind: OutlineKind): string {
   return t(locale, `outline.kind.${kind}` as MessageKey)
+}
+
+/** The catalogue name of a finding rule. */
+export function findingRuleLabel(locale: Locale, rule: FindingRule): string {
+  return t(locale, `finding.rule.${rule}` as MessageKey)
+}
+
+/** The catalogue name of a severity. */
+export function findingSeverityLabel(locale: Locale, severity: FindingSeverity): string {
+  return t(locale, `findings.severity.${severity}` as MessageKey)
+}
+
+/**
+ * The sentence that explains a finding.
+ *
+ * The facts a rule measured fill the placeholders of the sentence, so the
+ * explanation says what was found rather than only what kind of thing it was.
+ * A rule that measures nothing has no placeholders to fill.
+ */
+export function findingExplanation(locale: Locale, rule: FindingRule, facts: FindingFacts): string {
+  const values: Record<string, string | number> = {}
+  if (facts.actual !== undefined) values.actual = facts.actual
+  if (facts.limit !== undefined) values.limit = facts.limit
+  return tWith(locale, `finding.explain.${rule}` as MessageKey, values)
 }

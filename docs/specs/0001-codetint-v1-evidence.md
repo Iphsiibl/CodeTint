@@ -693,6 +693,28 @@ The implementation and the prototypes agree: the same sample gives the same 80.2
 
 The spec must name the sample behind each coverage figure, and must state that the byte coverage of real files is lower than the sample figure. The end-to-end test keeps the 80.24 % sample assertion; a corpus test guards the real-file figure at a floor of 73 %.
 
+### The findings slice (issue #4)
+
+**How it ran.** `npm test` — `tests/corpusFindings.test.ts` runs the shipped `analyze()` over every non-declaration `.ts` file of the TypeScript root of the corpus (600 files) and compares, per rule, the share of files the rule fired in against the counts the D6 prototype wrote down for that same root (`prototypes/out/d6-thresholds.json`, read by `tests/helpers/reference.ts`). `tests/findingSeverities.test.ts` checks each rule's severity against the prototype's severity and against the tiering the share of files implies. `tests/findings.test.ts` pins each rule on a fixture built for it, through the analysis seam only.
+
+The specification's own trip rates are over all four roots (1,882 files), which the product cannot measure yet — it analyses TypeScript only. The shipped test therefore answers to the prototype's counts for the TypeScript root, which are the same measurement over the subset the product ships. The two rates are not the same number and must not be quoted as one: a long line is in 71.17 % of the TypeScript files and in 33.74 % of the four-root corpus, because the roots hold different code. The published rates are pinned in `tests/corpusFindings.test.ts` against the artefact they came from, so the table in the specification and the artefact cannot drift apart; measuring them over the corpus needs the other three grammars (issue #6–#8).
+
+**Raw numbers** — files the rule fired in, over the 600 files of the TypeScript root:
+
+| rule | prototype (D6) | shipped implementation | verdict |
+|---|---|---|---|
+| `deep-nesting` | 111 | **111** | identical |
+| `long-line` | 427 | **427** | identical |
+| `long-function` | 184 | **184** | identical |
+| `long-parameter-list` | 70 | **70** | identical |
+| `loose-equality` | 0 | **0** | identical |
+| `console-statement` | 12 | **12** | identical |
+| `todo-comment` | 111 | **111** | identical |
+| `empty-catch` | 11 | **11** | identical |
+| `var-declaration` | 8 | **8** | identical |
+
+**Conclusion.** The shipped rules find exactly what the prototype found, file for file, over the whole TypeScript root — including the two that needed the detection method changed (`loose-equality` is read from the tree's operators, and `todo-comment` from the tree's comments, rather than from the text of the file; the marker word itself is matched as text, because no grammar has a node for a TODO) and the one the prototype had to correct (`deep-nesting`, where an `else if` belongs to its parent's level). The rates the specification publishes are the four-root rates, and they are pinned to the artefact rather than reproduced: the TypeScript root's own rates differ, and the other three roots stay to be measured when their grammars land (issue #6–#8).
+
 ---
 
 ## What changed in the spec

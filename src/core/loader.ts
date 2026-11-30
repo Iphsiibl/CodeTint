@@ -23,7 +23,9 @@ export type LoadedGrammar = {
   tintQuery: Query
   /** The outline rules: what finds the definition sites. */
   outlineQuery: Query
-  /** Which query predicates the compiled stack uses, and which it cannot honour. */
+  /** The finding rules: what finds the constructs the smell rules measure. */
+  findingQuery: Query
+  /** Which query predicates the compiled stacks use, and which they cannot honour. */
   predicateAudit: PredicateAudit
 }
 
@@ -92,11 +94,22 @@ async function loadGrammarUncached(id: LanguageId, options: LoadOptions): Promis
   )
   const outlineQuery = new Query(language, outlineSources.join('\n'))
 
-  // The audit says which predicates the compiled stack uses and which it
+  // The finding rules are a THIRD stack, compiled apart from the tint rules
+  // and from the outline rules: the tint paints leaf roles, the outline
+  // captures definition sites, and the findings capture the constructs the
+  // smell rules measure. The three are never merged.
+  const findingSources = await Promise.all(
+    spec.findingQueries.map(async (path) =>
+      rewriteQuery(await (await fetchAsset(path, options.assetBase)).text()),
+    ),
+  )
+  const findingQuery = new Query(language, findingSources.join('\n'))
+
+  // The audit says which predicates the compiled stacks use and which they
   // cannot honour. A predicate the binding ignores silently is a rule that
   // does not do what it says, so it is worth knowing about.
   const audit: PredicateAudit = { used: [], unsupported: [] }
-  for (const source of sources) {
+  for (const source of [...sources, ...outlineSources, ...findingSources]) {
     const fileAudit = auditPredicates(source)
     audit.used.push(...fileAudit.used)
     audit.unsupported.push(...fileAudit.unsupported)
@@ -110,6 +123,7 @@ async function loadGrammarUncached(id: LanguageId, options: LoadOptions): Promis
     language,
     tintQuery,
     outlineQuery,
+    findingQuery,
     predicateAudit: audit,
   }
   loaded.set(id, grammar)

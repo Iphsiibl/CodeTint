@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { OUTLINE_KINDS, SEMANTIC_ROLES } from '../src/core/types'
-import { LOCALES, MESSAGES, outlineKindLabel, roleLabel, t } from '../src/i18n/messages'
+import { FINDING_RULES, FINDING_SEVERITIES, OUTLINE_KINDS, SEMANTIC_ROLES } from '../src/core/types'
+import {
+  LOCALES,
+  MESSAGES,
+  findingExplanation,
+  findingRuleLabel,
+  findingSeverityLabel,
+  outlineKindLabel,
+  roleLabel,
+  t,
+} from '../src/i18n/messages'
 
 describe('the message catalogue', () => {
   it('has the same keys in every locale', () => {
@@ -31,6 +40,37 @@ describe('the message catalogue', () => {
     for (const locale of LOCALES) {
       for (const kind of OUTLINE_KINDS) {
         expect(outlineKindLabel(locale, kind).trim().length, `${locale}.${kind}`).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('labels every finding rule in every locale', () => {
+    for (const locale of LOCALES) {
+      for (const rule of FINDING_RULES) {
+        expect(findingRuleLabel(locale, rule).trim().length, `${locale}.${rule}`).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('labels every finding severity in every locale', () => {
+    for (const locale of LOCALES) {
+      for (const severity of FINDING_SEVERITIES) {
+        expect(
+          findingSeverityLabel(locale, severity).trim().length,
+          `${locale}.${severity}`,
+        ).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('explains every finding rule in every locale', () => {
+    // A finding without an explanation is a rule name and a line number, and
+    // says nothing about what is wrong.
+    for (const locale of LOCALES) {
+      for (const rule of FINDING_RULES) {
+        const explanation = findingExplanation(locale, rule, { actual: 4, limit: 4 })
+        expect(explanation.trim().length, `${locale}.${rule}`).toBeGreaterThan(0)
+        expect(explanation, `${locale}.${rule}`).not.toContain('{')
       }
     }
   })

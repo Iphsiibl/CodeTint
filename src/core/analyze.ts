@@ -19,6 +19,7 @@
 import { GRAMMARS, type LanguageId } from './grammarRegistry'
 import type { LoadedGrammar } from './loader'
 import { measureCoverage } from './coverage'
+import { buildFindings } from './findings'
 import { buildLineIndex } from './lineIndex'
 import { buildOutline } from './outline'
 import { paintTree, type PaintNode } from './roles'
@@ -66,6 +67,7 @@ export function analyze(
     language,
     segments,
     outline: buildOutline(tree.rootNode, grammar.outlineQuery, lines),
+    findings: buildFindings(tree.rootNode, grammar.findingQuery, lines),
     stats: { ...painted.stats, coverage: measureCoverage(source, segments) },
     rootHasError: tree.rootNode.hasError,
   }

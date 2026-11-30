@@ -5,6 +5,15 @@ import { OUTLINE_MODULE } from '../tests/fixtures/typescript-outline'
 import { nestedOutlineEntry, openApp, outlineEntry, paste } from './helpers'
 
 /**
+ * How many findings the panel renders.
+ *
+ * The number is written out here rather than imported, because the cap is a
+ * promise the product makes to the reader: a test that reads the limit from
+ * the code would pass whatever the code said.
+ */
+const FINDING_LIST_LIMIT = 100
+
+/**
  * The module the tests paste in. It is the same one the unit tests analyse,
  * so there is one definition of what the tool is expected to do.
  */
@@ -20,6 +29,47 @@ function bigSource(lines: number): string {
     out.push(`export const value${index} = compute(${index}, factor${index}) + offset${index}`)
   }
   return out.join('\n')
+}
+
+/**
+ * A file with a great many findings, one of each kind of severity.
+ *
+ * The console statements are a warning, the empty catch is a concern and the
+ * long line is advice, which is what the severity filter has to tell apart.
+ */
+function manyFindings(count: number): string {
+  const out: string[] = []
+  for (let index = 0; index < count; index += 1) {
+    out.push(`export const value${index} = console.log('value ${index}')`)
+  }
+  return out.join('\n')
+}
+
+/** One finding of each severity. */
+const MIXED_FINDINGS = [
+  'export function reports(): void {',
+  "  console.log('report')",
+  '}',
+  'export function swallows(): void {',
+  '  try {',
+  '    work()',
+  '  } catch (error) {',
+  '  }',
+  '}',
+  `export const long = "${'x'.repeat(100)}"`,
+].join('\n')
+
+/**
+ * A file whose only finding is at the very end, so that clicking it has to
+ * move the output.
+ */
+function findingAtTheEnd(): string {
+  return [
+    ...Array.from({ length: 400 }, (_, index) => `export const value${index} = ${index}`),
+    'export function reports(): void {',
+    "  console.log('report')",
+    '}',
+  ].join('\n')
 }
 
 test.describe('the tinted output', () => {
@@ -136,10 +186,97 @@ test.describe('the outline', () => {
     expect(await view.evaluate((node) => node.scrollTop), 'the output scrolled').toBeGreaterThan(0)
 
     // The place the entry names is on screen, not merely scrolled past.
-    const anchor = view.locator(`.outline-anchor[data-start="${start}"]`)
+    const anchor = view.locator(`.code-anchor[data-start="${start}"]`)
     const anchorBox = await anchor.boundingBox()
     const viewBox = await view.boundingBox()
     expect(anchorBox, 'the entry has an anchor in the output').not.toBeNull()
+    expect(anchorBox?.y).toBeGreaterThanOrEqual(viewBox?.y ?? 0)
+    expect(anchorBox?.y).toBeLessThan((viewBox?.y ?? 0) + (viewBox?.height ?? 0))
+  })
+})
+
+test.describe('the findings', () => {
+  test('lists what the rules found, and caps the list', async ({ page }) => {
+    await openApp(page)
+    await paste(page, manyFindings(300))
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    const panel = page.getByTestId('findings')
+    await expect(panel).toBeVisible()
+
+    // The list is capped: three hundred findings are too many to read.
+    const entries = page.locator('[data-testid="finding-entry"]')
+    await expect(entries).toHaveCount(FINDING_LIST_LIMIT)
+
+    // And it says so, rather than quietly showing a part of the truth.
+    const more = page.getByTestId('findings-more-smell')
+    await expect(more).toBeVisible()
+    await expect(more).toContainText('300')
+    await expect(page.getByTestId('findings-count')).toContainText('300')
+  })
+
+  test('names the rule, the severity and what was found', async ({ page }) => {
+    await openApp(page)
+    await paste(page, MIXED_FINDINGS)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    // Every finding says what it is: the rule that found it, how serious that
+    // rule is, and what was found.
+    const entries = page.locator('[data-testid="finding-entry"]')
+    await expect(entries).toHaveCount(3)
+    for (const entry of await entries.all()) {
+      await expect(entry.locator('.finding-rule')).not.toBeEmpty()
+      await expect(entry.locator('.finding-severity')).not.toBeEmpty()
+      await expect(entry.locator('.finding-explain')).not.toBeEmpty()
+    }
+  })
+
+  test('filters the findings by severity', async ({ page }) => {
+    await openApp(page)
+    await paste(page, MIXED_FINDINGS)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    const entries = page.locator('[data-testid="finding-entry"]')
+    await expect(entries).toHaveCount(3)
+
+    // A concern, a warning and an advice: one of each.
+    await page.locator('.findings-filter[data-severity="concern"]').click()
+    await expect(entries).toHaveCount(1)
+    await expect(entries.first()).toHaveAttribute('data-severity', 'concern')
+
+    await page.locator('.findings-filter[data-severity="warning"]').click()
+    await expect(entries).toHaveCount(1)
+    await expect(entries.first()).toHaveAttribute('data-severity', 'warning')
+
+    await page.locator('.findings-filter[data-severity="info"]').click()
+    await expect(entries).toHaveCount(1)
+    await expect(entries.first()).toHaveAttribute('data-severity', 'info')
+
+    await page.locator('.findings-filter[data-severity="all"]').click()
+    await expect(entries).toHaveCount(3)
+  })
+
+  test('scrolls to the place a finding names', async ({ page }) => {
+    await openApp(page)
+    await paste(page, findingAtTheEnd())
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    const entry = page.locator('[data-testid="finding-entry"]').first()
+    await expect(entry).toBeVisible()
+    const start = await entry.getAttribute('data-start')
+
+    const view = page.getByTestId('code-view')
+    expect(await view.evaluate((node) => node.scrollTop), 'the output starts at the top').toBe(0)
+
+    await entry.click()
+
+    expect(await view.evaluate((node) => node.scrollTop), 'the output scrolled').toBeGreaterThan(0)
+
+    // The place the finding names is on screen, not merely scrolled past.
+    const anchor = view.locator(`.code-anchor[data-start="${start}"]`)
+    const anchorBox = await anchor.boundingBox()
+    const viewBox = await view.boundingBox()
+    expect(anchorBox, 'the finding has an anchor in the output').not.toBeNull()
     expect(anchorBox?.y).toBeGreaterThanOrEqual(viewBox?.y ?? 0)
     expect(anchorBox?.y).toBeLessThan((viewBox?.y ?? 0) + (viewBox?.height ?? 0))
   })

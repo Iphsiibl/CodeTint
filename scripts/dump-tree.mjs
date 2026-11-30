@@ -22,7 +22,24 @@ const SAMPLES = [
   "import { epsilon } from 'mod'",
 ]
 
-const FIELDS = ['name', 'value', 'pattern', 'key', 'source', 'left', 'right', 'declaration']
+const FIELDS = [
+  'name',
+  'value',
+  'pattern',
+  'key',
+  'source',
+  'left',
+  'right',
+  'declaration',
+  'operator',
+  'object',
+  'body',
+  'parameter',
+  'kind',
+  'condition',
+  'consequence',
+  'alternative',
+]
 
 await Parser.init()
 const wasm = readFileSync(

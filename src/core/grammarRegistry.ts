@@ -25,11 +25,14 @@ export type GrammarSpec = {
    * Asset paths of the TINT query files, concatenated in order.
    *
    * The tint rules paint leaf roles; the outline rules capture definition
-   * sites. They are two query stacks, and they are never merged.
+   * sites; the finding rules capture the constructs the smell rules measure.
+   * They are three query stacks, and they are never merged.
    */
   tintQueries: string[]
   /** Asset paths of the OUTLINE query files, concatenated in order. */
   outlineQueries: string[]
+  /** Asset paths of the FINDING query files, concatenated in order. */
+  findingQueries: string[]
   /**
    * capture name -> the node types the capture may apply to.
    *
@@ -56,6 +59,7 @@ export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
       'codetint/queries/authored/typescript.scm',
     ],
     outlineQueries: ['codetint/queries/authored/typescript-outline.scm'],
+    findingQueries: ['codetint/queries/authored/typescript-findings.scm'],
     restrictions: {
       type: ['type_identifier', 'predefined_type'],
       'type.builtin': ['predefined_type'],

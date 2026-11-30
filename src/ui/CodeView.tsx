@@ -8,9 +8,9 @@ export type CodeViewProps = {
   segments: readonly Segment[]
   /**
    * The offsets in the source that something else points at, such as the
-   * entries of the outline. An anchor is written into the markup at each of
-   * them, so the page can find the place in the output without counting lines
-   * of its own.
+   * entries of the outline and the findings. An anchor is written into the
+   * markup at each of them, so the page can find the place in the output
+   * without counting lines of its own.
    */
   anchors: readonly number[]
   palette: Palette
@@ -57,7 +57,7 @@ export function CodeView({ source, segments, anchors, palette, locale, ref }: Co
       while (anchorIndex < anchors.length && anchors[anchorIndex]! < segment.end) {
         const offset = anchors[anchorIndex]!
         if (offset > cursor) html += renderSegment(source.slice(cursor, offset), segment, locale)
-        html += `<span class="outline-anchor" data-start="${offset}"></span>`
+        html += `<span class="code-anchor" data-start="${offset}"></span>`
         cursor = offset
         anchorIndex += 1
       }

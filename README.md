@@ -42,10 +42,22 @@ plan; each issue is one vertical slice of the product.
   analyses in about three seconds, where the prototype's per-site slicing cost
   65.4 ms at 1,000 lines and 10,373 ms at 53,767.
 
-Still to come: the findings (#4), formatting (#5), the other three languages
-(#6–#8), sharing and the palette choice in the share link (#9), the rest of the
-palette and locale work (#10), the degradation policy (#11), offline (#12) and
-the deployment (#13).
+- [#4](https://github.com/Iphsiibl/CodeTint/issues/4) — below the tinted code, the
+  smells the syntax tree holds: nine rules, each with a severity and an
+  explanation, read through a third authored query stack so the core never
+  learns a TypeScript node name. The thresholds are the ones the evidence
+  report settled on — nesting four levels deep, a line over 120 characters, a
+  function over 150 lines, more than six parameters — and the rules fire on as
+  many files as the reference measured: 111 of the 600 files of the corpus for
+  deep nesting, 427 for a long line, 184 for a long function. TODO, FIXME and
+  HACK markers are reported apart from the smells, so they do not dilute the
+  rate. The panel caps what it renders at 100 entries of each kind, filters by
+  severity, and a click on a finding jumps to the line it names.
+
+Still to come: formatting (#5), the other three languages (#6–#8), sharing and
+the palette choice in the share link (#9), the rest of the palette and locale
+work (#10), the degradation policy (#11), offline (#12) and the deployment
+(#13).
 
 ## Running it
 

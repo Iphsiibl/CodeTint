@@ -26,6 +26,8 @@ CodeTint's domain vocabulary. Terms are resolved here; use them verbatim in spec
 | **Finding**        | One detected problem, carrying a rule, a severity and an explanation.                                                |
 | **Rule**           | A specific check that detects one class of smell.                                                                    |
 | **Severity**       | How important a Finding is: `info`, `warning` or `concern`.                                                          |
+| **Marker**         | A Finding that names something left for a reader to see — a TODO, FIXME or HACK — rather than a fault in the code.   |
+| **Smell**          | A Finding that names a fault in the code, as opposed to a Marker.                                                    |
 | **Diagnostic**     | A non-fatal problem with the processing itself — ambiguous language detection, parse failure, oversized input.       |
 
 ## Rendering

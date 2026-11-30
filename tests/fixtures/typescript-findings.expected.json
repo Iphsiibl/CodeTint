@@ -1,0 +1,56 @@
+{
+  "deep-nesting": {
+    "severity": "warning",
+    "kind": "smell",
+    "facts": { "actual": 4, "limit": 4 },
+    "span": "if (value > 3)"
+  },
+  "long-line": {
+    "severity": "info",
+    "kind": "smell",
+    "facts": { "actual": 126, "limit": 120 },
+    "span": "export const longLine"
+  },
+  "long-function": {
+    "severity": "info",
+    "kind": "smell",
+    "facts": { "actual": 162, "limit": 150 },
+    "span": "function longFunction"
+  },
+  "long-parameter-list": {
+    "severity": "warning",
+    "kind": "smell",
+    "facts": { "actual": 7, "limit": 6 },
+    "span": "seven: number"
+  },
+  "loose-equality": {
+    "severity": "warning",
+    "kind": "smell",
+    "facts": {},
+    "span": "=="
+  },
+  "console-statement": {
+    "severity": "warning",
+    "kind": "smell",
+    "facts": {},
+    "span": "console"
+  },
+  "todo-comment": {
+    "severity": "info",
+    "kind": "marker",
+    "facts": {},
+    "span": "TODO"
+  },
+  "empty-catch": {
+    "severity": "concern",
+    "kind": "smell",
+    "facts": {},
+    "span": "{"
+  },
+  "var-declaration": {
+    "severity": "concern",
+    "kind": "smell",
+    "facts": {},
+    "span": "var"
+  }
+}
