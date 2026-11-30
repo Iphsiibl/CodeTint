@@ -1,0 +1,34 @@
+# The checks the repo can run, in the order that fails fastest.
+#
+# Every step here is a script in package.json, so the same command runs
+# locally before a commit (the husky pre-commit hook) and here on every push.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The cheap checks first: formatting and types fail in seconds and say
+      # exactly what is wrong.
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run test
+
+      # The browser suite needs the built site, so it builds it itself.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e

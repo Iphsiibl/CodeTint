@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { TYPESCRIPT_MODULE } from '../tests/fixtures/typescript-module'
 import { OUTLINE_MODULE } from '../tests/fixtures/typescript-outline'
+import { nestedOutlineEntry, openApp, outlineEntry, paste } from './helpers'
 
 /**
  * The module the tests paste in. It is the same one the unit tests analyse,
@@ -21,30 +22,9 @@ function bigSource(lines: number): string {
   return out.join('\n')
 }
 
-/**
- * Put a large amount of text into the editor.
- *
- * `locator.fill()` cannot carry a value this large: it hangs on the
- * actionability check, on a plain textarea as much as on the editor. A paste
- * sets the value and fires one input event, so the test does the same thing
- * the browser does, through the native setter, and lets the app see an input
- * event.
- */
-async function paste(page: Page, text: string): Promise<void> {
-  await page.evaluate((value) => {
-    const textarea = document.querySelector<HTMLTextAreaElement>('[data-testid="source-input"]')
-    if (textarea === null) throw new Error('the editor is not on the page')
-    const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set
-    if (setter === undefined) throw new Error('the editor has no value setter')
-    setter.call(textarea, value)
-    textarea.dispatchEvent(new Event('input', { bubbles: true }))
-  }, text)
-}
-
 test.describe('the tinted output', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
-    await expect(page.getByTestId('source-input')).toBeVisible()
+    await openApp(page)
   })
 
   test('colours a pasted snippet by role', async ({ page }) => {
@@ -79,8 +59,7 @@ test.describe('the tinted output', () => {
     const requests: string[] = []
     page.on('request', (request) => requests.push(request.url()))
 
-    await page.goto('/')
-    await expect(page.getByTestId('source-input')).toBeVisible()
+    await openApp(page)
 
     // The page itself carries no grammar: nothing has been pasted yet.
     expect(
@@ -123,8 +102,7 @@ test.describe('the tinted output', () => {
 
 test.describe('the outline', () => {
   test('lists what the file defines, and scrolls to the place an entry names', async ({ page }) => {
-    await page.goto('/')
-    await expect(page.getByTestId('source-input')).toBeVisible()
+    await openApp(page)
     // The outline fixture: the same one the unit tests analyse, so there is
     // one definition of what the outline is expected to contain.
     await page.getByTestId('source-input').fill(OUTLINE_MODULE)
@@ -135,25 +113,17 @@ test.describe('the outline', () => {
 
     // The declarations the fixture makes, each of them an entry of its own.
     for (const name of ['DEFAULT_LIMIT', 'FileReader', 'summarize', 'helper']) {
-      await expect(
-        outline.locator('[data-testid="outline-entry"]', { hasText: name }).first(),
-        name,
-      ).toBeVisible()
+      await expect(outlineEntry(page, name), name).toBeVisible()
     }
 
     // A function inside a function is inside it: the nested entry sits in the
     // list that follows its parent's entry.
-    const helperEntry = outline
-      .locator('[data-testid="outline-entry"]', { hasText: 'helper' })
-      .first()
-    const nested = helperEntry
-      .locator('xpath=..')
-      .locator('[data-testid="outline-entry"]', { hasText: 'nested' })
+    const nested = nestedOutlineEntry(outlineEntry(page, 'helper'), 'nested')
     await expect(nested, 'the nested function is inside its parent').toBeVisible()
 
     // An entry names a place in the file, and clicking it takes the reader
     // there.
-    const entry = page.locator('[data-testid="outline-entry"]', { hasText: 'summarize' }).first()
+    const entry = outlineEntry(page, 'summarize')
     await expect(entry).toBeVisible()
     const start = await entry.getAttribute('data-start')
 
@@ -177,8 +147,7 @@ test.describe('the outline', () => {
 
 test.describe('accessibility', () => {
   test('has no violations', async ({ page }) => {
-    await page.goto('/')
-    await expect(page.getByTestId('source-input')).toBeVisible()
+    await openApp(page)
     await page.getByTestId('source-input').fill(SNIPPET)
     await expect(page.getByTestId('status')).toContainText('Ready')
 

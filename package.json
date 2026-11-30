@@ -12,9 +12,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
+    "e2e:fresh": "node scripts/free-port.mjs 4173 && playwright test",
     "e2e:install": "playwright install chromium",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -29,6 +31,8 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
     "prettier": "3.10.1",
     "typescript": "5.9.3",
     "vite": "^7.1.0",
