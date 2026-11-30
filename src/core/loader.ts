@@ -19,7 +19,10 @@ export type LoadedGrammar = {
   id: LanguageId
   parser: Parser
   language: Language
+  /** The tint rules: what paints the leaves. */
   tintQuery: Query
+  /** The outline rules: what finds the definition sites. */
+  outlineQuery: Query
   /** Which query predicates the compiled stack uses, and which it cannot honour. */
   predicateAudit: PredicateAudit
 }
@@ -73,11 +76,21 @@ async function loadGrammarUncached(id: LanguageId, options: LoadOptions): Promis
   parser.setLanguage(language)
 
   const sources = await Promise.all(
-    spec.queries.map(async (path) =>
+    spec.tintQueries.map(async (path) =>
       rewriteQuery(await (await fetchAsset(path, options.assetBase)).text()),
     ),
   )
   const tintQuery = new Query(language, sources.join('\n'))
+
+  // The outline rules are a SECOND stack, compiled apart from the tint rules:
+  // the tint paints leaf roles, the outline captures definition sites, and the
+  // two are never merged.
+  const outlineSources = await Promise.all(
+    spec.outlineQueries.map(async (path) =>
+      rewriteQuery(await (await fetchAsset(path, options.assetBase)).text()),
+    ),
+  )
+  const outlineQuery = new Query(language, outlineSources.join('\n'))
 
   // The audit says which predicates the compiled stack uses and which it
   // cannot honour. A predicate the binding ignores silently is a rule that
@@ -91,7 +104,14 @@ async function loadGrammarUncached(id: LanguageId, options: LoadOptions): Promis
   audit.used = [...new Set(audit.used)].sort()
   audit.unsupported = [...new Set(audit.unsupported)].sort()
 
-  const grammar: LoadedGrammar = { id, parser, language, tintQuery, predicateAudit: audit }
+  const grammar: LoadedGrammar = {
+    id,
+    parser,
+    language,
+    tintQuery,
+    outlineQuery,
+    predicateAudit: audit,
+  }
   loaded.set(id, grammar)
   return grammar
 }

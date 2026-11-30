@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { LANGUAGE_IDS, type LanguageId } from './core/grammarRegistry'
-import type { AnalysisResult } from './core/types'
+import type { AnalysisResult, OutlineNode } from './core/types'
 import { roleLabel, t, LOCALES, type Locale, type MessageKey } from './i18n/messages'
 import { getPalette, PALETTES } from './palette/palettes'
 import { CodeView } from './ui/CodeView'
+import { OutlinePanel } from './ui/OutlinePanel'
 import { analyzeInWorker } from './worker/client'
 
 type Status = 'empty' | 'analysing' | 'ready' | 'error'
+
+/** How far above the place an outline entry names the output stops. */
+const SCROLL_MARGIN = 4
 
 export default function App() {
   // The page starts empty on purpose: the grammar is pulled by the first
@@ -19,6 +23,7 @@ export default function App() {
   const [status, setStatus] = useState<Status>('empty')
   const [error, setError] = useState<string | null>(null)
   const requestId = useRef(0)
+  const codeViewRef = useRef<HTMLPreElement>(null)
 
   const palette = useMemo(() => getPalette(paletteId), [paletteId])
 
@@ -64,6 +69,33 @@ export default function App() {
   }, [run, source, language])
 
   const stats = result?.stats
+
+  // The outline points at offsets in the source. The code view writes an
+  // anchor at each of them, so picking an entry is a matter of finding that
+  // anchor and scrolling to it.
+  const anchors = useMemo(() => {
+    const offsets = new Set<number>()
+    const collect = (nodes: readonly OutlineNode[]): void => {
+      for (const node of nodes) {
+        offsets.add(node.start)
+        collect(node.children)
+      }
+    }
+    collect(result?.outline ?? [])
+    return [...offsets].sort((left, right) => left - right)
+  }, [result])
+
+  const scrollToEntry = useCallback((node: OutlineNode) => {
+    const view = codeViewRef.current
+    if (view === null) return
+    const anchor = view.querySelector<HTMLElement>(`.outline-anchor[data-start="${node.start}"]`)
+    if (anchor === null) return
+    // The anchor sits at the top of its line, so the distance between the two
+    // boxes is where that line is in the output. The margin keeps the line
+    // clear of the top edge, so it is not read as a heading of the output.
+    view.scrollTop +=
+      anchor.getBoundingClientRect().top - view.getBoundingClientRect().top - SCROLL_MARGIN
+  }, [])
 
   return (
     <div className="app">
@@ -140,12 +172,17 @@ export default function App() {
             {error !== null && status === 'error' && <span className="error-detail">{error}</span>}
           </div>
           {result && (
-            <CodeView
-              source={source}
-              segments={result.segments}
-              palette={palette}
-              locale={locale}
-            />
+            <div className="output-body">
+              <OutlinePanel outline={result.outline} locale={locale} onSelect={scrollToEntry} />
+              <CodeView
+                source={source}
+                segments={result.segments}
+                anchors={anchors}
+                palette={palette}
+                locale={locale}
+                ref={codeViewRef}
+              />
+            </div>
           )}
         </section>
       </main>

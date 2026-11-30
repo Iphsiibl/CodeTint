@@ -19,6 +19,8 @@
 import { GRAMMARS, type LanguageId } from './grammarRegistry'
 import type { LoadedGrammar } from './loader'
 import { measureCoverage } from './coverage'
+import { buildLineIndex } from './lineIndex'
+import { buildOutline } from './outline'
 import { paintTree, type PaintNode } from './roles'
 import type { AnalysisResult, Segment } from './types'
 
@@ -55,9 +57,15 @@ export function analyze(
   const painted = paintTree(tree.rootNode, captures, spec.restrictions)
   const segments: Segment[] = painted.segments
 
+  // The line index is built ONCE per file, and every line number the outline
+  // carries comes out of it. Counting a line by re-slicing the source at every
+  // site would make the outline quadratic in the size of the file.
+  const lines = buildLineIndex(source)
+
   return {
     language,
     segments,
+    outline: buildOutline(tree.rootNode, grammar.outlineQuery, lines),
     stats: { ...painted.stats, coverage: measureCoverage(source, segments) },
     rootHasError: tree.rootNode.hasError,
   }

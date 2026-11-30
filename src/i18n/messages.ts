@@ -5,7 +5,7 @@
  * translated without touching a component. Keys are dotted names of what the
  * string is, not of where it appears.
  */
-import type { SemanticRole } from '../core/types'
+import type { OutlineKind, SemanticRole } from '../core/types'
 
 export const LOCALES = ['en', 'zh'] as const
 export type Locale = (typeof LOCALES)[number]
@@ -21,6 +21,21 @@ export const MESSAGES = {
     'output.legend': 'Roles',
     'output.palette': 'Palette',
     'output.codeView': 'Tinted source',
+    'outline.label': 'Outline',
+    'outline.empty': 'Nothing is defined here yet.',
+    'outline.line': 'Line {line}',
+    'outline.lines': '{count} lines',
+    'outline.oneLine': '1 line',
+    'outline.kind.import': 'import',
+    'outline.kind.export': 'export',
+    'outline.kind.function': 'function',
+    'outline.kind.method': 'method',
+    'outline.kind.class': 'class',
+    'outline.kind.interface': 'interface',
+    'outline.kind.type': 'type',
+    'outline.kind.enum': 'enum',
+    'outline.kind.constant': 'const',
+    'outline.kind.property': 'property',
     'ui.language': 'Language',
     'stats.coverage': 'Byte coverage',
     'stats.segments': 'Segments',
@@ -65,6 +80,21 @@ export const MESSAGES = {
     'output.legend': '角色',
     'output.palette': '配色',
     'output.codeView': '着色后的源码',
+    'outline.label': '结构大纲',
+    'outline.empty': '这里还没有定义任何内容。',
+    'outline.line': '第 {line} 行',
+    'outline.lines': '{count} 行',
+    'outline.oneLine': '1 行',
+    'outline.kind.import': '导入',
+    'outline.kind.export': '导出',
+    'outline.kind.function': '函数',
+    'outline.kind.method': '方法',
+    'outline.kind.class': '类',
+    'outline.kind.interface': '接口',
+    'outline.kind.type': '类型',
+    'outline.kind.enum': '枚举',
+    'outline.kind.constant': '常量',
+    'outline.kind.property': '属性',
     'ui.language': '语言',
     'stats.coverage': '字节覆盖率',
     'stats.segments': '片段数',
@@ -108,7 +138,31 @@ export function t(locale: Locale, key: MessageKey): string {
   return MESSAGES[locale][key]
 }
 
+/**
+ * The catalogue text for one key in one locale, with its placeholders filled.
+ *
+ * A placeholder is written `{name}` in the catalogue and replaced with the
+ * value given here, so the catalogue stays a plain table of strings and the
+ * sentence keeps its shape in every language.
+ */
+export function tWith(
+  locale: Locale,
+  key: MessageKey,
+  values: Record<string, string | number>,
+): string {
+  let text = t(locale, key)
+  for (const [name, value] of Object.entries(values)) {
+    text = text.replaceAll(`{${name}}`, String(value))
+  }
+  return text
+}
+
 /** The catalogue name of a semantic role. */
 export function roleLabel(locale: Locale, role: SemanticRole): string {
   return t(locale, `role.${role}` as MessageKey)
+}
+
+/** The catalogue name of an outline kind. */
+export function outlineKindLabel(locale: Locale, kind: OutlineKind): string {
+  return t(locale, `outline.kind.${kind}` as MessageKey)
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { SEMANTIC_ROLES } from '../src/core/types'
-import { LOCALES, MESSAGES, roleLabel, t } from '../src/i18n/messages'
+import { OUTLINE_KINDS, SEMANTIC_ROLES } from '../src/core/types'
+import { LOCALES, MESSAGES, outlineKindLabel, roleLabel, t } from '../src/i18n/messages'
 
 describe('the message catalogue', () => {
   it('has the same keys in every locale', () => {
@@ -23,6 +23,14 @@ describe('the message catalogue', () => {
     for (const locale of LOCALES) {
       for (const role of SEMANTIC_ROLES) {
         expect(roleLabel(locale, role).trim().length, `${locale}.${role}`).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('labels every outline kind in every locale', () => {
+    for (const locale of LOCALES) {
+      for (const kind of OUTLINE_KINDS) {
+        expect(outlineKindLabel(locale, kind).trim().length, `${locale}.${kind}`).toBeGreaterThan(0)
       }
     }
   })

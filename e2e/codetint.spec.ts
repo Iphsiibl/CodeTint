@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { TYPESCRIPT_MODULE } from '../tests/fixtures/typescript-module'
+import { OUTLINE_MODULE } from '../tests/fixtures/typescript-outline'
 
 /**
  * The module the tests paste in. It is the same one the unit tests analyse,
@@ -117,6 +118,60 @@ test.describe('the tinted output', () => {
     await expect(page.getByTestId('segments')).toHaveCount(1, {
       timeout: 60_000,
     })
+  })
+})
+
+test.describe('the outline', () => {
+  test('lists what the file defines, and scrolls to the place an entry names', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByTestId('source-input')).toBeVisible()
+    // The outline fixture: the same one the unit tests analyse, so there is
+    // one definition of what the outline is expected to contain.
+    await page.getByTestId('source-input').fill(OUTLINE_MODULE)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    const outline = page.getByTestId('outline')
+    await expect(outline).toBeVisible()
+
+    // The declarations the fixture makes, each of them an entry of its own.
+    for (const name of ['DEFAULT_LIMIT', 'FileReader', 'summarize', 'helper']) {
+      await expect(
+        outline.locator('[data-testid="outline-entry"]', { hasText: name }).first(),
+        name,
+      ).toBeVisible()
+    }
+
+    // A function inside a function is inside it: the nested entry sits in the
+    // list that follows its parent's entry.
+    const helperEntry = outline
+      .locator('[data-testid="outline-entry"]', { hasText: 'helper' })
+      .first()
+    const nested = helperEntry
+      .locator('xpath=..')
+      .locator('[data-testid="outline-entry"]', { hasText: 'nested' })
+    await expect(nested, 'the nested function is inside its parent').toBeVisible()
+
+    // An entry names a place in the file, and clicking it takes the reader
+    // there.
+    const entry = page.locator('[data-testid="outline-entry"]', { hasText: 'summarize' }).first()
+    await expect(entry).toBeVisible()
+    const start = await entry.getAttribute('data-start')
+
+    const view = page.getByTestId('code-view')
+    expect(await view.evaluate((node) => node.scrollTop), 'the output starts at the top').toBe(0)
+
+    await entry.click()
+
+    // The entry is near the end of the file, so the output has to move.
+    expect(await view.evaluate((node) => node.scrollTop), 'the output scrolled').toBeGreaterThan(0)
+
+    // The place the entry names is on screen, not merely scrolled past.
+    const anchor = view.locator(`.outline-anchor[data-start="${start}"]`)
+    const anchorBox = await anchor.boundingBox()
+    const viewBox = await view.boundingBox()
+    expect(anchorBox, 'the entry has an anchor in the output').not.toBeNull()
+    expect(anchorBox?.y).toBeGreaterThanOrEqual(viewBox?.y ?? 0)
+    expect(anchorBox?.y).toBeLessThan((viewBox?.y ?? 0) + (viewBox?.height ?? 0))
   })
 })
 

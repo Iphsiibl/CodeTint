@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties } from 'react'
+import { useMemo, type CSSProperties, type Ref } from 'react'
 import { SEMANTIC_ROLES, type Segment } from '../core/types'
 import { roleLabel, t, type Locale } from '../i18n/messages'
 import type { Palette } from '../palette/palettes'
@@ -6,8 +6,16 @@ import type { Palette } from '../palette/palettes'
 export type CodeViewProps = {
   source: string
   segments: readonly Segment[]
+  /**
+   * The offsets in the source that something else points at, such as the
+   * entries of the outline. An anchor is written into the markup at each of
+   * them, so the page can find the place in the output without counting lines
+   * of its own.
+   */
+  anchors: readonly number[]
   palette: Palette
   locale: Locale
+  ref?: Ref<HTMLPreElement>
 }
 
 const HTML_ESCAPES: Record<string, string> = {
@@ -38,22 +46,27 @@ function escapeHtml(text: string): string {
  * element, so changing the palette re-colours the output without rebuilding
  * it.
  */
-export function CodeView({ source, segments, palette, locale }: CodeViewProps) {
+export function CodeView({ source, segments, anchors, palette, locale, ref }: CodeViewProps) {
   const markup = useMemo(() => {
     let html = ''
+    let anchorIndex = 0
     for (const segment of segments) {
-      const text = escapeHtml(source.slice(segment.start, segment.end))
-      if (segment.flags.includes('gap')) {
-        // The gaps between the leaves are whitespace. They carry no role, so
-        // they need no element.
-        html += text
-        continue
+      let cursor = segment.start
+      // An anchor may fall inside a segment, so the segment is written in the
+      // pieces the anchor divides it into.
+      while (anchorIndex < anchors.length && anchors[anchorIndex]! < segment.end) {
+        const offset = anchors[anchorIndex]!
+        if (offset > cursor) html += renderSegment(source.slice(cursor, offset), segment, locale)
+        html += `<span class="outline-anchor" data-start="${offset}"></span>`
+        cursor = offset
+        anchorIndex += 1
       }
-      const label = roleLabel(locale, segment.role)
-      html += `<span class="segment" data-role="${segment.role}" style="color:var(--ct-role-${segment.role})" title="${escapeHtml(label)}">${text}</span>`
+      if (cursor < segment.end) {
+        html += renderSegment(source.slice(cursor, segment.end), segment, locale)
+      }
     }
     return html
-  }, [source, segments, locale])
+  }, [source, segments, anchors, locale])
 
   const paletteStyle = useMemo(() => {
     const style: Record<string, string> = {}
@@ -71,8 +84,20 @@ export function CodeView({ source, segments, palette, locale }: CodeViewProps) {
       // The output scrolls, so it has to be reachable with the keyboard.
       tabIndex={0}
       aria-label={t(locale, 'output.codeView')}
+      ref={ref}
     >
       <code dangerouslySetInnerHTML={{ __html: markup }} />
     </pre>
   )
+}
+
+/** One piece of the output, either tinted or plain whitespace. */
+function renderSegment(text: string, segment: Segment, locale: Locale): string {
+  if (segment.flags.includes('gap')) {
+    // The gaps between the leaves are whitespace. They carry no role, so
+    // they need no element.
+    return escapeHtml(text)
+  }
+  const label = roleLabel(locale, segment.role)
+  return `<span class="segment" data-role="${segment.role}" style="color:var(--ct-role-${segment.role})" title="${escapeHtml(label)}">${escapeHtml(text)}</span>`
 }

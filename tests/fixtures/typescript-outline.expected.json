@@ -1,0 +1,169 @@
+[
+  {
+    "kind": "import",
+    "name": "node:fs/promises",
+    "line": 1,
+    "lineCount": 1,
+    "children": []
+  },
+  {
+    "kind": "import",
+    "name": "node:fs",
+    "line": 2,
+    "lineCount": 1,
+    "children": []
+  },
+  {
+    "kind": "constant",
+    "name": "DEFAULT_LIMIT",
+    "line": 4,
+    "lineCount": 1,
+    "children": []
+  },
+  {
+    "kind": "type",
+    "name": "Entry",
+    "line": 6,
+    "lineCount": 4,
+    "children": [
+      {
+        "kind": "property",
+        "name": "path",
+        "line": 7,
+        "lineCount": 1,
+        "children": []
+      },
+      {
+        "kind": "property",
+        "name": "size",
+        "line": 8,
+        "lineCount": 1,
+        "children": []
+      }
+    ]
+  },
+  {
+    "kind": "interface",
+    "name": "Reader",
+    "line": 11,
+    "lineCount": 3,
+    "children": [
+      {
+        "kind": "method",
+        "name": "read",
+        "line": 12,
+        "lineCount": 1,
+        "children": []
+      }
+    ]
+  },
+  {
+    "kind": "enum",
+    "name": "Mode",
+    "line": 15,
+    "lineCount": 4,
+    "children": []
+  },
+  {
+    "kind": "class",
+    "name": "FileReader",
+    "line": 20,
+    "lineCount": 12,
+    "children": [
+      {
+        "kind": "property",
+        "name": "limit",
+        "line": 21,
+        "lineCount": 1,
+        "children": []
+      },
+      {
+        "kind": "method",
+        "name": "constructor",
+        "line": 23,
+        "lineCount": 1,
+        "children": []
+      },
+      {
+        "kind": "method",
+        "name": "read",
+        "line": 25,
+        "lineCount": 6,
+        "children": [
+          {
+            "kind": "function",
+            "name": "inner",
+            "line": 26,
+            "lineCount": 3,
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "function",
+    "name": "summarize",
+    "line": 33,
+    "lineCount": 4,
+    "children": []
+  },
+  {
+    "kind": "function",
+    "name": "helper",
+    "line": 38,
+    "lineCount": 6,
+    "children": [
+      {
+        "kind": "function",
+        "name": "nested",
+        "line": 39,
+        "lineCount": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "kind": "function",
+    "name": "register",
+    "line": 46,
+    "lineCount": 3,
+    "children": []
+  },
+  {
+    "kind": "class",
+    "name": "Counter",
+    "line": 51,
+    "lineCount": 8,
+    "children": [
+      {
+        "kind": "property",
+        "name": "#secret",
+        "line": 52,
+        "lineCount": 1,
+        "children": []
+      },
+      {
+        "kind": "property",
+        "name": "instances",
+        "line": 53,
+        "lineCount": 1,
+        "children": []
+      },
+      {
+        "kind": "method",
+        "name": "bump",
+        "line": 55,
+        "lineCount": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "kind": "export",
+    "name": "DEFAULT_LIMIT",
+    "line": 60,
+    "lineCount": 1,
+    "children": []
+  }
+]

@@ -107,7 +107,9 @@ select:focus-visible,
 
 .app-main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* The output carries the outline as well as the code, so it gets the
+     larger share of the width. */
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 1.25rem;
 }
 
@@ -154,6 +156,125 @@ textarea {
   font-size: 0.85rem;
   line-height: 1.5;
   tab-size: 2;
+}
+
+/*
+ * The outline stands beside the code it describes. On a narrow screen the two
+ * stack, the outline first, because it is the shorter of the two.
+ */
+.output-body {
+  display: grid;
+  grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .output-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.outline {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem;
+  max-height: 32rem;
+  overflow: auto;
+  font-size: 0.8rem;
+}
+
+.outline-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.outline-empty {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.outline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* A nested entry belongs to the entry above it, so it is indented under it. */
+.outline-list .outline-list {
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--border);
+}
+
+.outline-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.2rem 0.25rem;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.outline-entry:hover {
+  background: var(--surface);
+}
+
+.outline-entry:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.outline-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.outline-kind {
+  flex: none;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.outline-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+}
+
+.outline-meta {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * An anchor marks a place in the output without taking up any room on it.
+ * It is aligned with the top of its line, so scrolling to it brings that line
+ * to the top of the output.
+ */
+.outline-anchor {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: top;
 }
 
 .status {

@@ -89,12 +89,58 @@ export type AnalysisStats = {
 }
 
 /**
+ * The kinds of thing an Outline can hold.
+ *
+ * The Outline is the skeleton of the Source: the imports and exports at the
+ * top, the named entities below them, and the members inside those. These are
+ * the kinds the Outline speaks in.
+ */
+export const OUTLINE_KINDS = [
+  'import',
+  'export',
+  'function',
+  'method',
+  'class',
+  'interface',
+  'type',
+  'enum',
+  'constant',
+  'property',
+] as const
+
+export type OutlineKind = (typeof OUTLINE_KINDS)[number]
+
+/**
+ * One entry of the Outline.
+ *
+ * The entry points at a span of source, says what kind of thing it is, and
+ * says where it is: the line it starts on and how many lines it spans. The
+ * entries it contains are the things that really are inside it.
+ */
+export type OutlineNode = {
+  /** What kind of thing this entry names. */
+  kind: OutlineKind
+  /** The name of the thing, as it is written in the Source. */
+  name: string
+  /** Start offset in UTF-16 code units. */
+  start: number
+  /** End offset in UTF-16 code units, exclusive. */
+  end: number
+  /** The 1-based line the entry starts on. */
+  line: number
+  /** How many lines the entry spans. */
+  lineCount: number
+  /** The entries this one contains. */
+  children: OutlineNode[]
+}
+
+/**
  * The output of one analysis.
  *
  * The glossary's `AnalysisResult` is the complete output of one analysis:
  * formatted text, segments, outline, findings and diagnostics. This is that
- * result, delivered as the tickets land. The tint ships here; the outline
- * (#3), the findings (#4), the formatted text (#5) and the diagnostics (#11)
+ * result, delivered as the tickets land. The tint and the outline (#3) ship
+ * here; the findings (#4), the formatted text (#5) and the diagnostics (#11)
  * add their members to this same type.
  */
 export type AnalysisResult = {
@@ -102,6 +148,8 @@ export type AnalysisResult = {
   language: LanguageId
   /** The tinted Source. Segments tile it exactly: no gaps, no overlap. */
   segments: Segment[]
+  /** The skeleton of the Source: what it defines, and what that contains. */
+  outline: OutlineNode[]
   /** What the analysis measured: coverage, leaf counts, role counts. */
   stats: AnalysisStats
   /** True when the syntax tree contains an error node. */

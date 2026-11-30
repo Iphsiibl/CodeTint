@@ -25,4 +25,6 @@ export const ASSETS: Record<string, string> = {
   'codetint/queries/nvim/ecma__locals.scm': 'prototypes/queries/nvim/ecma__locals.scm',
   'codetint/queries/nvim/typescript__locals.scm': 'prototypes/queries/nvim/typescript__locals.scm',
   'codetint/queries/authored/typescript.scm': 'src/core/queries/authored/typescript.scm',
+  'codetint/queries/authored/typescript-outline.scm':
+    'src/core/queries/authored/typescript-outline.scm',
 }

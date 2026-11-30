@@ -32,10 +32,20 @@ plan; each issue is one vertical slice of the product.
   toggle, and every palette colour is measured against the WCAG 2 AA contrast
   ratio before it ships.
 
-Still to come: the outline (#3), the findings (#4), formatting (#5), the other
-three languages (#6–#8), sharing and the palette choice in the share link (#9),
-the rest of the palette and locale work (#10), the degradation policy (#11),
-offline (#12) and the deployment (#13).
+- [#3](https://github.com/Iphsiibl/CodeTint/issues/3) — beside the tinted code, a
+  tree of what the file defines and where: imports, exports, functions, classes,
+  types, interfaces, enums and top-level constants, nested by real containment.
+  The outline is read from the syntax tree through a second, authored query
+  stack — the tint paints leaf roles, the outline captures definition sites —
+  and every entry carries its line number and how many lines it spans. The line
+  numbers come from a line index built once per file: a 60,000-line file
+  analyses in about three seconds, where the prototype's per-site slicing cost
+  65.4 ms at 1,000 lines and 10,373 ms at 53,767.
+
+Still to come: the findings (#4), formatting (#5), the other three languages
+(#6–#8), sharing and the palette choice in the share link (#9), the rest of the
+palette and locale work (#10), the degradation policy (#11), offline (#12) and
+the deployment (#13).
 
 ## Running it
 

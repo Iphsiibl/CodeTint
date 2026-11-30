@@ -21,8 +21,15 @@ export type GrammarSpec = {
   label: string
   /** Asset path of the grammar's wasm. */
   wasm: string
-  /** Asset paths of the query files, concatenated in order. */
-  queries: string[]
+  /**
+   * Asset paths of the TINT query files, concatenated in order.
+   *
+   * The tint rules paint leaf roles; the outline rules capture definition
+   * sites. They are two query stacks, and they are never merged.
+   */
+  tintQueries: string[]
+  /** Asset paths of the OUTLINE query files, concatenated in order. */
+  outlineQueries: string[]
   /**
    * capture name -> the node types the capture may apply to.
    *
@@ -41,13 +48,14 @@ export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
     id: 'typescript',
     label: 'TypeScript',
     wasm: 'codetint/wasm/typescript.wasm',
-    queries: [
+    tintQueries: [
       'codetint/queries/nvim/ecma__highlights.scm',
       'codetint/queries/nvim/typescript__highlights.scm',
       'codetint/queries/nvim/ecma__locals.scm',
       'codetint/queries/nvim/typescript__locals.scm',
       'codetint/queries/authored/typescript.scm',
     ],
+    outlineQueries: ['codetint/queries/authored/typescript-outline.scm'],
     restrictions: {
       type: ['type_identifier', 'predefined_type'],
       'type.builtin': ['predefined_type'],
