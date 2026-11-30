@@ -54,9 +54,13 @@ npm install
 npm run dev        # the app on http://localhost:5173
 npm test           # the unit tests
 npm run e2e        # the browser tests (needs `npm run e2e:install` once)
+npm run e2e:fresh  # the browser tests, after freeing the port from a stale server
 npm run typecheck  # the types
 npm run format     # prettier
 ```
+
+The same checks run automatically: a pre-commit hook formats the staged files,
+typechecks and tests, and GitHub Actions runs them on every push.
 
 ## What v1 does
 
@@ -70,21 +74,22 @@ npm run format     # prettier
 
 ## Repository layout
 
-| Path           | What it is                                       |
-| -------------- | ------------------------------------------------ |
-| `src/core/`    | The analysis: no DOM, no colours, no interface   |
-| `src/ui/`      | The page                                         |
-| `src/worker/`  | The analysis, off the main thread                |
-| `src/palette/` | The role-to-colour mapping, as data              |
-| `src/i18n/`    | Every string the interface shows                 |
-| `config/`      | The asset map, shared by the build and the tests |
-| `tests/`       | The unit tests                                   |
-| `e2e/`         | The browser tests                                |
-| `docs/specs/`  | The spec and its evidence report                 |
-| `docs/agents/` | How this repo's agent skills are configured      |
-| `prototypes/`  | The measurements the spec is based on            |
-| `GLOSSARY.md`  | The domain vocabulary                            |
-| `AGENTS.md`    | Where the agent skills find their configuration  |
+| Path                  | What it is                                       |
+| --------------------- | ------------------------------------------------ |
+| `src/core/`           | The analysis: no DOM, no colours, no interface   |
+| `src/ui/`             | The page                                         |
+| `src/worker/`         | The analysis, off the main thread                |
+| `src/palette/`        | The role-to-colour mapping, as data              |
+| `src/i18n/`           | Every string the interface shows                 |
+| `config/`             | The asset map, shared by the build and the tests |
+| `tests/`              | The unit tests                                   |
+| `e2e/`                | The browser tests                                |
+| `docs/specs/`         | The spec and its evidence report                 |
+| `docs/agents/`        | How this repo's agent skills are configured      |
+| `prototypes/`         | The measurements the spec is based on            |
+| `GLOSSARY.md`         | The domain vocabulary                            |
+| `AGENTS.md`           | Where the agent skills find their configuration  |
+| `CODING_STANDARDS.md` | The rules a review enforces                      |
 
 ## Licence
 
