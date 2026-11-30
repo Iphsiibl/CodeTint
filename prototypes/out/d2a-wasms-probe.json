@@ -1,0 +1,94 @@
+{
+  "runtime": {
+    "abiWindow": [
+      13,
+      15
+    ]
+  },
+  "candidates": [
+    {
+      "id": "tree-sitter-wasms/yaml",
+      "file": "package/out/tree-sitter-yaml.wasm",
+      "lang": "yaml",
+      "payload": {
+        "rawBytes": 182936,
+        "gzipBytes": 35092,
+        "brotliBytes": 26995
+      },
+      "status": "load-failed",
+      "error": ""
+    },
+    {
+      "id": "tree-sitter-wasms/typescript",
+      "file": "package/out/tree-sitter-typescript.wasm",
+      "lang": "typescript",
+      "payload": {
+        "rawBytes": 2342690,
+        "gzipBytes": 215883,
+        "brotliBytes": 135930
+      },
+      "status": "load-failed",
+      "error": ""
+    },
+    {
+      "id": "tree-sitter-wasms/tsx",
+      "file": "package/out/tree-sitter-tsx.wasm",
+      "lang": "tsx",
+      "payload": {
+        "rawBytes": 2411272,
+        "gzipBytes": 222867,
+        "brotliBytes": 139666
+      },
+      "status": "load-failed",
+      "error": ""
+    },
+    {
+      "id": "tree-sitter-wasms/json",
+      "file": "package/out/tree-sitter-json.wasm",
+      "lang": "json",
+      "payload": {
+        "rawBytes": 5961,
+        "gzipBytes": 2373,
+        "brotliBytes": 1973
+      },
+      "status": "load-failed",
+      "error": ""
+    },
+    {
+      "id": "tree-sitter-wasms/html",
+      "file": "package/out/tree-sitter-html.wasm",
+      "lang": "html",
+      "payload": {
+        "rawBytes": 18468,
+        "gzipBytes": 6665,
+        "brotliBytes": 5587
+      },
+      "status": "load-failed",
+      "error": ""
+    },
+    {
+      "id": "tree-sitter-wasms/css",
+      "file": "package/out/tree-sitter-css.wasm",
+      "lang": "css",
+      "payload": {
+        "rawBytes": 98133,
+        "gzipBytes": 17400,
+        "brotliBytes": 12309
+      },
+      "status": "load-failed",
+      "error": ""
+    },
+    {
+      "id": "tree-sitter-wasms/javascript",
+      "file": "package/out/tree-sitter-javascript.wasm",
+      "lang": "javascript",
+      "payload": {
+        "rawBytes": 647334,
+        "gzipBytes": 79916,
+        "brotliBytes": 55456
+      },
+      "status": "load-failed",
+      "error": ""
+    }
+  ]
+}

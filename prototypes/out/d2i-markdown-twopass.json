@@ -1,0 +1,173 @@
+{
+  "blockOnly": {
+    "wasmCount": 1,
+    "segments": 58,
+    "leaves": 86,
+    "leafColouredPct": 40.7,
+    "bytes": 372,
+    "colouredBytes": 64,
+    "colouredBytePct": 17.2,
+    "roleCounts": {
+      "unknown": 51,
+      "punctuation": 27,
+      "keyword": 4,
+      "string": 3,
+      "variable": 1
+    },
+    "unmappedCaptures": []
+  },
+  "twoPassFolded": {
+    "wasmCount": 2,
+    "inlineFragments": 8,
+    "inlineCaptures": 37,
+    "segments": 61,
+    "leafColouredPct": 40.7,
+    "bytes": 372,
+    "colouredBytes": 121,
+    "colouredBytePct": 32.53,
+    "roleCounts": {
+      "unknown": 51,
+      "punctuation": 27,
+      "keyword": 4,
+      "string": 3,
+      "variable": 1
+    },
+    "inlineRoleCounts": {
+      "punctuation": 25,
+      "string": 15,
+      "unknown": 9
+    }
+  },
+  "twoPassExtended": {
+    "wasmCount": 2,
+    "inlineFragments": 8,
+    "inlineCaptures": 37,
+    "segments": 61,
+    "leafColouredPct": 40.7,
+    "bytes": 372,
+    "colouredBytes": 121,
+    "colouredBytePct": 32.53,
+    "roleCounts": {
+      "unknown": 51,
+      "punctuation": 27,
+      "heading": 4,
+      "code-block": 3,
+      "variable": 1
+    },
+    "inlineRoleCounts": {
+      "punctuation": 25,
+      "link": 15,
+      "unknown": 9
+    }
+  },
+  "inlineNodes": [
+    {
+      "start": 2,
+      "end": 15,
+      "children": 0,
+      "childTypes": [],
+      "text": "Release notes"
+    },
+    {
+      "start": 17,
+      "end": 91,
+      "children": 15,
+      "childTypes": [
+        "*",
+        "*",
+        "*",
+        "*",
+        ",",
+        "*",
+        "*",
+        ",",
+        "~",
+        "~",
+        "~",
+        "~",
+        "`",
+        "`",
+        "."
+      ],
+      "text": "Some **bold** text, some *italic* text, ~~struck~~ text and "
+    },
+    {
+      "start": 93,
+      "end": 189,
+      "children": 23,
+      "childTypes": [
+        "[",
+        "]",
+        "(",
+        ":",
+        "/",
+        "/",
+        ".",
+        ")",
+        "!",
+        "[",
+        "]",
+        "(",
+        ".",
+        "/",
+        ".",
+        ")",
+        "<",
+        ":",
+        "/",
+        "/",
+        ".",
+        ">",
+        "."
+      ],
+      "text": "A [link](https://example.com) plus an ![image](./img.png) an"
+    },
+    {
+      "start": 193,
+      "end": 203,
+      "children": 0,
+      "childTypes": [],
+      "text": "first item"
+    },
+    {
+      "start": 206,
+      "end": 252,
+      "children": 8,
+      "childTypes": [
+        "[",
+        "]",
+        "(",
+        ":",
+        "/",
+        "/",
+        ".",
+        ")"
+      ],
+      "text": "second item with [a link](https://example.net)"
+    },
+    {
+      "start": 259,
+      "end": 263,
+      "children": 0,
+      "childTypes": [],
+      "text": "todo"
+    },
+    {
+      "start": 270,
+      "end": 274,
+      "children": 0,
+      "childTypes": [],
+      "text": "done"
+    },
+    {
+      "start": 278,
+      "end": 312,
+      "children": 1,
+      "childTypes": [
+        "block_continuation"
+      ],
+      "text": "a block quote\n> spanning two lines"
+    }
+  ],
+  "inlineWasmBytes": 378884
+}

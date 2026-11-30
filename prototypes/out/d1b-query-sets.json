@@ -1,0 +1,1298 @@
+{
+  "sample": {
+    "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\checker.ts",
+    "bytes": 3120980,
+    "lines": 53767
+  },
+  "leafTotal": 353418,
+  "leafTypes": [
+    [
+      "identifier",
+      86679
+    ],
+    [
+      "(",
+      31087
+    ],
+    [
+      ")",
+      31087
+    ],
+    [
+      "property_identifier",
+      25374
+    ],
+    [
+      ".",
+      24333
+    ],
+    [
+      ",",
+      17451
+    ],
+    [
+      ";",
+      17395
+    ],
+    [
+      ":",
+      10566
+    ],
+    [
+      "}",
+      10052
+    ],
+    [
+      "{",
+      9922
+    ],
+    [
+      "type_identifier",
+      8469
+    ],
+    [
+      "=",
+      8380
+    ],
+    [
+      "comment",
+      6626
+    ],
+    [
+      "if",
+      6225
+    ],
+    [
+      "const",
+      5558
+    ],
+    [
+      "return",
+      5373
+    ],
+    [
+      "&&",
+      4024
+    ],
+    [
+      "!",
+      3868
+    ],
+    [
+      "&",
+      2629
+    ],
+    [
+      "?",
+      2480
+    ]
+  ],
+  "candidates": [
+    {
+      "name": "bundled",
+      "files": [
+        {
+          "file": "bundled/highlights.scm",
+          "bytes": 515
+        }
+      ],
+      "sourceBytes": 515,
+      "unsupportedPredicates": [],
+      "compiled": true,
+      "totalCaptures": 25547,
+      "leafCoveragePct": 6.9,
+      "roleLeafCoveragePct": 0,
+      "captureHistogram": [
+        {
+          "capture": "type",
+          "count": 18580
+        },
+        {
+          "capture": "variable.parameter",
+          "count": 5108
+        },
+        {
+          "capture": "type.builtin",
+          "count": 1161
+        },
+        {
+          "capture": "punctuation.bracket",
+          "count": 376
+        },
+        {
+          "capture": "keyword",
+          "count": 322
+        }
+      ],
+      "topUncoveredLeafTypes": [
+        {
+          "type": "identifier",
+          "count": 71460
+        },
+        {
+          "type": "(",
+          "count": 31087
+        },
+        {
+          "type": ")",
+          "count": 31087
+        },
+        {
+          "type": "property_identifier",
+          "count": 25374
+        },
+        {
+          "type": ".",
+          "count": 24333
+        },
+        {
+          "type": ",",
+          "count": 17451
+        },
+        {
+          "type": ";",
+          "count": 17395
+        },
+        {
+          "type": ":",
+          "count": 10566
+        },
+        {
+          "type": "}",
+          "count": 10052
+        },
+        {
+          "type": "{",
+          "count": 9922
+        },
+        {
+          "type": "=",
+          "count": 8380
+        },
+        {
+          "type": "comment",
+          "count": 6626
+        }
+      ]
+    },
+    {
+      "name": "bundled+locals+tags",
+      "files": [
+        {
+          "file": "bundled/highlights.scm",
+          "bytes": 515
+        },
+        {
+          "file": "bundled/locals.scm",
+          "bytes": 104
+        },
+        {
+          "file": "bundled/tags.scm",
+          "bytes": 573
+        }
+      ],
+      "sourceBytes": 1194,
+      "unsupportedPredicates": [],
+      "compiled": true,
+      "totalCaptures": 38759,
+      "leafCoveragePct": 6.91,
+      "roleLeafCoveragePct": 2.59,
+      "captureHistogram": [
+        {
+          "capture": "type",
+          "count": 18580
+        },
+        {
+          "capture": "variable.parameter",
+          "count": 5108
+        },
+        {
+          "capture": "local.definition",
+          "count": 5108
+        },
+        {
+          "capture": "name",
+          "count": 4052
+        },
+        {
+          "capture": "reference.type",
+          "count": 3868
+        },
+        {
+          "capture": "type.builtin",
+          "count": 1161
+        },
+        {
+          "capture": "punctuation.bracket",
+          "count": 376
+        },
+        {
+          "capture": "keyword",
+          "count": 322
+        },
+        {
+          "capture": "reference.class",
+          "count": 125
+        },
+        {
+          "capture": "definition.function",
+          "count": 47
+        },
+        {
+          "capture": "definition.interface",
+          "count": 10
+        },
+        {
+          "capture": "definition.method",
+          "count": 2
+        }
+      ],
+      "topUncoveredLeafTypes": [
+        {
+          "type": "identifier",
+          "count": 71413
+        },
+        {
+          "type": "(",
+          "count": 31087
+        },
+        {
+          "type": ")",
+          "count": 31087
+        },
+        {
+          "type": "property_identifier",
+          "count": 25372
+        },
+        {
+          "type": ".",
+          "count": 24333
+        },
+        {
+          "type": ",",
+          "count": 17451
+        },
+        {
+          "type": ";",
+          "count": 17395
+        },
+        {
+          "type": ":",
+          "count": 10566
+        },
+        {
+          "type": "}",
+          "count": 10052
+        },
+        {
+          "type": "{",
+          "count": 9922
+        },
+        {
+          "type": "=",
+          "count": 8380
+        },
+        {
+          "type": "comment",
+          "count": 6626
+        }
+      ]
+    },
+    {
+      "name": "nvim",
+      "files": [
+        {
+          "file": "nvim/typescript/highlights.scm",
+          "bytes": 3297
+        },
+        {
+          "file": "nvim/ecma/highlights.scm",
+          "bytes": 6275
+        }
+      ],
+      "sourceBytes": 9573,
+      "unsupportedPredicates": [
+        "lua-match?"
+      ],
+      "compiled": true,
+      "totalCaptures": 578468,
+      "leafCoveragePct": 98.76,
+      "roleLeafCoveragePct": 0,
+      "captureHistogram": [
+        {
+          "capture": "type",
+          "count": 95149
+        },
+        {
+          "capture": "constant",
+          "count": 86925
+        },
+        {
+          "capture": "variable",
+          "count": 86776
+        },
+        {
+          "capture": "punctuation.bracket",
+          "count": 86582
+        },
+        {
+          "capture": "punctuation.delimiter",
+          "count": 78370
+        },
+        {
+          "capture": "operator",
+          "count": 29886
+        },
+        {
+          "capture": "variable.member",
+          "count": 25619
+        },
+        {
+          "capture": "function.call",
+          "count": 16399
+        },
+        {
+          "capture": "keyword.conditional",
+          "count": 8679
+        },
+        {
+          "capture": "keyword",
+          "count": 6938
+        },
+        {
+          "capture": "comment",
+          "count": 6626
+        },
+        {
+          "capture": "spell",
+          "count": 6626
+        },
+        {
+          "capture": "comment.documentation",
+          "count": 6626
+        },
+        {
+          "capture": "variable.parameter",
+          "count": 5764
+        },
+        {
+          "capture": "keyword.return",
+          "count": 5381
+        },
+        {
+          "capture": "keyword.conditional.ternary",
+          "count": 4272
+        },
+        {
+          "capture": "keyword.function",
+          "count": 2441
+        },
+        {
+          "capture": "constant.builtin",
+          "count": 2438
+        },
+        {
+          "capture": "function",
+          "count": 2403
+        },
+        {
+          "capture": "keyword.operator",
+          "count": 2274
+        },
+        {
+          "capture": "keyword.import",
+          "count": 2140
+        },
+        {
+          "capture": "function.method.call",
+          "count": 1883
+        },
+        {
+          "capture": "number",
+          "count": 1703
+        },
+        {
+          "capture": "boolean",
+          "count": 1686
+        },
+        {
+          "capture": "type.builtin",
+          "count": 1325
+        },
+        {
+          "capture": "string",
+          "count": 1084
+        },
+        {
+          "capture": "keyword.repeat",
+          "count": 934
+        },
+        {
+          "capture": "punctuation.special",
+          "count": 604
+        },
+        {
+          "capture": "none",
+          "count": 260
+        },
+        {
+          "capture": "keyword.modifier",
+          "count": 259
+        },
+        {
+          "capture": "function.method",
+          "count": 171
+        },
+        {
+          "capture": "constructor",
+          "count": 126
+        },
+        {
+          "capture": "variable.builtin",
+          "count": 45
+        },
+        {
+          "capture": "keyword.type",
+          "count": 33
+        },
+        {
+          "capture": "string.regexp",
+          "count": 8
+        },
+        {
+          "capture": "keyword.exception",
+          "count": 8
+        },
+        {
+          "capture": "string.escape",
+          "count": 7
+        },
+        {
+          "capture": "label",
+          "count": 7
+        },
+        {
+          "capture": "character.special",
+          "count": 6
+        },
+        {
+          "capture": "function.builtin",
+          "count": 3
+        },
+        {
+          "capture": "module",
+          "count": 2
+        }
+      ],
+      "topUncoveredLeafTypes": [
+        {
+          "type": "\"",
+          "count": 2006
+        },
+        {
+          "type": "string_fragment",
+          "count": 1046
+        },
+        {
+          "type": "boolean",
+          "count": 663
+        },
+        {
+          "type": "string",
+          "count": 240
+        },
+        {
+          "type": "`",
+          "count": 156
+        },
+        {
+          "type": "number",
+          "count": 138
+        },
+        {
+          "type": "void",
+          "count": 109
+        },
+        {
+          "type": "'",
+          "count": 6
+        },
+        {
+          "type": "any",
+          "count": 5
+        },
+        {
+          "type": "object",
+          "count": 3
+        },
+        {
+          "type": "unknown",
+          "count": 2
+        },
+        {
+          "type": "symbol",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "nvim+locals",
+      "files": [
+        {
+          "file": "nvim/typescript/highlights.scm",
+          "bytes": 3297
+        },
+        {
+          "file": "nvim/ecma/highlights.scm",
+          "bytes": 6275
+        },
+        {
+          "file": "nvim/typescript/locals.scm",
+          "bytes": 661
+        },
+        {
+          "file": "nvim/ecma/locals.scm",
+          "bytes": 815
+        }
+      ],
+      "sourceBytes": 11051,
+      "unsupportedPredicates": [
+        "lua-match?"
+      ],
+      "compiled": true,
+      "totalCaptures": 694296,
+      "leafCoveragePct": 98.76,
+      "roleLeafCoveragePct": 24.62,
+      "captureHistogram": [
+        {
+          "capture": "type",
+          "count": 95149
+        },
+        {
+          "capture": "constant",
+          "count": 86925
+        },
+        {
+          "capture": "local.reference",
+          "count": 86925
+        },
+        {
+          "capture": "variable",
+          "count": 86776
+        },
+        {
+          "capture": "punctuation.bracket",
+          "count": 86582
+        },
+        {
+          "capture": "punctuation.delimiter",
+          "count": 78370
+        },
+        {
+          "capture": "operator",
+          "count": 29886
+        },
+        {
+          "capture": "variable.member",
+          "count": 25619
+        },
+        {
+          "capture": "function.call",
+          "count": 16399
+        },
+        {
+          "capture": "local.scope",
+          "count": 13256
+        },
+        {
+          "capture": "keyword.conditional",
+          "count": 8679
+        },
+        {
+          "capture": "keyword",
+          "count": 6938
+        },
+        {
+          "capture": "comment",
+          "count": 6626
+        },
+        {
+          "capture": "spell",
+          "count": 6626
+        },
+        {
+          "capture": "comment.documentation",
+          "count": 6626
+        },
+        {
+          "capture": "local.definition.var",
+          "count": 6297
+        },
+        {
+          "capture": "variable.parameter",
+          "count": 5764
+        },
+        {
+          "capture": "keyword.return",
+          "count": 5381
+        },
+        {
+          "capture": "local.definition",
+          "count": 5108
+        },
+        {
+          "capture": "keyword.conditional.ternary",
+          "count": 4272
+        },
+        {
+          "capture": "keyword.function",
+          "count": 2441
+        },
+        {
+          "capture": "constant.builtin",
+          "count": 2438
+        },
+        {
+          "capture": "local.definition.function",
+          "count": 2430
+        },
+        {
+          "capture": "function",
+          "count": 2403
+        },
+        {
+          "capture": "keyword.operator",
+          "count": 2274
+        },
+        {
+          "capture": "keyword.import",
+          "count": 2140
+        },
+        {
+          "capture": "function.method.call",
+          "count": 1883
+        },
+        {
+          "capture": "number",
+          "count": 1703
+        },
+        {
+          "capture": "boolean",
+          "count": 1686
+        },
+        {
+          "capture": "type.builtin",
+          "count": 1325
+        },
+        {
+          "capture": "local.definition.import",
+          "count": 1143
+        },
+        {
+          "capture": "string",
+          "count": 1084
+        },
+        {
+          "capture": "keyword.repeat",
+          "count": 934
+        },
+        {
+          "capture": "local.definition.parameter",
+          "count": 669
+        },
+        {
+          "capture": "punctuation.special",
+          "count": 604
+        },
+        {
+          "capture": "none",
+          "count": 260
+        },
+        {
+          "capture": "keyword.modifier",
+          "count": 259
+        },
+        {
+          "capture": "function.method",
+          "count": 171
+        },
+        {
+          "capture": "constructor",
+          "count": 126
+        },
+        {
+          "capture": "variable.builtin",
+          "count": 45
+        },
+        {
+          "capture": "keyword.type",
+          "count": 33
+        },
+        {
+          "capture": "string.regexp",
+          "count": 8
+        },
+        {
+          "capture": "keyword.exception",
+          "count": 8
+        },
+        {
+          "capture": "string.escape",
+          "count": 7
+        },
+        {
+          "capture": "label",
+          "count": 7
+        },
+        {
+          "capture": "character.special",
+          "count": 6
+        },
+        {
+          "capture": "function.builtin",
+          "count": 3
+        },
+        {
+          "capture": "module",
+          "count": 2
+        }
+      ],
+      "topUncoveredLeafTypes": [
+        {
+          "type": "\"",
+          "count": 2006
+        },
+        {
+          "type": "string_fragment",
+          "count": 1046
+        },
+        {
+          "type": "boolean",
+          "count": 663
+        },
+        {
+          "type": "string",
+          "count": 240
+        },
+        {
+          "type": "`",
+          "count": 156
+        },
+        {
+          "type": "number",
+          "count": 138
+        },
+        {
+          "type": "void",
+          "count": 109
+        },
+        {
+          "type": "'",
+          "count": 6
+        },
+        {
+          "type": "any",
+          "count": 5
+        },
+        {
+          "type": "object",
+          "count": 3
+        },
+        {
+          "type": "unknown",
+          "count": 2
+        },
+        {
+          "type": "symbol",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "helix",
+      "files": [
+        {
+          "file": "helix/typescript/highlights.scm",
+          "bytes": 82
+        },
+        {
+          "file": "helix/ecma/highlights.scm",
+          "bytes": 6078
+        },
+        {
+          "file": "helix/_typescript/highlights.scm",
+          "bytes": 4100
+        }
+      ],
+      "sourceBytes": 10262,
+      "unsupportedPredicates": [
+        "prod-NumericLiteral"
+      ],
+      "compiled": true,
+      "totalCaptures": 397170,
+      "leafCoveragePct": 98.68,
+      "roleLeafCoveragePct": 0,
+      "captureHistogram": [
+        {
+          "capture": "variable",
+          "count": 86680
+        },
+        {
+          "capture": "punctuation.bracket",
+          "count": 86566
+        },
+        {
+          "capture": "punctuation.delimiter",
+          "count": 70092
+        },
+        {
+          "capture": "operator",
+          "count": 38390
+        },
+        {
+          "capture": "variable.other.member",
+          "count": 25715
+        },
+        {
+          "capture": "function",
+          "count": 18797
+        },
+        {
+          "capture": "constructor",
+          "count": 10111
+        },
+        {
+          "capture": "keyword.control.conditional",
+          "count": 8621
+        },
+        {
+          "capture": "type",
+          "count": 8469
+        },
+        {
+          "capture": "comment",
+          "count": 6626
+        },
+        {
+          "capture": "keyword.storage.modifier",
+          "count": 5817
+        },
+        {
+          "capture": "variable.parameter",
+          "count": 5777
+        },
+        {
+          "capture": "keyword.control.return",
+          "count": 5673
+        },
+        {
+          "capture": "keyword.operator",
+          "count": 2601
+        },
+        {
+          "capture": "keyword.function",
+          "count": 2441
+        },
+        {
+          "capture": "constant.builtin",
+          "count": 2438
+        },
+        {
+          "capture": "function.method",
+          "count": 2054
+        },
+        {
+          "capture": "constant.numeric",
+          "count": 1696
+        },
+        {
+          "capture": "constant.numeric.float",
+          "count": 1696
+        },
+        {
+          "capture": "constant.builtin.boolean",
+          "count": 1686
+        },
+        {
+          "capture": "type.builtin",
+          "count": 1293
+        },
+        {
+          "capture": "keyword.storage.type",
+          "count": 1166
+        },
+        {
+          "capture": "string",
+          "count": 1084
+        },
+        {
+          "capture": "punctuation.special",
+          "count": 610
+        },
+        {
+          "capture": "keyword.control.repeat",
+          "count": 506
+        },
+        {
+          "capture": "keyword",
+          "count": 159
+        },
+        {
+          "capture": "embedded",
+          "count": 130
+        },
+        {
+          "capture": "variable.builtin",
+          "count": 77
+        },
+        {
+          "capture": "keyword.control",
+          "count": 76
+        },
+        {
+          "capture": "keyword.control.import",
+          "count": 44
+        },
+        {
+          "capture": "type.parameter",
+          "count": 32
+        },
+        {
+          "capture": "constant",
+          "count": 14
+        },
+        {
+          "capture": "string.regexp",
+          "count": 8
+        },
+        {
+          "capture": "constant.character.escape",
+          "count": 7
+        },
+        {
+          "capture": "label",
+          "count": 7
+        },
+        {
+          "capture": "namespace",
+          "count": 4
+        },
+        {
+          "capture": "keyword.control.exception",
+          "count": 4
+        },
+        {
+          "capture": "function.builtin",
+          "count": 3
+        }
+      ],
+      "topUncoveredLeafTypes": [
+        {
+          "type": "\"",
+          "count": 2006
+        },
+        {
+          "type": "string_fragment",
+          "count": 1046
+        },
+        {
+          "type": "boolean",
+          "count": 663
+        },
+        {
+          "type": "?.",
+          "count": 356
+        },
+        {
+          "type": "string",
+          "count": 240
+        },
+        {
+          "type": "`",
+          "count": 156
+        },
+        {
+          "type": "number",
+          "count": 138
+        },
+        {
+          "type": "is",
+          "count": 31
+        },
+        {
+          "type": "regex_pattern",
+          "count": 8
+        },
+        {
+          "type": "'",
+          "count": 6
+        },
+        {
+          "type": "any",
+          "count": 5
+        },
+        {
+          "type": "regex_flags",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "helix+locals",
+      "files": [
+        {
+          "file": "helix/typescript/highlights.scm",
+          "bytes": 82
+        },
+        {
+          "file": "helix/ecma/highlights.scm",
+          "bytes": 6078
+        },
+        {
+          "file": "helix/_typescript/highlights.scm",
+          "bytes": 4100
+        },
+        {
+          "file": "helix/typescript/locals.scm",
+          "bytes": 82
+        },
+        {
+          "file": "helix/_typescript/locals.scm",
+          "bytes": 728
+        },
+        {
+          "file": "helix/ecma/locals.scm",
+          "bytes": 401
+        }
+      ],
+      "sourceBytes": 11476,
+      "unsupportedPredicates": [
+        "prod-NumericLiteral"
+      ],
+      "compiled": true,
+      "totalCaptures": 598021,
+      "leafCoveragePct": 98.68,
+      "roleLeafCoveragePct": 26.92,
+      "captureHistogram": [
+        {
+          "capture": "local.reference",
+          "count": 181829
+        },
+        {
+          "capture": "variable",
+          "count": 86680
+        },
+        {
+          "capture": "punctuation.bracket",
+          "count": 86566
+        },
+        {
+          "capture": "punctuation.delimiter",
+          "count": 70092
+        },
+        {
+          "capture": "operator",
+          "count": 38390
+        },
+        {
+          "capture": "variable.other.member",
+          "count": 25715
+        },
+        {
+          "capture": "function",
+          "count": 18797
+        },
+        {
+          "capture": "local.scope",
+          "count": 13279
+        },
+        {
+          "capture": "constructor",
+          "count": 10111
+        },
+        {
+          "capture": "keyword.control.conditional",
+          "count": 8621
+        },
+        {
+          "capture": "type",
+          "count": 8469
+        },
+        {
+          "capture": "comment",
+          "count": 6626
+        },
+        {
+          "capture": "keyword.storage.modifier",
+          "count": 5817
+        },
+        {
+          "capture": "variable.parameter",
+          "count": 5777
+        },
+        {
+          "capture": "local.definition.variable.parameter",
+          "count": 5711
+        },
+        {
+          "capture": "keyword.control.return",
+          "count": 5673
+        },
+        {
+          "capture": "keyword.operator",
+          "count": 2601
+        },
+        {
+          "capture": "keyword.function",
+          "count": 2441
+        },
+        {
+          "capture": "constant.builtin",
+          "count": 2438
+        },
+        {
+          "capture": "function.method",
+          "count": 2054
+        },
+        {
+          "capture": "constant.numeric",
+          "count": 1696
+        },
+        {
+          "capture": "constant.numeric.float",
+          "count": 1696
+        },
+        {
+          "capture": "constant.builtin.boolean",
+          "count": 1686
+        },
+        {
+          "capture": "type.builtin",
+          "count": 1293
+        },
+        {
+          "capture": "keyword.storage.type",
+          "count": 1166
+        },
+        {
+          "capture": "string",
+          "count": 1084
+        },
+        {
+          "capture": "punctuation.special",
+          "count": 610
+        },
+        {
+          "capture": "keyword.control.repeat",
+          "count": 506
+        },
+        {
+          "capture": "keyword",
+          "count": 159
+        },
+        {
+          "capture": "embedded",
+          "count": 130
+        },
+        {
+          "capture": "variable.builtin",
+          "count": 77
+        },
+        {
+          "capture": "keyword.control",
+          "count": 76
+        },
+        {
+          "capture": "keyword.control.import",
+          "count": 44
+        },
+        {
+          "capture": "type.parameter",
+          "count": 32
+        },
+        {
+          "capture": "local.definition.type.parameter",
+          "count": 32
+        },
+        {
+          "capture": "constant",
+          "count": 14
+        },
+        {
+          "capture": "string.regexp",
+          "count": 8
+        },
+        {
+          "capture": "constant.character.escape",
+          "count": 7
+        },
+        {
+          "capture": "label",
+          "count": 7
+        },
+        {
+          "capture": "namespace",
+          "count": 4
+        },
+        {
+          "capture": "keyword.control.exception",
+          "count": 4
+        },
+        {
+          "capture": "function.builtin",
+          "count": 3
+        }
+      ],
+      "topUncoveredLeafTypes": [
+        {
+          "type": "\"",
+          "count": 2006
+        },
+        {
+          "type": "string_fragment",
+          "count": 1046
+        },
+        {
+          "type": "boolean",
+          "count": 663
+        },
+        {
+          "type": "?.",
+          "count": 356
+        },
+        {
+          "type": "string",
+          "count": 240
+        },
+        {
+          "type": "`",
+          "count": 156
+        },
+        {
+          "type": "number",
+          "count": 138
+        },
+        {
+          "type": "is",
+          "count": 31
+        },
+        {
+          "type": "regex_pattern",
+          "count": 8
+        },
+        {
+          "type": "'",
+          "count": 6
+        },
+        {
+          "type": "any",
+          "count": 5
+        },
+        {
+          "type": "regex_flags",
+          "count": 4
+        }
+      ]
+    }
+  ]
+}

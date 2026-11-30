@@ -1,0 +1,100 @@
+{
+  "tsx": {
+    "unknownCount": 2,
+    "byCause": {
+      "EXPLICIT-none": 2
+    },
+    "unknownByType": {
+      "jsx_text": 2
+    },
+    "unmappedCaptures": [
+      {
+        "capture": "_jsx_element",
+        "count": 1
+      },
+      {
+        "capture": "_jsx_attribute",
+        "count": 1
+      }
+    ],
+    "samples": [
+      {
+        "cause": "EXPLICIT-none",
+        "type": "jsx_text",
+        "text": "\n      clicked ",
+        "parentType": "jsx_element",
+        "parentCaptures": [
+          "_jsx_element"
+        ],
+        "capturesHere": [
+          "none",
+          "spell"
+        ],
+        "ancestorChain": [
+          "jsx_text:unknown"
+        ]
+      },
+      {
+        "cause": "EXPLICIT-none",
+        "type": "jsx_text",
+        "text": " times\n    ",
+        "parentType": "jsx_element",
+        "parentCaptures": [
+          "_jsx_element"
+        ],
+        "capturesHere": [
+          "none",
+          "spell"
+        ],
+        "ancestorChain": [
+          "jsx_text:unknown"
+        ]
+      }
+    ]
+  },
+  "typescript": {
+    "unknownCount": 0,
+    "byCause": {},
+    "unknownByType": {},
+    "unmappedCaptures": [],
+    "samples": []
+  },
+  "css": {
+    "unknownCount": 0,
+    "byCause": {},
+    "unknownByType": {},
+    "unmappedCaptures": [],
+    "samples": []
+  },
+  "html": {
+    "unknownCount": 1,
+    "byCause": {
+      "EXPLICIT-none": 1
+    },
+    "unknownByType": {
+      "text": 1
+    },
+    "unmappedCaptures": [
+      {
+        "capture": "_tag",
+        "count": 2
+      }
+    ],
+    "samples": [
+      {
+        "cause": "EXPLICIT-none",
+        "type": "text",
+        "text": "Text",
+        "parentType": "element",
+        "parentCaptures": [],
+        "capturesHere": [
+          "none",
+          "spell"
+        ],
+        "ancestorChain": [
+          "text:unknown"
+        ]
+      }
+    ]
+  }
+}

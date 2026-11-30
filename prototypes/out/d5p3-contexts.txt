@@ -1,0 +1,288 @@
+hard disagreements: 1442 in 15 classes
+
+====================================================================================================
+1152  variable->null [constant.builtin] default / undefined
+  file=corpus/ts/TypeScript-5.9.2/src/testRunner/unittests/evaluation/esDecorators.ts
+  text="undefined" oracle=variable ts=null capture=constant.builtin
+  node.type=undefined  captures=["constant.builtin"]
+  chain=undefined < arguments < call_expression < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...          assert.throws(() => main(/*value*/ [undefined]));
+\n                    assert.throws(() => ...
+  file=corpus/ts/TypeScript-5.9.2/src/testRunner/unittests/evaluation/esDecorators.ts
+  text="undefined" oracle=variable ts=null capture=constant.builtin
+  node.type=undefined  captures=["constant.builtin"]
+  chain=undefined < arguments < call_expression < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...          assert.throws(() => main(/*value*/ [undefined]));
+\n                    assert.throws(() => ...
+  file=corpus/ts/TypeScript-5.9.2/src/testRunner/unittests/evaluation/esDecorators.ts
+  text="undefined" oracle=variable ts=null capture=constant.builtin
+  node.type=undefined  captures=["constant.builtin"]
+  chain=undefined < arguments < call_expression < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...          assert.throws(() => main(/*value*/ [undefined]));
+\n                    assert.throws(() => ...
+
+====================================================================================================
+130  variable->type-reference [type.builtin] default / identifier
+  file=corpus/ts/TypeScript-5.9.2/src/testRunner/unittests/evaluation/autoAccessors.ts
+  text="Object" oracle=variable ts=type-reference capture=type.builtin
+  node.type=identifier  captures=["variable","type","type.builtin","local.reference"]
+  chain=identifier < member_expression < call_expression < variable_declarator < lexical_declaration < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < for_in_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...          );
+\n
+\n                const desc = [Object].getOwnPropertyDescriptor(C.prototype, "x");
+...
+  file=corpus/ts/TypeScript-5.9.2/src/testRunner/unittests/evaluation/autoAccessors.ts
+  text="Object" oracle=variable ts=type-reference capture=type.builtin
+  node.type=identifier  captures=["variable","type","type.builtin","local.reference"]
+  chain=identifier < member_expression < call_expression < variable_declarator < lexical_declaration < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < for_in_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...          );
+\n
+\n                const desc = [Object].getOwnPropertyDescriptor(C.prototype, "x");
+...
+  file=corpus/ts/TypeScript-5.9.2/src/testRunner/unittests/evaluation/autoAccessors.ts
+  text="Object" oracle=variable ts=type-reference capture=type.builtin
+  node.type=identifier  captures=["variable","type","type.builtin","local.reference"]
+  chain=identifier < member_expression < call_expression < variable_declarator < lexical_declaration < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < for_in_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...rototype, "x");
+\n                const obj = [Object].create(C.prototype);
+\n                assert...
+
+====================================================================================================
+60  definition->variable [variable] FunctionDeclaration / identifier
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\expressionToTypeNode.ts
+  text="syntacticResult" oracle=definition ts=variable capture=variable
+  node.type=identifier  captures=["variable","local.reference"]
+  chain=identifier < function_signature < program
+  snippet=...defined; reportFallback: false; };
+\nfunction [syntacticResult](type: TypeNode | undefined): SyntacticResult...
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\expressionToTypeNode.ts
+  text="syntacticResult" oracle=definition ts=variable capture=variable
+  node.type=identifier  captures=["variable","local.reference"]
+  chain=identifier < function_signature < program
+  snippet=...ode | undefined): SyntacticResult;
+\nfunction [syntacticResult](type: undefined, reportFallback: boolean): S...
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\expressionToTypeNode.ts
+  text="reuseNode" oracle=definition ts=variable capture=variable
+  node.type=identifier  captures=["variable","local.reference"]
+  chain=identifier < function_signature < statement_block < function_declaration < export_statement < program
+  snippet=...isting);
+\n        },
+\n    };
+\n
+\n    function [reuseNode]<T extends Node>(context: SyntacticTypeNodeBu...
+
+====================================================================================================
+26  variable->property [variable.member] default / property_identifier
+  file=corpus\svelte\svelte-main\packages\svelte\scripts\generate-browser-support.ts
+  text="BindingProperty" oracle=variable ts=property capture=variable.member
+  node.type=property_identifier  captures=["variable.member"]
+  chain=property_identifier < member_expression < type_alias_declaration < program
+  snippet=...import('../src/compiler/phases/bindings.js').[BindingProperty];\ntype PackageExport = string | { browser?: s...
+  file=corpus\svelte\svelte-main\packages\svelte\tests\runtime-browser\test-ssr.ts
+  text="test" oracle=variable ts=property capture=variable.member
+  node.type=property_identifier  captures=["variable.member"]
+  chain=property_identifier < member_expression < type_query < type_arguments < generic_type < type_annotation < required_parameter < formal_parameters < function_declaration < export_statement < program
+  snippet=...config: ReturnType<typeof import('./assert').[test]>,\n	test_dir: string\n) {\n	try {\n		await compi...
+  file=corpus\svelte\svelte-main\packages\svelte\tests\runtime-browser\test-ssr.ts
+  text="test" oracle=variable ts=property capture=variable.member
+  node.type=property_identifier  captures=["variable.member"]
+  chain=property_identifier < member_expression < type_query < type_arguments < generic_type < type_arguments < call_expression < variable_declarator < lexical_declaration < program
+  snippet=...= suite<ReturnType<typeof import('./assert').[test]>>(async (config, test_dir) => {\n	if (config....
+
+====================================================================================================
+23  variable->definition [local.definition] default / identifier
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\binder.ts
+  text="bind" oracle=variable ts=definition capture=local.definition
+  node.type=identifier  captures=["variable","local.reference","local.definition"]
+  chain=identifier < required_parameter < formal_parameters < function_declaration < statement_block < function_declaration < program
+  snippet=...efined, bindFunction: (node: Node) => void = [bind]): void {
+\n        if (nodes === undefined) {...
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\binder.ts
+  text="container" oracle=variable ts=definition capture=local.definition
+  node.type=identifier  captures=["variable","local.reference","local.definition"]
+  chain=identifier < required_parameter < formal_parameters < function_declaration < statement_block < function_declaration < program
+  snippet=...lockScopedContainer | EntityNameExpression = [container]): Symbol | undefined {
+\n        if (isIdenti...
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\expressionToTypeNode.ts
+  text="node" oracle=variable ts=definition capture=local.definition
+  node.type=identifier  captures=["variable","local.reference","local.definition"]
+  chain=identifier < required_parameter < formal_parameters < function_declaration < statement_block < function_declaration < export_statement < program
+  snippet=...de: T | undefined, range: Node | undefined = [node]) {
+\n        return node === undefined ? unde...
+
+====================================================================================================
+17  property->definition [function.method] property-access / property_identifier
+  file=corpus/vue/core-main/packages/vue/__tests__/e2e/e2eBrowserUtils.ts
+  text="onload" oracle=property ts=definition capture=function.method
+  node.type=property_identifier  captures=["variable.member","function.method"]
+  chain=property_identifier < member_expression < assignment_expression < expression_statement < statement_block < arrow_function < arguments < new_expression < return_statement < statement_block < function_declaration < program
+  snippet=...   script.src = vueGlobalBuildUrl\n    script.[onload] = () => {\n      script.remove()\n      if ((w...
+  file=corpus/vue/core-main/packages/vue/__tests__/e2e/e2eBrowserUtils.ts
+  text="onerror" oracle=property ts=definition capture=function.method
+  node.type=property_identifier  captures=["variable.member","function.method"]
+  chain=property_identifier < member_expression < assignment_expression < expression_statement < statement_block < arrow_function < arguments < new_expression < return_statement < statement_block < function_declaration < program
+  snippet=...m vue.global.js.'))\n      }\n    }\n    script.[onerror] = () => {\n      script.remove()\n      reject...
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\moduleNameResolver.ts
+  text="getOrCreateCacheForModuleName" oracle=property ts=definition capture=function.method
+  node.type=property_identifier  captures=["variable.member","function.method"]
+  chain=property_identifier < member_expression < assignment_expression < expression_statement < statement_block < function_declaration < export_statement < program
+  snippet=...\n    ) as ModuleResolutionCache;
+\n    result.[getOrCreateCacheForModuleName] = (nonRelativeName, mode, redirectedReferenc...
+
+====================================================================================================
+11  variable->property [variable.member] qualified-namespace-segment / property_identifier
+  file=corpus\ts\TypeScript-5.9.2\src\harness\harnessLanguageService.ts
+  text="server" oracle=variable ts=property capture=variable.member
+  node.type=property_identifier  captures=["variable.member"]
+  chain=property_identifier < nested_identifier < nested_type_identifier < type_annotation < required_parameter < formal_parameters < function_declaration < export_statement < program
+  snippet=...\n
+\nexport function makeDefaultProxy(info: ts.[server].PluginCreateInfo): ts.LanguageService {
+\n   ...
+  file=corpus\ts\TypeScript-5.9.2\src\harness\harnessLanguageService.ts
+  text="server" oracle=variable ts=property capture=variable.member
+  node.type=property_identifier  captures=["variable.member"]
+  chain=property_identifier < nested_identifier < nested_type_identifier < type_annotation < public_field_definition < class_body < class_declaration < program
+  snippet=...SessionClientHost {
+\n    private client!: ts.[server].SessionClient;
+\n
+\n    constructor(cancellati...
+  file=corpus\ts\TypeScript-5.9.2\src\harness\harnessLanguageService.ts
+  text="server" oracle=variable ts=property capture=variable.member
+  node.type=property_identifier  captures=["variable.member"]
+  chain=property_identifier < nested_identifier < nested_type_identifier < type_annotation < required_parameter < formal_parameters < method_definition < class_body < class_declaration < program
+  snippet=....noop = ts.noop;
+\n
+\n    setClient(client: ts.[server].SessionClient): void {
+\n        this.client ...
+
+====================================================================================================
+7  type-reference->property [variable.member] method-new / property_identifier
+  file=corpus/ts/TypeScript-5.9.2/src/testRunner/unittests/evaluation/esDecorators.ts
+  text="Version" oracle=type-reference ts=property capture=variable.member
+  node.type=property_identifier  captures=["variable.member"]
+  chain=property_identifier < member_expression < new_expression < variable_declarator < lexical_declaration < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...;
+\n    });
+\n
+\n    const nodeVersion = new ts.[Version](process.versions.node);
+\n    const supportsC...
+  file=corpus/ts/TypeScript-5.9.2/src/testRunner/unittests/evaluation/esDecoratorsMetadata.ts
+  text="Version" oracle=type-reference ts=property capture=variable.member
+  node.type=property_identifier  captures=["variable.member"]
+  chain=property_identifier < member_expression < new_expression < variable_declarator < lexical_declaration < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...ta", () => {
+\n    const nodeVersion = new ts.[Version](process.versions.node);
+\n    const supportsC...
+  file=corpus\ts\TypeScript-5.9.2\src\harness\harnessLanguageService.ts
+  text="System" oracle=type-reference ts=property capture=variable.member
+  node.type=property_identifier  captures=["variable.member"]
+  chain=property_identifier < member_expression < new_expression < public_field_definition < class_body < abstract_class_declaration < export_statement < program
+  snippet=...ublic readonly sys: fakes.System = new fakes.[System](new vfs.FileSystem(/*ignoreCase*/ true, { cw...
+
+====================================================================================================
+6  variable->definition [function] default / identifier
+  file=corpus\svelte\svelte-main\packages\svelte\tests\store\test.ts
+  text="tick" oracle=variable ts=definition capture=function
+  node.type=identifier  captures=["variable","function","local.reference"]
+  chain=identifier < assignment_expression < expression_statement < statement_block < arrow_function < return_statement < statement_block < arrow_function < arguments < call_expression < variable_declarator < lexical_declaration < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...@ts-ignore\n			set(0);\n\n			return () => {\n				[tick] = () => {};\n				running = false;\n			};\n		});...
+  file=corpus\svelte\svelte-main\packages\svelte\tests\store\test.ts
+  text="add" oracle=variable ts=definition capture=function
+  node.type=identifier  captures=["variable","function","local.reference"]
+  chain=identifier < assignment_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < variable_declarator < lexical_declaration < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...e) => {\n			tick = set;\n			running = true;\n			[add] = (n) => update((value) => value + n);\n\n			/...
+  file=corpus\svelte\svelte-main\packages\svelte\tests\store\test.ts
+  text="tick" oracle=variable ts=definition capture=function
+  node.type=identifier  captures=["variable","function","local.reference"]
+  chain=identifier < assignment_expression < expression_statement < statement_block < arrow_function < return_statement < statement_block < arrow_function < arguments < call_expression < variable_declarator < lexical_declaration < statement_block < arrow_function < arguments < call_expression < expression_statement < statement_block < arrow_function < arguments < call_expression < expression_statement < program
+  snippet=...@ts-ignore\n			set(0);\n\n			return () => {\n				[tick] = () => {};\n				add = (_) => {};\n				running...
+
+====================================================================================================
+2  parameter->variable [variable] parameter / identifier
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\corePublic.ts
+  text="index" oracle=parameter ts=variable capture=variable
+  node.type=identifier  captures=["variable","local.reference"]
+  chain=identifier < index_signature < interface_body < interface_declaration < export_statement < program
+  snippet=...e.
+\n */
+\nexport interface MapLike<T> {
+\n    [[index]: string]: T;
+\n}
+\n
+\nexport interface SortedRe...
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\tsbuildPublic.ts
+  text="option" oracle=parameter ts=variable capture=variable
+  node.type=identifier  captures=["variable","local.reference"]
+  chain=identifier < index_signature < interface_body < interface_declaration < export_statement < program
+  snippet=...@internal */ generateTrace?: string;
+\n
+\n    [[option]: string]: CompilerOptionsValue | undefined;
+...
+
+====================================================================================================
+2  variable->definition [local.definition] named-tuple-member / identifier
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\moduleNameResolver.ts
+  text="specifier" oracle=variable ts=definition capture=local.definition
+  node.type=identifier  captures=["variable","local.reference","local.definition"]
+  chain=identifier < required_parameter < tuple_type < type_arguments < new_expression < variable_declarator < lexical_declaration < statement_block < function_declaration < export_statement < program
+  snippet=...zedReverseKeys = new Map<ModeAwareCacheKey, [[specifier]: string, mode: ResolutionMode]>();
+\n
+\n    co...
+  file=corpus\ts\TypeScript-5.9.2\src\compiler\moduleNameResolver.ts
+  text="mode" oracle=variable ts=definition capture=local.definition
+  node.type=identifier  captures=["variable","local.reference","local.definition"]
+  chain=identifier < required_parameter < tuple_type < type_arguments < new_expression < variable_declarator < lexical_declaration < statement_block < function_declaration < export_statement < program
+  snippet=...w Map<ModeAwareCacheKey, [specifier: string, [mode]: ResolutionMode]>();
+\n
+\n    const cache: Mod...
+
+====================================================================================================
+2  definition->type-reference [type] ClassDeclaration / type_identifier
+  file=corpus\ts\TypeScript-5.9.2\src\harness\harnessLanguageService.ts
+  text="LanguageServiceAdapterHost" oracle=definition ts=type-reference capture=type
+  node.type=type_identifier  captures=["type"]
+  chain=type_identifier < abstract_class_declaration < export_statement < program
+  snippet=...ogs | undefined;
+\n}
+\n
+\nexport abstract class [LanguageServiceAdapterHost] {
+\n    public readonly sys: fakes.System = n...
+  file=corpus\tsx\query-main\packages\lit-query\src\controllers\BaseController.ts
+  text="BaseController" oracle=definition ts=type-reference capture=type
+  node.type=type_identifier  captures=["type"]
+  chain=type_identifier < abstract_class_declaration < export_statement < program
+  snippet=...result\n * changes.\n */\nexport abstract class [BaseController]<TResult> implements ReactiveController {\n  p...
+
+====================================================================================================
+2  parameter->variable [variable] parameter-binding / identifier
+  file=corpus\tsx\query-main\packages\preact-query-persist-client\src\PersistQueryClientProvider.tsx
+  text="props" oracle=parameter ts=variable capture=variable
+  node.type=identifier  captures=["variable","local.reference"]
+  chain=identifier < rest_pattern < object_pattern < required_parameter < formal_parameters < arrow_function < variable_declarator < lexical_declaration < export_statement < program
+  snippet=...persistOptions,\n  onSuccess,\n  onError,\n  ...[props]\n}: PersistQueryClientProviderProps): VNode =...
+  file=corpus\tsx\query-main\packages\react-query-persist-client\src\PersistQueryClientProvider.tsx
+  text="props" oracle=parameter ts=variable capture=variable
+  node.type=identifier  captures=["variable","local.reference"]
+  chain=identifier < rest_pattern < object_pattern < required_parameter < formal_parameters < arrow_function < variable_declarator < lexical_declaration < export_statement < program
+  snippet=...persistOptions,\n  onSuccess,\n  onError,\n  ...[props]\n}: PersistQueryClientProviderProps): React.J...
+
+====================================================================================================
+1  type-reference->property [variable.member] heritage-qualifier / property_identifier
+  file=corpus\ts\TypeScript-5.9.2\src\harness\harnessLanguageService.ts
+  text="Session" oracle=type-reference ts=property capture=variable.member
+  node.type=property_identifier  captures=["variable.member"]
+  chain=property_identifier < member_expression < extends_clause < class_heritage < class_declaration < program
+  snippet=...
+\n
+\nclass FourslashSession extends ts.server.[Session] {
+\n    constructor(opts: ts.server.SessionOp...
+
+====================================================================================================
+1  definition->variable [variable] ModuleDeclaration / identifier
+  file=corpus\ts\TypeScript-5.9.2\src\lib\es2023.intl.d.ts
+  text="Intl" oracle=definition ts=variable capture=variable
+  node.type=identifier  captures=["variable","type","module.builtin","local.reference"]
+  chain=identifier < internal_module < ambient_declaration < program
+  snippet=...declare namespace [Intl] {
+\n    interface NumberFormatOptionsUseGroup...
+

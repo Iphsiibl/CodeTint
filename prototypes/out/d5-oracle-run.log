@@ -1,0 +1,160 @@
+D5 sample: 93 files
+
+==============================================================================
+D5 - tree-sitter role model vs the TypeScript compiler API
+==============================================================================
+files sampled            : 93
+  ts / tsx               : 56 / 37
+  non-ascii files          : 10  (ascii: 83)
+  offset unit              : utf16-code-units (web-tree-sitter parse(string), measured)
+  offset-unit mismatches   : 0 leaves
+  tree-sitter parse error : 0 files
+  TS parse diagnostics    : 0 files
+
+identifier tokens matched : 86283
+agreement (exact)         : 82522 / 86283 = 95.64%
+agreement (+ spec-ambiguous alt): 98.36%  (alt resolves 2344)
+hard disagreements        : 1417 (1.64%)
+oracle-only tokens        : 7
+tree-sitter-only tokens   : 890
+
+--- tokenization gaps ---
+oracle-only (TS saw it, tree-sitter did not emit an identifier leaf):
+        3  Identifier|default|variable   e.g. ...= new URL('../../dist/vue.global.js', import.[meta].url)\n  .href\nconst transitionStyle = `\n  .te...
+        3  Identifier|type-reference|type-reference   e.g. ...x', 'Firefox'],\n		['safari', 'Safari']\n	] as [const];\n\n	const floor_versions = browser_versions_f...
+        1  Identifier|parameter|parameter   e.g. ...this.$watch\nexport function instanceWatch(\n  [this]: ComponentInternalInstance,\n  source: string...
+tree-sitter-only (tree-sitter emitted it, TS did not):
+      871  undefined|constant.builtin|null   e.g. ...rface ActiveLabel {
+\n    next: ActiveLabel | [undefined];
+\n    name: __String;
+\n    breakTarget: Flow...
+       13  property_identifier|definition.method|definition   e.g. ...rivate lineMap: number[] | undefined;
+\n
+\n    [constructor](public fileName: string, public content: str...
+        6  type_identifier|type|type-reference   e.g. ...mberFormat {
+\n        format(value: number | [bigint] | StringNumericLiteral): string;
+\n        fo...
+
+--- per-role precision / recall (tree-sitter = prediction) ---
+role            oracle   predicted      TP      FP      FN   precision   recall       F1
+definition       3929       2668    2488     180    1441      0.9325   0.6332   0.7543
+call            13108      13108   13108       0       0           1        1        1
+type-reference   7628       7841    7364     477     264      0.9392   0.9654   0.9521
+import           3087       3087    3087       0       0           1        1        1
+export             20         20      20       0       0           1        1        1
+property        14177      15657   14026    1631     151      0.8958   0.9893   0.9403
+variable        38735      37155   36834     321    1901      0.9914   0.9509   0.9707
+parameter        5599       5595    5595       0       4           1   0.9993   0.9996
+null                0       1152       0    1152       0           0        -        -
+
+--- top 20 disagreement patterns ---
+  1152  oracle=variable ts=null  [default / undefined / @constant.builtin]
+        ...          assert.throws(() => main(/*value*/ [undefined]));
+\n                    assert.throws(() => ...
+   835  oracle=definition ts=property  [property-signature / property_identifier / @variable.member]
+        ...Promise<void>\n}\n\ntype PageErrorHandler = {\n  [error]: EventListener\n  rejection: EventListener\n}\n...
+   576  oracle=variable ts=property  [shorthand-property / shorthand_property_identifier / @variable.member]
+        ...}
+\n                `,
+\n                    { [target] },
+\n                );
+\n
+\n                co...
+   345  oracle=definition ts=type-reference  [type-parameter / type_identifier / @type]
+        ...\n    }\n  }\n}\n\nexport interface ElementHandle<[T] extends Element = Element> {\n  evaluate<R>(f...
+   254  oracle=type-reference ts=variable  [jsx-tag-component / identifier / @variable]
+        ...props.client, isRestoring])\n\n  return (\n    <[QueryClientProvider] {...props}>\n      <IsRestoringProvider value...
+   167  oracle=definition ts=property  [enum-member / property_identifier / @variable.member]
+        ...export const enum ModuleInstanceState {
+\n    [NonInstantiated] = 0,
+\n    Instantiated = 1,
+\n    ConstEnumOn...
+   134  oracle=property ts=definition  [object-literal-key / property_identifier / @function.method]
+        ...mise<unknown>\n      }\n      return {\n        [send]: (method, params) => session.send(method, pa...
+   130  oracle=variable ts=type-reference  [default / identifier / @type.builtin]
+        ...          );
+\n
+\n                const desc = [Object].getOwnPropertyDescriptor(C.prototype, "x");
+...
+    60  oracle=definition ts=variable  [FunctionDeclaration / identifier / @variable]
+        ...defined; reportFallback: false; };
+\nfunction [syntacticResult](type: TypeNode | undefined): SyntacticResult...
+    31  oracle=definition ts=property  [private-property / private_property_identifier / @variable.member]
+        ...unknown }\n}\n\nclass TanstackQueryDevtools {\n  [#client]: Signal<QueryClient>\n  #onlineManager: typeo...
+    23  oracle=variable ts=definition  [default / identifier / @local.definition]
+        ...efined, bindFunction: (node: Node) => void = [bind]): void {
+\n        if (nodes === undefined) {...
+    17  oracle=property ts=definition  [property-access / property_identifier / @function.method]
+        ...   script.src = vueGlobalBuildUrl\n    script.[onload] = () => {\n      script.remove()\n      if ((w...
+    11  oracle=variable ts=property  [qualified-namespace-segment / property_identifier / @variable.member]
+        ...\n
+\nexport function makeDefaultProxy(info: ts.[server].PluginCreateInfo): ts.LanguageService {
+\n   ...
+     7  oracle=type-reference ts=property  [method-new / property_identifier / @variable.member]
+        ...;
+\n    });
+\n
+\n    const nodeVersion = new ts.[Version](process.versions.node);
+\n    const supportsC...
+     6  oracle=variable ts=definition  [default / identifier / @function]
+        ...@ts-ignore\n			set(0);\n\n			return () => {\n				[tick] = () => {};\n				running = false;\n			};\n		});...
+     3  oracle=variable ts=property  [default / property_identifier / @variable.member]
+        ...import('../src/compiler/phases/bindings.js').[BindingProperty];\ntype PackageExport = string | { browser?: s...
+     2  oracle=parameter ts=variable  [parameter / identifier / @variable]
+        ...e.
+\n */
+\nexport interface MapLike<T> {
+\n    [[index]: string]: T;
+\n}
+\n
+\nexport interface SortedRe...
+     2  oracle=definition ts=type-reference  [ClassDeclaration / type_identifier / @type]
+        ...ogs | undefined;
+\n}
+\n
+\nexport abstract class [LanguageServiceAdapterHost] {
+\n    public readonly sys: fakes.System = n...
+     2  oracle=type-reference ts=variable  [heritage / identifier / @variable]
+        ...ter
+\nclass NativeLanguageServiceHost extends [LanguageServiceAdapterHost] implements ts.LanguageServiceHost, LanguageS...
+     2  oracle=parameter ts=variable  [parameter-binding / identifier / @variable]
+        ...persistOptions,\n  onSuccess,\n  onError,\n  ...[props]\n}: PersistQueryClientProviderProps): VNode =...
+
+--- improvement pass (variants) ---
+baseline         exact  95.64%  (+alt  98.36%)  hard  1417  delta 0.00 pts
+patched-queries  exact  98.18%  (+alt  99.81%)  hard   162  delta 2.54 pts
+patched-all      exact  98.96%  (+alt  99.96%)  hard    33  delta 3.32 pts
+
+--- per-class delta: baseline -> patched-queries ---
+  -1152   1152 ->     0  variable->null|default|undefined|constant.builtin
+   -835    835 ->     0  definition->property|property-signature|property_identifier|variable.member
+    -96    167 ->    71  definition->property|enum-member|property_identifier|variable.member
+    -60     60 ->     0  definition->variable|FunctionDeclaration|identifier|variable
+    -23     23 ->     0  variable->definition|default|identifier|local.definition
+     -7      7 ->     0  type-reference->property|method-new|property_identifier|variable.member
+     -6      6 ->     0  variable->definition|default|identifier|function
+     -2      2 ->     0  parameter->variable|parameter|identifier|variable
+     -2      2 ->     0  definition->type-reference|ClassDeclaration|type_identifier|type
+     -2      2 ->     0  type-reference->variable|heritage|identifier|variable
+     -1    130 ->   129  variable->type-reference|default|identifier|type.builtin
+     -1      1 ->     0  type-reference->property|heritage-qualifier|property_identifier|variable.member
+     -1      1 ->     0  definition->variable|ModuleDeclaration|identifier|variable
+
+--- per-class delta: baseline -> patched-all ---
+  -1152   1152 ->     0  variable->null|default|undefined|constant.builtin
+   -835    835 ->     0  definition->property|property-signature|property_identifier|variable.member
+   -294    345 ->    51  definition->type-reference|type-parameter|type_identifier|type
+   -254    254 ->     0  type-reference->variable|jsx-tag-component|identifier|variable
+   -130    130 ->     0  variable->type-reference|default|identifier|type.builtin
+    -96    167 ->    71  definition->property|enum-member|property_identifier|variable.member
+    -60     60 ->     0  definition->variable|FunctionDeclaration|identifier|variable
+    -23     23 ->     0  variable->definition|default|identifier|local.definition
+     -7      7 ->     0  type-reference->property|method-new|property_identifier|variable.member
+     -6      6 ->     0  variable->definition|default|identifier|function
+     -2      2 ->     0  parameter->variable|parameter|identifier|variable
+     -2      2 ->     0  definition->type-reference|ClassDeclaration|type_identifier|type
+     -2      2 ->     0  type-reference->variable|heritage|identifier|variable
+     -1      1 ->     0  type-reference->property|heritage-qualifier|property_identifier|variable.member
+     -1      1 ->     0  definition->variable|ModuleDeclaration|identifier|variable
+
+wrote C:\Users\Windows\Desktop\work\CodeTint\prototypes\out\d5-oracle.json

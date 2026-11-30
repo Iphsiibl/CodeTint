@@ -1,0 +1,90 @@
+[
+  {
+    "name": "plain capture",
+    "query": "(identifier) @id",
+    "compiled": true,
+    "captures": [
+      "alpha",
+      "BETA",
+      "foo"
+    ],
+    "correct": false
+  },
+  {
+    "name": "#any-of? (supported)",
+    "query": "((identifier) @id (#any-of? @id \"alpha\" \"Foo\"))",
+    "compiled": true,
+    "captures": [
+      "alpha"
+    ],
+    "correct": false
+  },
+  {
+    "name": "#eq? (supported)",
+    "query": "((identifier) @id (#eq? @id \"alpha\"))",
+    "compiled": true,
+    "captures": [
+      "alpha"
+    ],
+    "correct": true
+  },
+  {
+    "name": "#match? regex (supported?)",
+    "query": "((identifier) @id (#match? @id \"^[A-Z]\"))",
+    "compiled": true,
+    "captures": [
+      "BETA"
+    ],
+    "correct": false
+  },
+  {
+    "name": "#not-match? (supported?)",
+    "query": "((identifier) @id (#not-match? @id \"^[A-Z]\"))",
+    "compiled": true,
+    "captures": [
+      "alpha",
+      "foo"
+    ],
+    "correct": false
+  },
+  {
+    "name": "#lua-match? (nvim-only)",
+    "query": "((identifier) @id (#lua-match? @id \"^[A-Z]\"))",
+    "compiled": true,
+    "captures": [
+      "alpha",
+      "BETA",
+      "foo"
+    ],
+    "correct": null
+  },
+  {
+    "name": "#any-of? with wrong arity",
+    "query": "((identifier) @id (#any-of? @id))",
+    "compiled": true,
+    "captures": [],
+    "correct": false
+  },
+  {
+    "name": "#set! directive",
+    "query": "(identifier) @id (#set! \"foo\" \"bar\")",
+    "compiled": true,
+    "captures": [
+      "alpha",
+      "BETA",
+      "foo"
+    ],
+    "correct": false
+  },
+  {
+    "name": "#is? local",
+    "query": "(identifier) @id (#is? local)",
+    "compiled": true,
+    "captures": [
+      "alpha",
+      "BETA",
+      "foo"
+    ],
+    "correct": false
+  }
+]

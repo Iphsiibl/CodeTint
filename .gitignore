@@ -1,0 +1,20 @@
+# Node
+node_modules/
+
+# Prototype dependencies — installed with `npm install --ignore-scripts` so that
+# no native build step runs. See prototypes/README.md.
+prototypes/node_modules/
+
+# npm tarballs probed during the D2 grammar investigation
+prototypes/*.tgz
+prototypes/.pkgprobe/
+prototypes/package/
+
+# Real-world corpora (~60 MB). Downloaded, not source. See prototypes/README.md.
+prototypes/corpus/
+
+# Vendored grammar wasm. Re-fetched on demand by `node d2b-language-matrix.mjs`.
+prototypes/vendor/
+
+# Empty stderr captures
+prototypes/out/*.err

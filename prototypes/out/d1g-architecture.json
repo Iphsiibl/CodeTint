@@ -1,0 +1,305 @@
+{
+  "typescript": {
+    "lang": "typescript",
+    "tintStack": [
+      {
+        "path": "nvim/ecma__highlights.scm",
+        "bytes": 6263
+      },
+      {
+        "path": "nvim/typescript__highlights.scm",
+        "bytes": 3297
+      },
+      {
+        "path": "nvim/ecma__locals.scm",
+        "bytes": 745
+      },
+      {
+        "path": "nvim/typescript__locals.scm",
+        "bytes": 661
+      },
+      {
+        "path": "authored/typescript.scm",
+        "bytes": 2150
+      }
+    ],
+    "tintSourceBytes": 13120,
+    "tintPredicateAudit": {
+      "used": [
+        "match?",
+        "any-of?",
+        "eq?"
+      ],
+      "unsupported": [],
+      "silentlyIgnored": []
+    },
+    "outlineStack": [
+      {
+        "path": "authored/typescript-outline.scm",
+        "bytes": 2052
+      }
+    ],
+    "outlineSourceBytes": 2052,
+    "outlineError": null,
+    "captureRestrictions": {
+      "type": [
+        "type_identifier",
+        "predefined_type"
+      ]
+    },
+    "samples": [
+      {
+        "file": "corpus/ts/TypeScript-5.9.2/src/compiler/checker.ts",
+        "bytes": 3120980,
+        "lines": 53767,
+        "leaves": 353418,
+        "segments": 328407,
+        "avgSegmentBytes": 9.5,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 158791,
+          "variable": 60923,
+          "operator": 29896,
+          "keyword": 26977,
+          "property": 23559,
+          "call": 18282,
+          "type-reference": 9780,
+          "comment": 6626,
+          "parameter": 5764,
+          "string": 3224,
+          "definition": 2624,
+          "null": 2438,
+          "number": 1696,
+          "boolean": 1686,
+          "import": 1152
+        },
+        "topUnknownNodeTypes": [],
+        "unmappedCaptures": [],
+        "outlineSites": 2594,
+        "outlineKinds": {
+          "import": 3,
+          "enum": 19,
+          "interface": 10,
+          "property": 105,
+          "type": 8,
+          "function": 2400,
+          "method": 48,
+          "class": 1
+        }
+      },
+      {
+        "file": "corpus/ts/TypeScript-5.9.2/src/compiler/program.ts",
+        "bytes": 268287,
+        "lines": 5169,
+        "leaves": 30470,
+        "segments": 27499,
+        "avgSegmentBytes": 9.8,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 14517,
+          "variable": 4491,
+          "keyword": 2032,
+          "operator": 1841,
+          "property": 1779,
+          "call": 1384,
+          "type-reference": 1135,
+          "string": 895,
+          "parameter": 789,
+          "comment": 477,
+          "import": 334,
+          "definition": 310,
+          "null": 299,
+          "boolean": 129,
+          "number": 58
+        },
+        "topUnknownNodeTypes": [],
+        "unmappedCaptures": [],
+        "outlineSites": 276,
+        "outlineKinds": {
+          "import": 2,
+          "function": 208,
+          "interface": 11,
+          "method": 15,
+          "property": 38,
+          "enum": 2
+        }
+      },
+      {
+        "file": "corpus/ts/TypeScript-5.9.2/src/services/services.ts",
+        "bytes": 159527,
+        "lines": 3625,
+        "leaves": 20415,
+        "segments": 18293,
+        "avgSegmentBytes": 8.7,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 9826,
+          "variable": 2896,
+          "keyword": 1403,
+          "operator": 1148,
+          "property": 1074,
+          "type-reference": 944,
+          "call": 903,
+          "parameter": 463,
+          "definition": 423,
+          "import": 374,
+          "string": 351,
+          "comment": 317,
+          "null": 184,
+          "number": 67,
+          "boolean": 42
+        },
+        "topUnknownNodeTypes": [],
+        "unmappedCaptures": [],
+        "outlineSites": 398,
+        "outlineKinds": {
+          "import": 6,
+          "function": 138,
+          "class": 13,
+          "property": 137,
+          "method": 102,
+          "interface": 1,
+          "type": 1
+        }
+      }
+    ],
+    "aggregate": {
+      "leaves": 404303,
+      "colouredPct": 100,
+      "rolesPresent": [
+        "boolean",
+        "call",
+        "comment",
+        "definition",
+        "import",
+        "keyword",
+        "null",
+        "number",
+        "operator",
+        "parameter",
+        "property",
+        "punctuation",
+        "string",
+        "type-reference",
+        "variable"
+      ],
+      "rolesMissing": [
+        "export",
+        "unknown"
+      ]
+    }
+  },
+  "tsx": {
+    "lang": "tsx",
+    "tintStack": [
+      {
+        "path": "nvim/ecma__highlights.scm",
+        "bytes": 6263
+      },
+      {
+        "path": "nvim/typescript__highlights.scm",
+        "bytes": 3297
+      },
+      {
+        "path": "nvim/jsx__highlights.scm",
+        "bytes": 3127
+      },
+      {
+        "path": "nvim/ecma__locals.scm",
+        "bytes": 745
+      },
+      {
+        "path": "nvim/typescript__locals.scm",
+        "bytes": 661
+      },
+      {
+        "path": "authored/typescript.scm",
+        "bytes": 2150
+      }
+    ],
+    "tintSourceBytes": 16248,
+    "tintPredicateAudit": {
+      "used": [
+        "match?",
+        "any-of?",
+        "eq?"
+      ],
+      "unsupported": [],
+      "silentlyIgnored": []
+    },
+    "outlineStack": [
+      {
+        "path": "authored/typescript-outline.scm",
+        "bytes": 2052
+      }
+    ],
+    "outlineSourceBytes": 2052,
+    "outlineError": null,
+    "captureRestrictions": {
+      "type": [
+        "type_identifier",
+        "predefined_type"
+      ]
+    },
+    "samples": [
+      {
+        "file": "corpus/tsx/query-main/packages/react-query/src/useQuery.ts",
+        "bytes": 10691,
+        "lines": 298,
+        "leaves": 235,
+        "segments": 210,
+        "avgSegmentBytes": 50.9,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 95,
+          "type-reference": 56,
+          "keyword": 25,
+          "import": 25,
+          "operator": 12,
+          "parameter": 8,
+          "variable": 6,
+          "string": 3,
+          "comment": 3,
+          "definition": 1,
+          "call": 1
+        },
+        "topUnknownNodeTypes": [],
+        "unmappedCaptures": [],
+        "outlineSites": 6,
+        "outlineKinds": {
+          "import": 5,
+          "function": 1
+        }
+      }
+    ],
+    "aggregate": {
+      "leaves": 235,
+      "colouredPct": 100,
+      "rolesPresent": [
+        "call",
+        "comment",
+        "definition",
+        "import",
+        "keyword",
+        "operator",
+        "parameter",
+        "punctuation",
+        "string",
+        "type-reference",
+        "variable"
+      ],
+      "rolesMissing": [
+        "export",
+        "property",
+        "number",
+        "boolean",
+        "null",
+        "unknown"
+      ]
+    }
+  }
+}

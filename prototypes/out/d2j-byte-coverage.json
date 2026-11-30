@@ -1,0 +1,441 @@
+{
+  "languages": {
+    "typescript": {
+      "code": {
+        "label": "TypeScript",
+        "segments": 94,
+        "leafColouredPct": 100,
+        "leafUnknownPct": 0,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 0,
+        "bytes": 425,
+        "colouredBytes": 341,
+        "colouredBytePct": 80.24,
+        "unknownBytes": 0,
+        "unknownBytePct": 0,
+        "gapBytes": 84,
+        "gapBytePct": 19.76,
+        "roleCounts": {
+          "punctuation": 42,
+          "keyword": 18,
+          "string": 12,
+          "type-reference": 8,
+          "variable": 6,
+          "property": 5,
+          "import": 4,
+          "definition": 4,
+          "operator": 3,
+          "call": 3,
+          "parameter": 2,
+          "number": 2
+        }
+      },
+      "folded": {
+        "label": "TypeScript",
+        "segments": 94,
+        "leafColouredPct": 100,
+        "leafUnknownPct": 0,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 0,
+        "bytes": 425,
+        "colouredBytes": 341,
+        "colouredBytePct": 80.24,
+        "unknownBytes": 0,
+        "unknownBytePct": 0,
+        "gapBytes": 84,
+        "gapBytePct": 19.76,
+        "roleCounts": {
+          "punctuation": 42,
+          "keyword": 18,
+          "string": 12,
+          "type-reference": 8,
+          "variable": 6,
+          "property": 5,
+          "import": 4,
+          "definition": 4,
+          "operator": 3,
+          "call": 3,
+          "parameter": 2,
+          "number": 2
+        }
+      }
+    },
+    "tsx": {
+      "code": {
+        "label": "TSX",
+        "segments": 55,
+        "leafColouredPct": 95.31,
+        "leafUnknownPct": 4.69,
+        "unknownExplicitLeaves": 2,
+        "unknownGapLeaves": 1,
+        "bytes": 229,
+        "colouredBytes": 158,
+        "colouredBytePct": 69,
+        "unknownBytes": 28,
+        "unknownBytePct": 12.23,
+        "gapBytes": 71,
+        "gapBytePct": 31,
+        "roleCounts": {
+          "punctuation": 28,
+          "variable": 7,
+          "operator": 7,
+          "keyword": 6,
+          "import": 5,
+          "unknown": 3,
+          "property": 2,
+          "call": 2,
+          "definition": 1,
+          "parameter": 1,
+          "type-reference": 1,
+          "number": 1
+        }
+      },
+      "folded": {
+        "label": "TSX",
+        "segments": 55,
+        "leafColouredPct": 96.88,
+        "leafUnknownPct": 3.13,
+        "unknownExplicitLeaves": 2,
+        "unknownGapLeaves": 0,
+        "bytes": 229,
+        "colouredBytes": 160,
+        "colouredBytePct": 69.87,
+        "unknownBytes": 26,
+        "unknownBytePct": 11.35,
+        "gapBytes": 69,
+        "gapBytePct": 30.13,
+        "roleCounts": {
+          "punctuation": 32,
+          "keyword": 8,
+          "import": 5,
+          "variable": 5,
+          "operator": 4,
+          "property": 2,
+          "call": 2,
+          "unknown": 2,
+          "definition": 1,
+          "parameter": 1,
+          "type-reference": 1,
+          "number": 1
+        }
+      }
+    },
+    "javascript": {
+      "code": {
+        "label": "JavaScript",
+        "segments": 45,
+        "leafColouredPct": 100,
+        "leafUnknownPct": 0,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 0,
+        "bytes": 174,
+        "colouredBytes": 133,
+        "colouredBytePct": 76.44,
+        "unknownBytes": 0,
+        "unknownBytePct": 0,
+        "gapBytes": 41,
+        "gapBytePct": 23.56,
+        "roleCounts": {
+          "punctuation": 22,
+          "keyword": 6,
+          "string": 6,
+          "variable": 5,
+          "call": 3,
+          "operator": 2,
+          "property": 2,
+          "definition": 1,
+          "parameter": 1,
+          "type-reference": 1,
+          "null": 1
+        }
+      },
+      "folded": {
+        "label": "JavaScript",
+        "segments": 45,
+        "leafColouredPct": 100,
+        "leafUnknownPct": 0,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 0,
+        "bytes": 174,
+        "colouredBytes": 133,
+        "colouredBytePct": 76.44,
+        "unknownBytes": 0,
+        "unknownBytePct": 0,
+        "gapBytes": 41,
+        "gapBytePct": 23.56,
+        "roleCounts": {
+          "punctuation": 22,
+          "keyword": 6,
+          "string": 6,
+          "variable": 5,
+          "call": 3,
+          "operator": 2,
+          "property": 2,
+          "definition": 1,
+          "parameter": 1,
+          "type-reference": 1,
+          "null": 1
+        }
+      }
+    },
+    "json": {
+      "code": {
+        "label": "JSON",
+        "segments": 24,
+        "leafColouredPct": 100,
+        "leafUnknownPct": 0,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 0,
+        "bytes": 120,
+        "colouredBytes": 98,
+        "colouredBytePct": 81.67,
+        "unknownBytes": 0,
+        "unknownBytePct": 0,
+        "gapBytes": 22,
+        "gapBytePct": 18.33,
+        "roleCounts": {
+          "punctuation": 15,
+          "property": 15,
+          "string": 12,
+          "number": 1
+        }
+      },
+      "folded": {
+        "label": "JSON",
+        "segments": 33,
+        "leafColouredPct": 100,
+        "leafUnknownPct": 0,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 0,
+        "bytes": 120,
+        "colouredBytes": 98,
+        "colouredBytePct": 81.67,
+        "unknownBytes": 0,
+        "unknownBytePct": 0,
+        "gapBytes": 22,
+        "gapBytePct": 18.33,
+        "roleCounts": {
+          "punctuation": 33,
+          "property": 5,
+          "string": 4,
+          "number": 1
+        }
+      }
+    },
+    "css": {
+      "code": {
+        "label": "CSS",
+        "segments": 50,
+        "leafColouredPct": 100,
+        "leafUnknownPct": 0,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 0,
+        "bytes": 179,
+        "colouredBytes": 125,
+        "colouredBytePct": 69.83,
+        "unknownBytes": 0,
+        "unknownBytePct": 0,
+        "gapBytes": 54,
+        "gapBytePct": 30.17,
+        "roleCounts": {
+          "punctuation": 32,
+          "property": 7,
+          "string": 5,
+          "type-reference": 3,
+          "definition": 2,
+          "variable": 2,
+          "keyword": 1
+        }
+      },
+      "folded": {
+        "label": "CSS",
+        "segments": 50,
+        "leafColouredPct": 100,
+        "leafUnknownPct": 0,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 0,
+        "bytes": 179,
+        "colouredBytes": 125,
+        "colouredBytePct": 69.83,
+        "unknownBytes": 0,
+        "unknownBytePct": 0,
+        "gapBytes": 54,
+        "gapBytePct": 30.17,
+        "roleCounts": {
+          "punctuation": 32,
+          "property": 7,
+          "string": 5,
+          "type-reference": 3,
+          "definition": 2,
+          "variable": 2,
+          "keyword": 1
+        }
+      }
+    },
+    "html": {
+      "code": {
+        "label": "HTML",
+        "segments": 39,
+        "leafColouredPct": 32.29,
+        "leafUnknownPct": 67.71,
+        "unknownExplicitLeaves": 3,
+        "unknownGapLeaves": 62,
+        "bytes": 287,
+        "colouredBytes": 72,
+        "colouredBytePct": 25.09,
+        "unknownBytes": 161,
+        "unknownBytePct": 56.1,
+        "gapBytes": 215,
+        "gapBytePct": 74.91,
+        "roleCounts": {
+          "unknown": 65,
+          "string": 21,
+          "operator": 7,
+          "variable": 3
+        }
+      },
+      "folded": {
+        "label": "HTML",
+        "segments": 79,
+        "leafColouredPct": 97.92,
+        "leafUnknownPct": 2.08,
+        "unknownExplicitLeaves": 1,
+        "unknownGapLeaves": 1,
+        "bytes": 287,
+        "colouredBytes": 229,
+        "colouredBytePct": 79.79,
+        "unknownBytes": 4,
+        "unknownBytePct": 1.39,
+        "gapBytes": 58,
+        "gapBytePct": 20.21,
+        "roleCounts": {
+          "punctuation": 38,
+          "string": 21,
+          "keyword": 20,
+          "property": 7,
+          "operator": 7,
+          "unknown": 2,
+          "variable": 1
+        }
+      }
+    },
+    "markdown": {
+      "code": {
+        "label": "Markdown",
+        "segments": 38,
+        "leafColouredPct": 32.2,
+        "leafUnknownPct": 67.8,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 40,
+        "bytes": 209,
+        "colouredBytes": 17,
+        "colouredBytePct": 8.13,
+        "unknownBytes": 73,
+        "unknownBytePct": 34.93,
+        "gapBytes": 192,
+        "gapBytePct": 91.87,
+        "roleCounts": {
+          "unknown": 40,
+          "punctuation": 18,
+          "variable": 1
+        }
+      },
+      "folded": {
+        "label": "Markdown",
+        "segments": 40,
+        "leafColouredPct": 47.46,
+        "leafUnknownPct": 52.54,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 31,
+        "bytes": 209,
+        "colouredBytes": 38,
+        "colouredBytePct": 18.18,
+        "unknownBytes": 52,
+        "unknownBytePct": 24.88,
+        "gapBytes": 171,
+        "gapBytePct": 81.82,
+        "roleCounts": {
+          "unknown": 31,
+          "punctuation": 20,
+          "keyword": 4,
+          "string": 3,
+          "variable": 1
+        }
+      }
+    },
+    "yaml": {
+      "code": {
+        "label": "YAML",
+        "segments": 32,
+        "leafColouredPct": 100,
+        "leafUnknownPct": 0,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 0,
+        "bytes": 166,
+        "colouredBytes": 119,
+        "colouredBytePct": 71.69,
+        "unknownBytes": 0,
+        "unknownBytePct": 0,
+        "gapBytes": 47,
+        "gapBytePct": 28.31,
+        "roleCounts": {
+          "punctuation": 15,
+          "property": 11,
+          "string": 5,
+          "number": 1
+        }
+      },
+      "folded": {
+        "label": "YAML",
+        "segments": 32,
+        "leafColouredPct": 100,
+        "leafUnknownPct": 0,
+        "unknownExplicitLeaves": 0,
+        "unknownGapLeaves": 0,
+        "bytes": 166,
+        "colouredBytes": 119,
+        "colouredBytePct": 71.69,
+        "unknownBytes": 0,
+        "unknownBytePct": 0,
+        "gapBytes": 47,
+        "gapBytePct": 28.31,
+        "roleCounts": {
+          "punctuation": 15,
+          "property": 11,
+          "string": 5,
+          "number": 1
+        }
+      }
+    }
+  },
+  "markdownTwoPass": {
+    "folded": {
+      "inlineFragments": 5,
+      "inlineCaptures": 24,
+      "segments": 45,
+      "leafColouredPct": 47.46,
+      "bytes": 209,
+      "colouredBytes": 66,
+      "colouredBytePct": 31.58,
+      "unknownBytes": 33,
+      "unknownBytePct": 15.79,
+      "gapBytes": 143,
+      "gapBytePct": 68.42,
+      "mergedOverlaps": 0
+    },
+    "extended": {
+      "inlineFragments": 5,
+      "inlineCaptures": 24,
+      "segments": 45,
+      "leafColouredPct": 47.46,
+      "bytes": 209,
+      "colouredBytes": 66,
+      "colouredBytePct": 31.58,
+      "unknownBytes": 33,
+      "unknownBytePct": 15.79,
+      "gapBytes": 143,
+      "gapBytePct": 68.42,
+      "mergedOverlaps": 0
+    }
+  }
+}

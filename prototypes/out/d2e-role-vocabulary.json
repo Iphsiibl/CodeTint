@@ -1,0 +1,749 @@
+{
+  "code": {
+    "perLang": {
+      "typescript": {
+        "leaves": 30470,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 14517,
+          "variable": 4491,
+          "keyword": 2032,
+          "operator": 1841,
+          "property": 1779,
+          "call": 1384,
+          "type-reference": 1135,
+          "string": 895,
+          "parameter": 789,
+          "comment": 477,
+          "import": 334,
+          "definition": 310,
+          "null": 299,
+          "boolean": 129,
+          "number": 58
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "tsx": {
+        "leaves": 235,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 95,
+          "type-reference": 56,
+          "keyword": 25,
+          "import": 25,
+          "operator": 12,
+          "parameter": 8,
+          "variable": 6,
+          "string": 3,
+          "comment": 3,
+          "definition": 1,
+          "call": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "javascript": {
+        "leaves": 89,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 42,
+          "variable": 11,
+          "keyword": 10,
+          "property": 5,
+          "operator": 4,
+          "number": 4,
+          "definition": 3,
+          "string": 3,
+          "parameter": 2,
+          "type-reference": 2,
+          "call": 1,
+          "null": 1,
+          "boolean": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "json": {
+        "leaves": 45,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 18,
+          "property": 18,
+          "number": 4,
+          "string": 3,
+          "boolean": 1,
+          "null": 1
+        },
+        "unmappedCaptures": [
+          {
+            "capture": "conceal",
+            "count": 14
+          }
+        ],
+        "topUnknownNodeTypes": []
+      },
+      "css": {
+        "leaves": 50,
+        "colouredPct": 98,
+        "unknownPct": 2,
+        "roleCounts": {
+          "punctuation": 31,
+          "property": 6,
+          "type-reference": 5,
+          "string": 4,
+          "definition": 1,
+          "variable": 1,
+          "unknown": 1,
+          "keyword": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": [
+          {
+            "type": "plain_value",
+            "count": 1
+          }
+        ]
+      },
+      "html": {
+        "leaves": 68,
+        "colouredPct": 23.53,
+        "unknownPct": 76.47,
+        "roleCounts": {
+          "unknown": 52,
+          "string": 10,
+          "variable": 3,
+          "operator": 3
+        },
+        "unmappedCaptures": [
+          {
+            "capture": "tag.delimiter",
+            "count": 32
+          },
+          {
+            "capture": "tag",
+            "count": 15
+          },
+          {
+            "capture": "tag.attribute",
+            "count": 3
+          },
+          {
+            "capture": "_tag",
+            "count": 2
+          },
+          {
+            "capture": "markup.heading",
+            "count": 1
+          },
+          {
+            "capture": "markup.heading.1",
+            "count": 1
+          }
+        ],
+        "topUnknownNodeTypes": [
+          {
+            "type": "tag_name",
+            "count": 15
+          },
+          {
+            "type": ">",
+            "count": 15
+          },
+          {
+            "type": "<",
+            "count": 8
+          },
+          {
+            "type": "</",
+            "count": 7
+          },
+          {
+            "type": "text",
+            "count": 4
+          },
+          {
+            "type": "attribute_name",
+            "count": 3
+          }
+        ]
+      },
+      "markdown": {
+        "leaves": 29,
+        "colouredPct": 13.79,
+        "unknownPct": 86.21,
+        "roleCounts": {
+          "unknown": 25,
+          "punctuation": 3,
+          "variable": 1
+        },
+        "unmappedCaptures": [
+          {
+            "capture": "markup.raw.block",
+            "count": 3
+          },
+          {
+            "capture": "markup.list",
+            "count": 2
+          },
+          {
+            "capture": "markup.heading.1",
+            "count": 1
+          }
+        ],
+        "topUnknownNodeTypes": [
+          {
+            "type": "*",
+            "count": 4
+          },
+          {
+            "type": "inline",
+            "count": 3
+          },
+          {
+            "type": "`",
+            "count": 2
+          },
+          {
+            "type": "/",
+            "count": 2
+          },
+          {
+            "type": ".",
+            "count": 2
+          },
+          {
+            "type": "list_marker_minus",
+            "count": 2
+          },
+          {
+            "type": "fenced_code_block_delimiter",
+            "count": 2
+          },
+          {
+            "type": "atx_h1_marker",
+            "count": 1
+          },
+          {
+            "type": "[",
+            "count": 1
+          },
+          {
+            "type": "]",
+            "count": 1
+          },
+          {
+            "type": "(",
+            "count": 1
+          },
+          {
+            "type": ":",
+            "count": 1
+          }
+        ]
+      },
+      "yaml": {
+        "leaves": 20,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 8,
+          "property": 6,
+          "number": 3,
+          "string": 1,
+          "boolean": 1,
+          "null": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      }
+    },
+    "aggregate": {
+      "leaves": 31006,
+      "colouredPct": 99.75,
+      "paletteSize": 16,
+      "palette": [
+        "boolean",
+        "call",
+        "comment",
+        "definition",
+        "import",
+        "keyword",
+        "null",
+        "number",
+        "operator",
+        "parameter",
+        "property",
+        "punctuation",
+        "string",
+        "type-reference",
+        "unknown",
+        "variable"
+      ],
+      "ruleCount": 53
+    }
+  },
+  "folded": {
+    "perLang": {
+      "typescript": {
+        "leaves": 30470,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 14517,
+          "variable": 4491,
+          "keyword": 2032,
+          "operator": 1841,
+          "property": 1779,
+          "call": 1384,
+          "type-reference": 1135,
+          "string": 895,
+          "parameter": 789,
+          "comment": 477,
+          "import": 334,
+          "definition": 310,
+          "null": 299,
+          "boolean": 129,
+          "number": 58
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "tsx": {
+        "leaves": 235,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 95,
+          "type-reference": 56,
+          "keyword": 25,
+          "import": 25,
+          "operator": 12,
+          "parameter": 8,
+          "variable": 6,
+          "string": 3,
+          "comment": 3,
+          "definition": 1,
+          "call": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "javascript": {
+        "leaves": 89,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 42,
+          "variable": 11,
+          "keyword": 10,
+          "property": 5,
+          "operator": 4,
+          "number": 4,
+          "definition": 3,
+          "string": 3,
+          "parameter": 2,
+          "type-reference": 2,
+          "call": 1,
+          "null": 1,
+          "boolean": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "json": {
+        "leaves": 45,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 32,
+          "property": 6,
+          "number": 4,
+          "string": 1,
+          "boolean": 1,
+          "null": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "css": {
+        "leaves": 50,
+        "colouredPct": 98,
+        "unknownPct": 2,
+        "roleCounts": {
+          "punctuation": 31,
+          "property": 6,
+          "type-reference": 5,
+          "string": 4,
+          "definition": 1,
+          "variable": 1,
+          "unknown": 1,
+          "keyword": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": [
+          {
+            "type": "plain_value",
+            "count": 1
+          }
+        ]
+      },
+      "html": {
+        "leaves": 68,
+        "colouredPct": 97.06,
+        "unknownPct": 2.94,
+        "roleCounts": {
+          "punctuation": 32,
+          "keyword": 17,
+          "string": 10,
+          "property": 3,
+          "operator": 3,
+          "unknown": 2,
+          "variable": 1
+        },
+        "unmappedCaptures": [
+          {
+            "capture": "_tag",
+            "count": 2
+          }
+        ],
+        "topUnknownNodeTypes": [
+          {
+            "type": "text",
+            "count": 2
+          }
+        ]
+      },
+      "markdown": {
+        "leaves": 29,
+        "colouredPct": 41.38,
+        "unknownPct": 58.62,
+        "roleCounts": {
+          "unknown": 17,
+          "punctuation": 5,
+          "string": 4,
+          "keyword": 2,
+          "variable": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": [
+          {
+            "type": "*",
+            "count": 4
+          },
+          {
+            "type": "`",
+            "count": 2
+          },
+          {
+            "type": "/",
+            "count": 2
+          },
+          {
+            "type": ".",
+            "count": 2
+          },
+          {
+            "type": "inline",
+            "count": 2
+          },
+          {
+            "type": "[",
+            "count": 1
+          },
+          {
+            "type": "]",
+            "count": 1
+          },
+          {
+            "type": "(",
+            "count": 1
+          },
+          {
+            "type": ":",
+            "count": 1
+          },
+          {
+            "type": ")",
+            "count": 1
+          }
+        ]
+      },
+      "yaml": {
+        "leaves": 20,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 8,
+          "property": 6,
+          "number": 3,
+          "string": 1,
+          "boolean": 1,
+          "null": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      }
+    },
+    "aggregate": {
+      "leaves": 31006,
+      "colouredPct": 99.94,
+      "paletteSize": 16,
+      "palette": [
+        "boolean",
+        "call",
+        "comment",
+        "definition",
+        "import",
+        "keyword",
+        "null",
+        "number",
+        "operator",
+        "parameter",
+        "property",
+        "punctuation",
+        "string",
+        "type-reference",
+        "unknown",
+        "variable"
+      ],
+      "ruleCount": 81
+    }
+  },
+  "extended": {
+    "perLang": {
+      "typescript": {
+        "leaves": 30470,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 14517,
+          "variable": 4491,
+          "keyword": 2032,
+          "operator": 1841,
+          "property": 1779,
+          "call": 1384,
+          "type-reference": 1135,
+          "string": 895,
+          "parameter": 789,
+          "comment": 477,
+          "import": 334,
+          "definition": 310,
+          "null": 299,
+          "boolean": 129,
+          "number": 58
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "tsx": {
+        "leaves": 235,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 95,
+          "type-reference": 56,
+          "keyword": 25,
+          "import": 25,
+          "operator": 12,
+          "parameter": 8,
+          "variable": 6,
+          "string": 3,
+          "comment": 3,
+          "definition": 1,
+          "call": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "javascript": {
+        "leaves": 89,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 42,
+          "variable": 11,
+          "keyword": 10,
+          "property": 5,
+          "operator": 4,
+          "number": 4,
+          "definition": 3,
+          "string": 3,
+          "parameter": 2,
+          "type-reference": 2,
+          "call": 1,
+          "null": 1,
+          "boolean": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "json": {
+        "leaves": 45,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 32,
+          "property": 6,
+          "number": 4,
+          "string": 1,
+          "boolean": 1,
+          "null": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      },
+      "css": {
+        "leaves": 50,
+        "colouredPct": 98,
+        "unknownPct": 2,
+        "roleCounts": {
+          "punctuation": 31,
+          "property": 6,
+          "type-reference": 5,
+          "string": 4,
+          "definition": 1,
+          "variable": 1,
+          "unknown": 1,
+          "keyword": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": [
+          {
+            "type": "plain_value",
+            "count": 1
+          }
+        ]
+      },
+      "html": {
+        "leaves": 68,
+        "colouredPct": 97.06,
+        "unknownPct": 2.94,
+        "roleCounts": {
+          "punctuation": 32,
+          "tag": 15,
+          "string": 10,
+          "attribute": 3,
+          "operator": 3,
+          "heading": 2,
+          "unknown": 2,
+          "variable": 1
+        },
+        "unmappedCaptures": [
+          {
+            "capture": "_tag",
+            "count": 2
+          }
+        ],
+        "topUnknownNodeTypes": [
+          {
+            "type": "text",
+            "count": 2
+          }
+        ]
+      },
+      "markdown": {
+        "leaves": 29,
+        "colouredPct": 41.38,
+        "unknownPct": 58.62,
+        "roleCounts": {
+          "unknown": 17,
+          "punctuation": 5,
+          "code-block": 4,
+          "heading": 2,
+          "variable": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": [
+          {
+            "type": "*",
+            "count": 4
+          },
+          {
+            "type": "`",
+            "count": 2
+          },
+          {
+            "type": "/",
+            "count": 2
+          },
+          {
+            "type": ".",
+            "count": 2
+          },
+          {
+            "type": "inline",
+            "count": 2
+          },
+          {
+            "type": "[",
+            "count": 1
+          },
+          {
+            "type": "]",
+            "count": 1
+          },
+          {
+            "type": "(",
+            "count": 1
+          },
+          {
+            "type": ":",
+            "count": 1
+          },
+          {
+            "type": ")",
+            "count": 1
+          }
+        ]
+      },
+      "yaml": {
+        "leaves": 20,
+        "colouredPct": 100,
+        "unknownPct": 0,
+        "roleCounts": {
+          "punctuation": 8,
+          "property": 6,
+          "number": 3,
+          "string": 1,
+          "boolean": 1,
+          "null": 1
+        },
+        "unmappedCaptures": [],
+        "topUnknownNodeTypes": []
+      }
+    },
+    "aggregate": {
+      "leaves": 31006,
+      "colouredPct": 99.94,
+      "paletteSize": 20,
+      "palette": [
+        "attribute",
+        "boolean",
+        "call",
+        "code-block",
+        "comment",
+        "definition",
+        "heading",
+        "import",
+        "keyword",
+        "null",
+        "number",
+        "operator",
+        "parameter",
+        "property",
+        "punctuation",
+        "string",
+        "tag",
+        "type-reference",
+        "unknown",
+        "variable"
+      ],
+      "ruleCount": 96
+    }
+  }
+}

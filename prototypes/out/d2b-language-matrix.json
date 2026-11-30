@@ -1,0 +1,516 @@
+[
+  {
+    "id": "typescript",
+    "wasm": "node_modules/tree-sitter-typescript/tree-sitter-typescript.wasm",
+    "raw": 1413849,
+    "gzip": 139163,
+    "brotli": 93152,
+    "loadMs": 5.45,
+    "abi": 14,
+    "nodeTypes": 383,
+    "queryBytes": 13190,
+    "queryFiles": [
+      {
+        "path": "nvim/ecma__highlights.scm",
+        "bytes": 6263
+      },
+      {
+        "path": "nvim/typescript__highlights.scm",
+        "bytes": 3297
+      },
+      {
+        "path": "nvim/ecma__locals.scm",
+        "bytes": 815
+      },
+      {
+        "path": "nvim/typescript__locals.scm",
+        "bytes": 661
+      },
+      {
+        "path": "authored/typescript.scm",
+        "bytes": 2150
+      }
+    ],
+    "predicateAudit": {
+      "used": [
+        "match?",
+        "any-of?",
+        "eq?",
+        "set!"
+      ],
+      "unsupported": [],
+      "silentlyIgnored": []
+    },
+    "queryCompiles": true,
+    "captureCount": 66,
+    "outlineCompiles": true,
+    "sampleKind": "corpus file",
+    "sampleBytes": 3120982,
+    "parseMs": 640.38,
+    "rootType": "program",
+    "rootHasError": false,
+    "captureMs": 1428.74,
+    "captures": 546248,
+    "captureNames": [
+      "boolean",
+      "character.special",
+      "comment",
+      "comment.documentation",
+      "constant",
+      "constant.builtin",
+      "constructor",
+      "definition.class",
+      "definition.enum",
+      "definition.function",
+      "definition.interface",
+      "definition.method",
+      "definition.property",
+      "definition.type",
+      "function",
+      "function.builtin",
+      "function.call",
+      "function.method",
+      "function.method.call",
+      "import",
+      "import.source",
+      "keyword",
+      "keyword.conditional",
+      "keyword.conditional.ternary",
+      "keyword.exception",
+      "keyword.function",
+      "keyword.import",
+      "keyword.modifier",
+      "keyword.operator",
+      "keyword.repeat",
+      "keyword.return",
+      "keyword.type",
+      "label",
+      "local.definition",
+      "local.definition.function",
+      "local.definition.import",
+      "local.definition.parameter",
+      "local.definition.var",
+      "local.reference",
+      "local.scope",
+      "module",
+      "none",
+      "number",
+      "operator",
+      "punctuation.bracket",
+      "punctuation.delimiter",
+      "punctuation.special",
+      "reference.call",
+      "reference.class",
+      "spell",
+      "string",
+      "string.escape",
+      "string.regexp",
+      "type",
+      "type.builtin",
+      "variable",
+      "variable.builtin",
+      "variable.member",
+      "variable.parameter"
+    ]
+  },
+  {
+    "id": "tsx",
+    "wasm": "node_modules/tree-sitter-typescript/tree-sitter-tsx.wasm",
+    "raw": 1445638,
+    "gzip": 142518,
+    "brotli": 99258,
+    "loadMs": 2.77,
+    "abi": 14,
+    "nodeTypes": 400,
+    "queryBytes": 16387,
+    "queryFiles": [
+      {
+        "path": "nvim/ecma__highlights.scm",
+        "bytes": 6263
+      },
+      {
+        "path": "nvim/typescript__highlights.scm",
+        "bytes": 3297
+      },
+      {
+        "path": "nvim/jsx__highlights.scm",
+        "bytes": 3196
+      },
+      {
+        "path": "nvim/ecma__locals.scm",
+        "bytes": 815
+      },
+      {
+        "path": "nvim/typescript__locals.scm",
+        "bytes": 661
+      },
+      {
+        "path": "authored/typescript.scm",
+        "bytes": 2150
+      }
+    ],
+    "predicateAudit": {
+      "used": [
+        "match?",
+        "any-of?",
+        "eq?",
+        "set!"
+      ],
+      "unsupported": [],
+      "silentlyIgnored": []
+    },
+    "queryCompiles": true,
+    "captureCount": 87,
+    "outlineCompiles": true,
+    "sampleKind": "corpus file",
+    "sampleBytes": 10709,
+    "parseMs": 3.63,
+    "rootType": "program",
+    "rootHasError": false,
+    "captureMs": 1.12,
+    "captures": 347,
+    "captureNames": [
+      "comment",
+      "definition.function",
+      "function",
+      "function.call",
+      "import",
+      "import.source",
+      "keyword",
+      "keyword.function",
+      "keyword.import",
+      "keyword.return",
+      "local.definition",
+      "local.definition.function",
+      "local.definition.import",
+      "local.reference",
+      "local.scope",
+      "operator",
+      "punctuation.bracket",
+      "punctuation.delimiter",
+      "punctuation.special",
+      "reference.call",
+      "spell",
+      "string",
+      "type",
+      "type.builtin",
+      "variable",
+      "variable.parameter"
+    ]
+  },
+  {
+    "id": "javascript",
+    "wasm": "node_modules/tree-sitter-javascript/tree-sitter-javascript.wasm",
+    "raw": 411770,
+    "gzip": 50662,
+    "brotli": 37757,
+    "loadMs": 1.97,
+    "abi": 15,
+    "nodeTypes": 265,
+    "queryBytes": 8990,
+    "queryFiles": [
+      {
+        "path": "nvim/ecma__highlights.scm",
+        "bytes": 6263
+      },
+      {
+        "path": "nvim/javascript__highlights.scm",
+        "bytes": 1261
+      },
+      {
+        "path": "nvim/javascript__locals.scm",
+        "bytes": 1464
+      }
+    ],
+    "predicateAudit": {
+      "used": [
+        "match?",
+        "any-of?",
+        "eq?",
+        "bar",
+        "set!"
+      ],
+      "unsupported": [
+        "bar"
+      ],
+      "silentlyIgnored": []
+    },
+    "queryCompiles": true,
+    "captureCount": 48,
+    "sampleKind": "inline fixture",
+    "sampleBytes": 195,
+    "parseMs": 1.84,
+    "rootType": "program",
+    "rootHasError": false,
+    "captureMs": 0.37,
+    "captures": 83,
+    "captureNames": [
+      "constructor",
+      "function",
+      "function.method",
+      "function.method.call",
+      "keyword",
+      "keyword.function",
+      "keyword.import",
+      "keyword.operator",
+      "keyword.return",
+      "keyword.type",
+      "local.definition.function",
+      "local.definition.parameter",
+      "local.definition.var",
+      "local.reference",
+      "none",
+      "number",
+      "operator",
+      "punctuation.bracket",
+      "punctuation.delimiter",
+      "punctuation.special",
+      "string",
+      "type",
+      "variable",
+      "variable.builtin",
+      "variable.member",
+      "variable.parameter"
+    ]
+  },
+  {
+    "id": "json",
+    "wasm": "node_modules/tree-sitter-json/tree-sitter-json.wasm",
+    "raw": 5596,
+    "gzip": 2230,
+    "brotli": 1876,
+    "loadMs": 0.76,
+    "abi": 14,
+    "nodeTypes": 25,
+    "queryBytes": 412,
+    "queryFiles": [
+      {
+        "path": "nvim/json__highlights.scm",
+        "bytes": 412
+      }
+    ],
+    "predicateAudit": {
+      "used": [
+        "set!",
+        "eq?"
+      ],
+      "unsupported": [],
+      "silentlyIgnored": []
+    },
+    "queryCompiles": true,
+    "captureCount": 9,
+    "sampleKind": "inline fixture",
+    "sampleBytes": 101,
+    "parseMs": 0.29,
+    "rootType": "document",
+    "rootHasError": false,
+    "captureMs": 0.1,
+    "captures": 45,
+    "captureNames": [
+      "boolean",
+      "conceal",
+      "constant.builtin",
+      "number",
+      "property",
+      "punctuation.bracket",
+      "punctuation.delimiter",
+      "string"
+    ]
+  },
+  {
+    "id": "css",
+    "wasm": "node_modules/tree-sitter-css/tree-sitter-css.wasm",
+    "raw": 128668,
+    "gzip": 21510,
+    "brotli": 15453,
+    "loadMs": 1.41,
+    "abi": 15,
+    "nodeTypes": 151,
+    "queryBytes": 1161,
+    "queryFiles": [
+      {
+        "path": "nvim/css__highlights.scm",
+        "bytes": 1161
+      }
+    ],
+    "predicateAudit": {
+      "used": [
+        "match?"
+      ],
+      "unsupported": [],
+      "silentlyIgnored": []
+    },
+    "queryCompiles": true,
+    "captureCount": 23,
+    "sampleKind": "inline fixture",
+    "sampleBytes": 177,
+    "parseMs": 2.9,
+    "rootType": "stylesheet",
+    "rootHasError": false,
+    "captureMs": 0.18,
+    "captures": 57,
+    "captureNames": [
+      "attribute",
+      "function",
+      "keyword.directive",
+      "number",
+      "property",
+      "punctuation.bracket",
+      "punctuation.delimiter",
+      "string",
+      "type",
+      "variable"
+    ]
+  },
+  {
+    "id": "html",
+    "wasm": "node_modules/tree-sitter-html/tree-sitter-html.wasm",
+    "raw": 18385,
+    "gzip": 6795,
+    "brotli": 5617,
+    "loadMs": 0.91,
+    "abi": 14,
+    "nodeTypes": 41,
+    "queryBytes": 765,
+    "queryFiles": [
+      {
+        "path": "nvim/html__highlights.scm",
+        "bytes": 93
+      },
+      {
+        "path": "nvim/html__injections.scm",
+        "bytes": 671
+      }
+    ],
+    "predicateAudit": {
+      "used": [
+        "any-of?",
+        "set!",
+        "eq?"
+      ],
+      "unsupported": [],
+      "silentlyIgnored": []
+    },
+    "queryCompiles": true,
+    "captureCount": 8,
+    "sampleKind": "inline fixture",
+    "sampleBytes": 180,
+    "parseMs": 0.96,
+    "rootType": "document",
+    "rootHasError": false,
+    "captureMs": 0.16,
+    "captures": 3,
+    "captureNames": [
+      "character.special",
+      "constant",
+      "tag.delimiter"
+    ]
+  },
+  {
+    "id": "markdown",
+    "wasm": "vendor/tree-sitter-markdown.wasm",
+    "raw": 388363,
+    "gzip": 61984,
+    "brotli": 42568,
+    "loadMs": 2.73,
+    "abi": 15,
+    "nodeTypes": 207,
+    "queryBytes": 3332,
+    "queryFiles": [
+      {
+        "path": "nvim/markdown__highlights.scm",
+        "bytes": 2646
+      },
+      {
+        "path": "nvim/markdown__injections.scm",
+        "bytes": 685
+      }
+    ],
+    "predicateAudit": {
+      "used": [
+        "set!",
+        "offset!",
+        "any-of?",
+        "eq?",
+        "set-lang-from-info-string!"
+      ],
+      "unsupported": [
+        "offset!",
+        "set-lang-from-info-string!"
+      ],
+      "silentlyIgnored": [
+        "offset!",
+        "set-lang-from-info-string!"
+      ]
+    },
+    "queryCompiles": true,
+    "captureCount": 22,
+    "sampleKind": "inline fixture",
+    "sampleBytes": 122,
+    "parseMs": 6.57,
+    "rootType": "document",
+    "rootHasError": false,
+    "captureMs": 0.19,
+    "captures": 21,
+    "captureNames": [
+      "_lang",
+      "injection.content",
+      "label",
+      "markup.heading.1",
+      "markup.list",
+      "markup.raw.block",
+      "punctuation.special",
+      "spell"
+    ]
+  },
+  {
+    "id": "yaml",
+    "wasm": "vendor/tree-sitter-yaml.wasm",
+    "raw": 189197,
+    "gzip": 35570,
+    "brotli": 26677,
+    "loadMs": 1.22,
+    "abi": 14,
+    "nodeTypes": 301,
+    "queryBytes": 1821,
+    "queryFiles": [
+      {
+        "path": "nvim/yaml__highlights.scm",
+        "bytes": 1700
+      },
+      {
+        "path": "nvim/yaml__locals.scm",
+        "bytes": 120
+      }
+    ],
+    "predicateAudit": {
+      "used": [
+        "set!",
+        "issuecomment-2565397302",
+        "any-of?"
+      ],
+      "unsupported": [
+        "issuecomment-2565397302"
+      ],
+      "silentlyIgnored": []
+    },
+    "queryCompiles": true,
+    "captureCount": 17,
+    "sampleKind": "inline fixture",
+    "sampleBytes": 81,
+    "parseMs": 1.35,
+    "rootType": "stream",
+    "rootHasError": false,
+    "captureMs": 0.13,
+    "captures": 31,
+    "captureNames": [
+      "boolean",
+      "constant.builtin",
+      "local.scope",
+      "number",
+      "property",
+      "punctuation.delimiter",
+      "string"
+    ]
+  }
+]

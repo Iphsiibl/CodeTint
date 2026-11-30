@@ -1,0 +1,2122 @@
+{
+  "meta": {
+    "question": "D3 - the offset model: UTF-8 byte offsets vs UTF-16 code-unit offsets",
+    "node": "v26.13.0",
+    "webTreeSitter": "0.27.2",
+    "treeSitterTypescript": "0.23.2",
+    "typescript": "5.9.3",
+    "cwd": "C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes"
+  },
+  "section1_offsetSemantics": {
+    "constructs": [
+      {
+        "id": "ascii",
+        "label": "ASCII",
+        "codePoints": [
+          {
+            "hex": "U+0068",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+0065",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+006C",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+006C",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+006F",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          }
+        ],
+        "textUtf16Len": 5,
+        "textUtf8Len": 5,
+        "srcUtf16Len": 18,
+        "srcUtf8Len": 18,
+        "treeSitterSpan": [
+          10,
+          17
+        ],
+        "treeSitterSpanLen": 7,
+        "trueUtf16Span": [
+          10,
+          17
+        ],
+        "trueUtf8ByteSpan": [
+          10,
+          17
+        ],
+        "treeSitterMatchesUtf16": true,
+        "treeSitterMatchesUtf8Bytes": true,
+        "treeSitterSpanLenEqualsUtf8ByteLen": true,
+        "sliceByUtf16": "\"hello\"",
+        "sliceByUtf8Bytes": "\"hello\"",
+        "sliceByUtf16Correct": true,
+        "sliceByUtf8BytesCorrect": true,
+        "nodeText": "\"hello\""
+      },
+      {
+        "id": "cjk",
+        "label": "CJK han - 中文",
+        "codePoints": [
+          {
+            "hex": "U+4E2D",
+            "utf8Bytes": 3,
+            "utf16Units": 1,
+            "byteMinusUtf16": 2
+          },
+          {
+            "hex": "U+6587",
+            "utf8Bytes": 3,
+            "utf16Units": 1,
+            "byteMinusUtf16": 2
+          }
+        ],
+        "textUtf16Len": 2,
+        "textUtf8Len": 6,
+        "srcUtf16Len": 15,
+        "srcUtf8Len": 19,
+        "treeSitterSpan": [
+          10,
+          14
+        ],
+        "treeSitterSpanLen": 4,
+        "trueUtf16Span": [
+          10,
+          14
+        ],
+        "trueUtf8ByteSpan": [
+          10,
+          18
+        ],
+        "treeSitterMatchesUtf16": true,
+        "treeSitterMatchesUtf8Bytes": false,
+        "treeSitterSpanLenEqualsUtf8ByteLen": false,
+        "sliceByUtf16": "\"中文\"",
+        "sliceByUtf8Bytes": "\"中文\";",
+        "sliceByUtf16Correct": true,
+        "sliceByUtf8BytesCorrect": false,
+        "nodeText": "\"中文\""
+      },
+      {
+        "id": "japanese",
+        "label": "Japanese kana/kanji - 日本語",
+        "codePoints": [
+          {
+            "hex": "U+65E5",
+            "utf8Bytes": 3,
+            "utf16Units": 1,
+            "byteMinusUtf16": 2
+          },
+          {
+            "hex": "U+672C",
+            "utf8Bytes": 3,
+            "utf16Units": 1,
+            "byteMinusUtf16": 2
+          },
+          {
+            "hex": "U+8A9E",
+            "utf8Bytes": 3,
+            "utf16Units": 1,
+            "byteMinusUtf16": 2
+          }
+        ],
+        "textUtf16Len": 3,
+        "textUtf8Len": 9,
+        "srcUtf16Len": 16,
+        "srcUtf8Len": 22,
+        "treeSitterSpan": [
+          10,
+          15
+        ],
+        "treeSitterSpanLen": 5,
+        "trueUtf16Span": [
+          10,
+          15
+        ],
+        "trueUtf8ByteSpan": [
+          10,
+          21
+        ],
+        "treeSitterMatchesUtf16": true,
+        "treeSitterMatchesUtf8Bytes": false,
+        "treeSitterSpanLenEqualsUtf8ByteLen": false,
+        "sliceByUtf16": "\"日本語\"",
+        "sliceByUtf8Bytes": "\"日本語\";",
+        "sliceByUtf16Correct": true,
+        "sliceByUtf8BytesCorrect": false,
+        "nodeText": "\"日本語\""
+      },
+      {
+        "id": "korean",
+        "label": "Korean hangul - 한국어",
+        "codePoints": [
+          {
+            "hex": "U+D55C",
+            "utf8Bytes": 3,
+            "utf16Units": 1,
+            "byteMinusUtf16": 2
+          },
+          {
+            "hex": "U+AD6D",
+            "utf8Bytes": 3,
+            "utf16Units": 1,
+            "byteMinusUtf16": 2
+          },
+          {
+            "hex": "U+C5B4",
+            "utf8Bytes": 3,
+            "utf16Units": 1,
+            "byteMinusUtf16": 2
+          }
+        ],
+        "textUtf16Len": 3,
+        "textUtf8Len": 9,
+        "srcUtf16Len": 16,
+        "srcUtf8Len": 22,
+        "treeSitterSpan": [
+          10,
+          15
+        ],
+        "treeSitterSpanLen": 5,
+        "trueUtf16Span": [
+          10,
+          15
+        ],
+        "trueUtf8ByteSpan": [
+          10,
+          21
+        ],
+        "treeSitterMatchesUtf16": true,
+        "treeSitterMatchesUtf8Bytes": false,
+        "treeSitterSpanLenEqualsUtf8ByteLen": false,
+        "sliceByUtf16": "\"한국어\"",
+        "sliceByUtf8Bytes": "\"한국어\";",
+        "sliceByUtf16Correct": true,
+        "sliceByUtf8BytesCorrect": false,
+        "nodeText": "\"한국어\""
+      },
+      {
+        "id": "emoji",
+        "label": "Emoji U+1F600 (astral, surrogate pair)",
+        "codePoints": [
+          {
+            "hex": "U+1F600",
+            "utf8Bytes": 4,
+            "utf16Units": 2,
+            "byteMinusUtf16": 2
+          }
+        ],
+        "textUtf16Len": 2,
+        "textUtf8Len": 4,
+        "srcUtf16Len": 15,
+        "srcUtf8Len": 17,
+        "treeSitterSpan": [
+          10,
+          14
+        ],
+        "treeSitterSpanLen": 4,
+        "trueUtf16Span": [
+          10,
+          14
+        ],
+        "trueUtf8ByteSpan": [
+          10,
+          16
+        ],
+        "treeSitterMatchesUtf16": true,
+        "treeSitterMatchesUtf8Bytes": false,
+        "treeSitterSpanLenEqualsUtf8ByteLen": false,
+        "sliceByUtf16": "\"😀\"",
+        "sliceByUtf8Bytes": "\"😀\";",
+        "sliceByUtf16Correct": true,
+        "sliceByUtf8BytesCorrect": false,
+        "nodeText": "\"😀\""
+      },
+      {
+        "id": "astralLetter",
+        "label": "Astral letter U+1D54F (surrogate pair, non-emoji)",
+        "codePoints": [
+          {
+            "hex": "U+1D54F",
+            "utf8Bytes": 4,
+            "utf16Units": 2,
+            "byteMinusUtf16": 2
+          }
+        ],
+        "textUtf16Len": 2,
+        "textUtf8Len": 4,
+        "srcUtf16Len": 15,
+        "srcUtf8Len": 17,
+        "treeSitterSpan": [
+          10,
+          14
+        ],
+        "treeSitterSpanLen": 4,
+        "trueUtf16Span": [
+          10,
+          14
+        ],
+        "trueUtf8ByteSpan": [
+          10,
+          16
+        ],
+        "treeSitterMatchesUtf16": true,
+        "treeSitterMatchesUtf8Bytes": false,
+        "treeSitterSpanLenEqualsUtf8ByteLen": false,
+        "sliceByUtf16": "\"𝕏\"",
+        "sliceByUtf8Bytes": "\"𝕏\";",
+        "sliceByUtf16Correct": true,
+        "sliceByUtf8BytesCorrect": false,
+        "nodeText": "\"𝕏\""
+      },
+      {
+        "id": "combining",
+        "label": "Combining sequence - e + U+0301",
+        "codePoints": [
+          {
+            "hex": "U+0065",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+0301",
+            "utf8Bytes": 2,
+            "utf16Units": 1,
+            "byteMinusUtf16": 1
+          }
+        ],
+        "textUtf16Len": 2,
+        "textUtf8Len": 3,
+        "srcUtf16Len": 15,
+        "srcUtf8Len": 16,
+        "treeSitterSpan": [
+          10,
+          14
+        ],
+        "treeSitterSpanLen": 4,
+        "trueUtf16Span": [
+          10,
+          14
+        ],
+        "trueUtf8ByteSpan": [
+          10,
+          15
+        ],
+        "treeSitterMatchesUtf16": true,
+        "treeSitterMatchesUtf8Bytes": false,
+        "treeSitterSpanLenEqualsUtf8ByteLen": false,
+        "sliceByUtf16": "\"é\"",
+        "sliceByUtf8Bytes": "\"é\";",
+        "sliceByUtf16Correct": true,
+        "sliceByUtf8BytesCorrect": false,
+        "nodeText": "\"é\""
+      },
+      {
+        "id": "mixed",
+        "label": "Mixed a/中文/emoji/combining",
+        "codePoints": [
+          {
+            "hex": "U+0061",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+4E2D",
+            "utf8Bytes": 3,
+            "utf16Units": 1,
+            "byteMinusUtf16": 2
+          },
+          {
+            "hex": "U+0062",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+1F600",
+            "utf8Bytes": 4,
+            "utf16Units": 2,
+            "byteMinusUtf16": 2
+          },
+          {
+            "hex": "U+0063",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+0020",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+0065",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+0301",
+            "utf8Bytes": 2,
+            "utf16Units": 1,
+            "byteMinusUtf16": 1
+          },
+          {
+            "hex": "U+0020",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          },
+          {
+            "hex": "U+0064",
+            "utf8Bytes": 1,
+            "utf16Units": 1,
+            "byteMinusUtf16": 0
+          }
+        ],
+        "textUtf16Len": 11,
+        "textUtf8Len": 16,
+        "srcUtf16Len": 24,
+        "srcUtf8Len": 29,
+        "treeSitterSpan": [
+          10,
+          23
+        ],
+        "treeSitterSpanLen": 13,
+        "trueUtf16Span": [
+          10,
+          23
+        ],
+        "trueUtf8ByteSpan": [
+          10,
+          28
+        ],
+        "treeSitterMatchesUtf16": true,
+        "treeSitterMatchesUtf8Bytes": false,
+        "treeSitterSpanLenEqualsUtf8ByteLen": false,
+        "sliceByUtf16": "\"a中b😀c é d\"",
+        "sliceByUtf8Bytes": "\"a中b😀c é d\";",
+        "sliceByUtf16Correct": true,
+        "sliceByUtf8BytesCorrect": false,
+        "nodeText": "\"a中b😀c é d\""
+      },
+      {
+        "id": "loneSurrogate",
+        "label": "Lone surrogate U+D800 (EDGE CASE)",
+        "codePoints": [
+          {
+            "hex": "U+D800",
+            "utf8Bytes": 3,
+            "utf16Units": 1,
+            "byteMinusUtf16": 2
+          }
+        ],
+        "textUtf16Len": 1,
+        "textUtf8Len": 3,
+        "srcUtf16Len": 14,
+        "srcUtf8Len": 16,
+        "treeSitterSpan": [
+          10,
+          13
+        ],
+        "treeSitterSpanLen": 3,
+        "trueUtf16Span": [
+          10,
+          13
+        ],
+        "trueUtf8ByteSpan": [
+          10,
+          15
+        ],
+        "treeSitterMatchesUtf16": true,
+        "treeSitterMatchesUtf8Bytes": false,
+        "treeSitterSpanLenEqualsUtf8ByteLen": false,
+        "sliceByUtf16": "\"\ud800\"",
+        "sliceByUtf8Bytes": "\"\ud800\";",
+        "sliceByUtf16Correct": true,
+        "sliceByUtf8BytesCorrect": false,
+        "nodeText": "\"\ud800\""
+      }
+    ],
+    "bom": {
+      "srcUtf16Len": 13,
+      "srcUtf8Len": 15,
+      "rootSpanWithBom": [
+        1,
+        13
+      ],
+      "rootSpanWithoutBom": [
+        0,
+        12
+      ],
+      "bomIsInsideTree": false,
+      "note": "the BOM is 1 UTF-16 unit / 3 UTF-8 bytes; tree-sitter treats U+FEFF as extraneous so the root node starts AFTER it, while the JS string starts with it"
+    },
+    "roundTrip": [
+      {
+        "label": "synthetic CJK/emoji/combining, 500 lines",
+        "srcUtf16Len": 20204,
+        "srcUtf8Len": 29200,
+        "leaves": 4988,
+        "sliceEqualsNodeText": 4988,
+        "mismatches": 0,
+        "mismatchExamples": [],
+        "rootSpan": [
+          0,
+          20204
+        ],
+        "rootSpanLen": 20204
+      },
+      {
+        "label": "synthetic ASCII, 500 lines",
+        "srcUtf16Len": 22202,
+        "srcUtf8Len": 22202,
+        "leaves": 4988,
+        "sliceEqualsNodeText": 4988,
+        "mismatches": 0,
+        "mismatchExamples": [],
+        "rootSpan": [
+          0,
+          22202
+        ],
+        "rootSpanLen": 22202
+      },
+      {
+        "label": "corpus checker.ts (3.1 MB, 1 non-ASCII char)",
+        "srcUtf16Len": 3120980,
+        "srcUtf8Len": 3120982,
+        "leaves": 353418,
+        "sliceEqualsNodeText": 353418,
+        "mismatches": 0,
+        "mismatchExamples": [],
+        "rootSpan": [
+          0,
+          3120980
+        ],
+        "rootSpanLen": 3120980
+      },
+      {
+        "label": "corpus extendedUnicodePlaneIdentifiers.ts",
+        "srcUtf16Len": 673,
+        "srcUtf8Len": 819,
+        "leaves": 165,
+        "sliceEqualsNodeText": 165,
+        "mismatches": 0,
+        "mismatchExamples": [],
+        "rootSpan": [
+          0,
+          673
+        ],
+        "rootSpanLen": 673
+      }
+    ],
+    "columns": [
+      {
+        "label": "CJK before node, same line",
+        "startIndex": 19,
+        "startPosition": {
+          "row": 0,
+          "column": 19
+        },
+        "expectedUtf16Index": 19,
+        "expectedUtf16Column": 19,
+        "expectedUtf8ByteColumn": 21,
+        "columnIsUtf16": true,
+        "columnIsUtf8Bytes": false
+      },
+      {
+        "label": "emoji (astral) before node, same line",
+        "startIndex": 20,
+        "startPosition": {
+          "row": 0,
+          "column": 20
+        },
+        "expectedUtf16Index": 20,
+        "expectedUtf16Column": 20,
+        "expectedUtf8ByteColumn": 22,
+        "columnIsUtf16": true,
+        "columnIsUtf8Bytes": false
+      },
+      {
+        "label": "combining before node, same line",
+        "startIndex": 19,
+        "startPosition": {
+          "row": 0,
+          "column": 19
+        },
+        "expectedUtf16Index": 19,
+        "expectedUtf16Column": 19,
+        "expectedUtf8ByteColumn": 20,
+        "columnIsUtf16": true,
+        "columnIsUtf8Bytes": false
+      },
+      {
+        "label": "ASCII only, same line",
+        "startIndex": 19,
+        "startPosition": {
+          "row": 0,
+          "column": 19
+        },
+        "expectedUtf16Index": 19,
+        "expectedUtf16Column": 19,
+        "expectedUtf8ByteColumn": 19,
+        "columnIsUtf16": true,
+        "columnIsUtf8Bytes": true
+      }
+    ],
+    "apiSurfaces": {
+      "descendantForIndex": {
+        "queriedWithUtf16Index": 27,
+        "queriedWithUtf8ByteIndex": 31,
+        "resultForUtf16Query": {
+          "type": "const",
+          "start": 27,
+          "end": 32,
+          "text": "const"
+        },
+        "resultForUtf8Query": {
+          "type": "const",
+          "start": 27,
+          "end": 32,
+          "text": "const"
+        },
+        "note": "both queries land inside the same node because the utf-8 byte index 31 is ALSO utf-16 index 31 (= char \"t\" of \"const\"); the reported span [27,32) proves the index space is utf-16 code units"
+      },
+      "includedRanges": {
+        "withUtf16Range": {
+          "rootSpan": [
+            27,
+            36
+          ],
+          "text": "const b ="
+        },
+        "withUtf8Range": {
+          "rootSpan": [
+            31,
+            39
+          ],
+          "text": "t b = 3;"
+        },
+        "note": "the utf-16 range [27,36) yields exactly \"const b =\"; the utf-8 range [31,40) yields text starting at utf-16 index 31 (\"t b = 3;\") - i.e. the range is interpreted as utf-16 code units"
+      },
+      "treeEdit": {
+        "editUsedUtf16Indices": true,
+        "expectedRootEnd": 42,
+        "actualRootEnd": 42,
+        "rootText": "const zzzz = 1;\nconst 中文 = 2;\nconst b = 3;",
+        "ok": true
+      },
+      "callbackParse": {
+        "callbackIndicesSeen": [
+          0,
+          39
+        ],
+        "srcUtf16Len": 39,
+        "rootEnd": 39,
+        "note": "the read callback receives a utf-16 code-unit index; `src.slice(index)` is the correct way to supply the text"
+      }
+    },
+    "astralIdentifiers": [
+      {
+        "label": "astral identifier U+1D54F",
+        "srcUtf16Len": 13,
+        "srcUtf8Len": 15,
+        "identifierText": "𝕏",
+        "identifierCodePoints": [
+          "U+1D54F"
+        ],
+        "startIndex": 6,
+        "endIndex": 8,
+        "spanLenUtf16": 2,
+        "spanLenUtf8Bytes": 4,
+        "expectedUtf16Start": 6,
+        "expectedUtf8ByteStart": 6,
+        "startIsUtf16": true,
+        "startIsUtf8Bytes": true,
+        "sliceMatchesText": true,
+        "pairTreatedAsOneCharacter": true
+      },
+      {
+        "label": "emoji identifier U+1F600",
+        "srcUtf16Len": 13,
+        "srcUtf8Len": 15,
+        "identifierText": "😀",
+        "identifierCodePoints": [
+          "U+1F600"
+        ],
+        "startIndex": 6,
+        "endIndex": 8,
+        "spanLenUtf16": 2,
+        "spanLenUtf8Bytes": 4,
+        "expectedUtf16Start": 6,
+        "expectedUtf8ByteStart": 6,
+        "startIsUtf16": true,
+        "startIsUtf8Bytes": true,
+        "sliceMatchesText": true,
+        "pairTreatedAsOneCharacter": true
+      },
+      {
+        "label": "astral identifier + sibling",
+        "srcUtf16Len": 30,
+        "srcUtf8Len": 32,
+        "identifierText": "𝕏",
+        "identifierCodePoints": [
+          "U+1D54F"
+        ],
+        "startIndex": 6,
+        "endIndex": 8,
+        "spanLenUtf16": 2,
+        "spanLenUtf8Bytes": 4,
+        "expectedUtf16Start": 6,
+        "expectedUtf8ByteStart": 6,
+        "startIsUtf16": true,
+        "startIsUtf8Bytes": true,
+        "sliceMatchesText": true,
+        "pairTreatedAsOneCharacter": true
+      },
+      {
+        "label": "CJK identifier",
+        "srcUtf16Len": 30,
+        "srcUtf8Len": 34,
+        "identifierText": "变量",
+        "identifierCodePoints": [
+          "U+53D8",
+          "U+91CF"
+        ],
+        "startIndex": 6,
+        "endIndex": 8,
+        "spanLenUtf16": 2,
+        "spanLenUtf8Bytes": 6,
+        "expectedUtf16Start": 6,
+        "expectedUtf8ByteStart": 6,
+        "startIsUtf16": true,
+        "startIsUtf8Bytes": true,
+        "sliceMatchesText": true,
+        "pairTreatedAsOneCharacter": true
+      }
+    ]
+  },
+  "section2_conversionCost": {
+    "files": [
+      {
+        "id": "checker",
+        "label": "corpus checker.ts (3.1 MB)",
+        "path": "corpus/ts/TypeScript-5.9.2/src/compiler/checker.ts",
+        "utf16Len": 3120980,
+        "utf8Len": 3120982,
+        "lines": 53767,
+        "nonAsciiCodeUnits": 1,
+        "analyzeMs": 14480.32,
+        "leaves": 353418,
+        "segments": 328407,
+        "segmentToLeafRatio": 0.9292,
+        "segmentReductionPct": 7.08,
+        "boundariesToConvert": 656814,
+        "sumOfByteOffsets": 1013730583442,
+        "leafBoundariesToConvert": 706836,
+        "leafSumOfByteOffsets": 1089903390074,
+        "bulkTable": {
+          "buildMs": 31.2965,
+          "buildMsPerMb": 10.03,
+          "tableBytes": 12483924,
+          "tableMb": 12.48,
+          "lookupAllBoundariesMs": 71.0695,
+          "lookupAllBoundariesUsPerCall": 0.1082
+        },
+        "streamingMerge": {
+          "totalMs": 22.6292,
+          "usPerCall": 0.0345
+        },
+        "incrementalScan": {
+          "totalMs": 38.7076,
+          "usPerCall": 0.0589
+        },
+        "naive": {
+          "perCallProfile": [
+            {
+              "fraction": 0.05,
+              "byteOffset": 158111,
+              "msPerCall": 0.0218,
+              "medianMsPerCall": 0.0231,
+              "impliedBytesPerMs": 7252798.165137615
+            },
+            {
+              "fraction": 0.1,
+              "byteOffset": 314686,
+              "msPerCall": 0.041,
+              "medianMsPerCall": 0.0424,
+              "impliedBytesPerMs": 7675268.292682926
+            },
+            {
+              "fraction": 0.25,
+              "byteOffset": 787644,
+              "msPerCall": 0.1937,
+              "medianMsPerCall": 0.202,
+              "impliedBytesPerMs": 4066308.7248322144
+            },
+            {
+              "fraction": 0.5,
+              "byteOffset": 1528102,
+              "msPerCall": 0.3114,
+              "medianMsPerCall": 0.3629,
+              "impliedBytesPerMs": 4907199.743095697
+            },
+            {
+              "fraction": 0.75,
+              "byteOffset": 2308225,
+              "msPerCall": 1.0942,
+              "medianMsPerCall": 1.4385,
+              "impliedBytesPerMs": 2109509.2304880274
+            },
+            {
+              "fraction": 0.9,
+              "byteOffset": 2804062,
+              "msPerCall": 1.2753,
+              "medianMsPerCall": 1.5509,
+              "impliedBytesPerMs": 2198746.9614992547
+            }
+          ],
+          "exactTotalPrefixBytes": 1013730583442,
+          "exactTotalPrefixBytesLeafGranularity": 1089903390074,
+          "leafToSegmentWorkRatio": 1.0751,
+          "measuredTotalMs": null,
+          "measuredTotalMsRepeat": null,
+          "repeatRunSpreadPct": null,
+          "measuredWallMsFullRun": null,
+          "fullRunExecuted": false,
+          "measuredThroughputMBPerMs": null,
+          "ladder": {
+            "points": [
+              {
+                "lines": 1000,
+                "utf16Len": 26448,
+                "utf8Len": 26448,
+                "boundaries": 4004,
+                "exactPrefixBytes": 53577358,
+                "measuredNaiveMs": 12.4,
+                "measuredThroughputMBPerMs": 4.322,
+                "checksum": 53577358
+              },
+              {
+                "lines": 2000,
+                "utf16Len": 71729,
+                "utf8Len": 71729,
+                "boundaries": 13918,
+                "exactPrefixBytes": 541877719,
+                "measuredNaiveMs": 92.22,
+                "measuredThroughputMBPerMs": 5.876,
+                "checksum": 541877719
+              },
+              {
+                "lines": 4000,
+                "utf16Len": 188939,
+                "utf8Len": 188939,
+                "boundaries": 39442,
+                "exactPrefixBytes": 3813196721,
+                "measuredNaiveMs": 2449.64,
+                "measuredThroughputMBPerMs": 1.557,
+                "checksum": 3813196721
+              },
+              {
+                "lines": 8000,
+                "utf16Len": 441420,
+                "utf8Len": 441420,
+                "boundaries": 93614,
+                "exactPrefixBytes": 20942483956,
+                "measuredNaiveMs": 8404.09,
+                "measuredThroughputMBPerMs": 2.492,
+                "checksum": 20942483956
+              }
+            ],
+            "fit": {
+              "model": "time = k * exactPrefixBytes  (least squares through the origin)",
+              "kMsPerPrefixByte": 4.088752866273559e-7,
+              "r2": 0.9821,
+              "exponentTimeVsWork": 1.15,
+              "exponentTimeVsFileBytes": 2.433,
+              "powerLaw": {
+                "model": "time = exp(intercept) * exactPrefixBytes ^ exponent  (least squares in log-log space, free intercept)",
+                "exponent": 1.1495994768964488,
+                "intercept": -18.09462037461997
+              },
+              "perPointKMsPerPrefixByte": [
+                2.314e-7,
+                1.702e-7,
+                6.424e-7,
+                4.013e-7
+              ],
+              "perPointThroughputMBPerMs": [
+                4.322,
+                5.876,
+                1.557,
+                2.492
+              ]
+            }
+          },
+          "ladderPredictedTotalMs": 414489.38,
+          "ladderPredictionErrorPct": null,
+          "powerLawPredictedTotalMs": 878230.47,
+          "powerLawPredictionErrorPct": null,
+          "selectedModel": "linearThroughOrigin",
+          "bestEstimateMs": 414489.38,
+          "bestEstimateIsMeasured": false,
+          "naiveOverheadVsStreaming": 18316.6,
+          "naiveOverheadVsBulkTablePlusLookups": 4049.1
+        }
+      },
+      {
+        "id": "program",
+        "label": "corpus program.ts (268 KB)",
+        "path": "corpus/ts/TypeScript-5.9.2/src/compiler/program.ts",
+        "utf16Len": 268287,
+        "utf8Len": 268287,
+        "lines": 5169,
+        "nonAsciiCodeUnits": 0,
+        "analyzeMs": 416.99,
+        "leaves": 30470,
+        "segments": 27499,
+        "segmentToLeafRatio": 0.9025,
+        "segmentReductionPct": 9.75,
+        "boundariesToConvert": 54998,
+        "sumOfByteOffsets": 7428819032,
+        "leafBoundariesToConvert": 60940,
+        "leafSumOfByteOffsets": 8248322752,
+        "bulkTable": {
+          "buildMs": 1.5788,
+          "buildMsPerMb": 5.88,
+          "tableBytes": 1073152,
+          "tableMb": 1.07,
+          "lookupAllBoundariesMs": 6.8596,
+          "lookupAllBoundariesUsPerCall": 0.1247
+        },
+        "streamingMerge": {
+          "totalMs": 2.2211,
+          "usPerCall": 0.0404
+        },
+        "incrementalScan": {
+          "totalMs": 3.0396,
+          "usPerCall": 0.0553
+        },
+        "naive": {
+          "perCallProfile": [
+            {
+              "fraction": 0.05,
+              "byteOffset": 14439,
+              "msPerCall": 0.0019,
+              "medianMsPerCall": 0.0021,
+              "impliedBytesPerMs": 7599473.684210527
+            },
+            {
+              "fraction": 0.1,
+              "byteOffset": 23836,
+              "msPerCall": 0.0029,
+              "medianMsPerCall": 0.0032,
+              "impliedBytesPerMs": 8219310.344827587
+            },
+            {
+              "fraction": 0.25,
+              "byteOffset": 63781,
+              "msPerCall": 0.008,
+              "medianMsPerCall": 0.0086,
+              "impliedBytesPerMs": 7972625
+            },
+            {
+              "fraction": 0.5,
+              "byteOffset": 136594,
+              "msPerCall": 0.0812,
+              "medianMsPerCall": 0.0828,
+              "impliedBytesPerMs": 1682192.118226601
+            },
+            {
+              "fraction": 0.75,
+              "byteOffset": 204688,
+              "msPerCall": 0.1189,
+              "medianMsPerCall": 0.128,
+              "impliedBytesPerMs": 1721513.8772077374
+            },
+            {
+              "fraction": 0.9,
+              "byteOffset": 244348,
+              "msPerCall": 0.1373,
+              "medianMsPerCall": 0.1448,
+              "impliedBytesPerMs": 1779664.9672250545
+            }
+          ],
+          "exactTotalPrefixBytes": 7428819032,
+          "exactTotalPrefixBytesLeafGranularity": 8248322752,
+          "leafToSegmentWorkRatio": 1.1103,
+          "measuredTotalMs": 4463.43,
+          "measuredTotalMsRepeat": null,
+          "repeatRunSpreadPct": null,
+          "measuredWallMsFullRun": 4485.57,
+          "fullRunExecuted": true,
+          "measuredThroughputMBPerMs": 1.664,
+          "ladder": {
+            "points": [
+              {
+                "lines": 1000,
+                "utf16Len": 40749,
+                "utf8Len": 40749,
+                "boundaries": 8982,
+                "exactPrefixBytes": 182551992,
+                "measuredNaiveMs": 35.65,
+                "measuredThroughputMBPerMs": 5.12,
+                "checksum": 182551992
+              },
+              {
+                "lines": 2000,
+                "utf16Len": 95020,
+                "utf8Len": 95020,
+                "boundaries": 19444,
+                "exactPrefixBytes": 881101189,
+                "measuredNaiveMs": 161.9,
+                "measuredThroughputMBPerMs": 5.442,
+                "checksum": 881101189
+              },
+              {
+                "lines": 4000,
+                "utf16Len": 203891,
+                "utf8Len": 203891,
+                "boundaries": 41080,
+                "exactPrefixBytes": 4130531850,
+                "measuredNaiveMs": 1879.92,
+                "measuredThroughputMBPerMs": 2.197,
+                "checksum": 4130531850
+              }
+            ],
+            "fit": {
+              "model": "time = k * exactPrefixBytes  (least squares through the origin)",
+              "kMsPerPrefixByte": 4.4285414028930776e-7,
+              "r2": 0.9733,
+              "exponentTimeVsWork": 1.27,
+              "exponentTimeVsFileBytes": 2.45,
+              "powerLaw": {
+                "model": "time = exp(intercept) * exactPrefixBytes ^ exponent  (least squares in log-log space, free intercept)",
+                "exponent": 1.270290187452949,
+                "intercept": -20.751517841075543
+              },
+              "perPointKMsPerPrefixByte": [
+                1.953e-7,
+                1.837e-7,
+                4.551e-7
+              ],
+              "perPointThroughputMBPerMs": [
+                5.12,
+                5.442,
+                2.197
+              ]
+            }
+          },
+          "ladderPredictedTotalMs": 3289.88,
+          "ladderPredictionErrorPct": -26.29,
+          "powerLawPredictedTotalMs": 3362.5,
+          "powerLawPredictionErrorPct": -24.67,
+          "selectedModel": "measuredFullRun",
+          "bestEstimateMs": 4463.43,
+          "bestEstimateIsMeasured": true,
+          "naiveOverheadVsStreaming": 2009.6,
+          "naiveOverheadVsBulkTablePlusLookups": 528.9
+        }
+      },
+      {
+        "id": "synth10k",
+        "label": "synthetic 10,000-line ASCII",
+        "path": null,
+        "utf16Len": 462214,
+        "utf8Len": 462214,
+        "lines": 10000,
+        "nonAsciiCodeUnits": 0,
+        "analyzeMs": 1729.73,
+        "leaves": 99991,
+        "segments": 79993,
+        "segmentToLeafRatio": 0.8,
+        "segmentReductionPct": 20,
+        "boundariesToConvert": 159986,
+        "sumOfByteOffsets": 36717115105,
+        "leafBoundariesToConvert": 199982,
+        "leafSumOfByteOffsets": 45896481919,
+        "bulkTable": {
+          "buildMs": 2.7815,
+          "buildMsPerMb": 6.02,
+          "tableBytes": 1848860,
+          "tableMb": 1.85,
+          "lookupAllBoundariesMs": 14.2462,
+          "lookupAllBoundariesUsPerCall": 0.089
+        },
+        "streamingMerge": {
+          "totalMs": 3.5217,
+          "usPerCall": 0.022
+        },
+        "incrementalScan": {
+          "totalMs": 3.6326,
+          "usPerCall": 0.0227
+        },
+        "naive": {
+          "perCallProfile": [
+            {
+              "fraction": 0.05,
+              "byteOffset": 22248,
+              "msPerCall": 0.0029,
+              "medianMsPerCall": 0.0032,
+              "impliedBytesPerMs": 7671724.137931035
+            },
+            {
+              "fraction": 0.1,
+              "byteOffset": 44924,
+              "msPerCall": 0.0056,
+              "medianMsPerCall": 0.0062,
+              "impliedBytesPerMs": 8022142.857142857
+            },
+            {
+              "fraction": 0.25,
+              "byteOffset": 112915,
+              "msPerCall": 0.0145,
+              "medianMsPerCall": 0.0155,
+              "impliedBytesPerMs": 7787241.379310344
+            },
+            {
+              "fraction": 0.5,
+              "byteOffset": 228901,
+              "msPerCall": 0.0988,
+              "medianMsPerCall": 0.1307,
+              "impliedBytesPerMs": 2316811.7408906883
+            },
+            {
+              "fraction": 0.75,
+              "byteOffset": 345541,
+              "msPerCall": 0.1091,
+              "medianMsPerCall": 0.1156,
+              "impliedBytesPerMs": 3167195.2337305225
+            },
+            {
+              "fraction": 0.9,
+              "byteOffset": 415540,
+              "msPerCall": 0.1122,
+              "medianMsPerCall": 0.1141,
+              "impliedBytesPerMs": 3703565.062388592
+            }
+          ],
+          "exactTotalPrefixBytes": 36717115105,
+          "exactTotalPrefixBytesLeafGranularity": 45896481919,
+          "leafToSegmentWorkRatio": 1.25,
+          "measuredTotalMs": 18561.27,
+          "measuredTotalMsRepeat": 10711.55,
+          "repeatRunSpreadPct": -42.29,
+          "measuredWallMsFullRun": 18626.95,
+          "fullRunExecuted": true,
+          "measuredThroughputMBPerMs": 1.978,
+          "ladder": {
+            "points": [
+              {
+                "lines": 1000,
+                "utf16Len": 44881,
+                "utf8Len": 44881,
+                "boundaries": 15986,
+                "exactPrefixBytes": 356314118,
+                "measuredNaiveMs": 78.37,
+                "measuredThroughputMBPerMs": 4.546,
+                "checksum": 356314118
+              },
+              {
+                "lines": 2000,
+                "utf16Len": 90202,
+                "utf8Len": 90202,
+                "boundaries": 31980,
+                "exactPrefixBytes": 1436452014,
+                "measuredNaiveMs": 240.43,
+                "measuredThroughputMBPerMs": 5.974,
+                "checksum": 1436452014
+              },
+              {
+                "lines": 4000,
+                "utf16Len": 182214,
+                "utf8Len": 182214,
+                "boundaries": 63986,
+                "exactPrefixBytes": 5785021105,
+                "measuredNaiveMs": 3474.11,
+                "measuredThroughputMBPerMs": 1.665,
+                "checksum": 5785021105
+              }
+            ],
+            "fit": {
+              "model": "time = k * exactPrefixBytes  (least squares through the origin)",
+              "kMsPerPrefixByte": 5.741142439959276e-7,
+              "r2": 0.9481,
+              "exponentTimeVsWork": 1.36,
+              "exponentTimeVsFileBytes": 2.707,
+              "powerLaw": {
+                "model": "time = exp(intercept) * exactPrefixBytes ^ exponent  (least squares in log-log space, free intercept)",
+                "exponent": 1.3603052532197148,
+                "intercept": -22.683185781479015
+              },
+              "perPointKMsPerPrefixByte": [
+                2.199e-7,
+                1.674e-7,
+                6.005e-7
+              ],
+              "perPointThroughputMBPerMs": [
+                4.546,
+                5.974,
+                1.665
+              ]
+            }
+          },
+          "ladderPredictedTotalMs": 21079.82,
+          "ladderPredictionErrorPct": 13.57,
+          "powerLawPredictedTotalMs": 33133.23,
+          "powerLawPredictionErrorPct": 78.51,
+          "selectedModel": "measuredFullRun",
+          "bestEstimateMs": 18561.27,
+          "bestEstimateIsMeasured": true,
+          "naiveOverheadVsStreaming": 5270.5,
+          "naiveOverheadVsBulkTablePlusLookups": 1090.1
+        }
+      },
+      {
+        "id": "synthCJK1M",
+        "label": "synthetic 36,000-line heavy CJK/emoji (~1 MB UTF-16 / ~1.3 MB UTF-8)",
+        "path": null,
+        "utf16Len": 1539559,
+        "utf8Len": 2187559,
+        "lines": 36000,
+        "nonAsciiCodeUnits": 348000,
+        "analyzeMs": 23177.17,
+        "leaves": 360000,
+        "segments": 288000,
+        "segmentToLeafRatio": 0.8,
+        "segmentReductionPct": 20,
+        "boundariesToConvert": 576000,
+        "sumOfByteOffsets": 626934560340,
+        "leafBoundariesToConvert": 720000,
+        "leafSumOfByteOffsets": 783669626760,
+        "bulkTable": {
+          "buildMs": 9.4594,
+          "buildMsPerMb": 4.32,
+          "tableBytes": 6158240,
+          "tableMb": 6.16,
+          "lookupAllBoundariesMs": 70.6074,
+          "lookupAllBoundariesUsPerCall": 0.1226
+        },
+        "streamingMerge": {
+          "totalMs": 13.2342,
+          "usPerCall": 0.023
+        },
+        "incrementalScan": {
+          "totalMs": 26.9646,
+          "usPerCall": 0.0468
+        },
+        "naive": {
+          "perCallProfile": [
+            {
+              "fraction": 0.05,
+              "byteOffset": 106360,
+              "msPerCall": 0.1234,
+              "medianMsPerCall": 0.1241,
+              "impliedBytesPerMs": 861912.4797406808
+            },
+            {
+              "fraction": 0.1,
+              "byteOffset": 213960,
+              "msPerCall": 0.2558,
+              "medianMsPerCall": 0.2587,
+              "impliedBytesPerMs": 836434.7146207974
+            },
+            {
+              "fraction": 0.25,
+              "byteOffset": 541560,
+              "msPerCall": 0.9158,
+              "medianMsPerCall": 1.0236,
+              "impliedBytesPerMs": 591351.8235422581
+            },
+            {
+              "fraction": 0.5,
+              "byteOffset": 1087560,
+              "msPerCall": 1.707,
+              "medianMsPerCall": 1.786,
+              "impliedBytesPerMs": 637117.7504393673
+            },
+            {
+              "fraction": 0.75,
+              "byteOffset": 1633560,
+              "msPerCall": 1.8899,
+              "medianMsPerCall": 2.0729,
+              "impliedBytesPerMs": 864363.1938197789
+            },
+            {
+              "fraction": 0.9,
+              "byteOffset": 1964360,
+              "msPerCall": 2.3537,
+              "medianMsPerCall": 2.4692,
+              "impliedBytesPerMs": 834583.8467094363
+            }
+          ],
+          "exactTotalPrefixBytes": 626934560340,
+          "exactTotalPrefixBytesLeafGranularity": 783669626760,
+          "leafToSegmentWorkRatio": 1.25,
+          "measuredTotalMs": null,
+          "measuredTotalMsRepeat": null,
+          "repeatRunSpreadPct": null,
+          "measuredWallMsFullRun": null,
+          "fullRunExecuted": false,
+          "measuredThroughputMBPerMs": null,
+          "ladder": {
+            "points": [
+              {
+                "lines": 1000,
+                "utf16Len": 40886,
+                "utf8Len": 58892,
+                "boundaries": 15986,
+                "exactPrefixBytes": 468269409,
+                "measuredNaiveMs": 729.22,
+                "measuredThroughputMBPerMs": 0.642,
+                "checksum": 324348783
+              },
+              {
+                "lines": 2000,
+                "utf16Len": 82204,
+                "utf8Len": 118200,
+                "boundaries": 31980,
+                "exactPrefixBytes": 1884194760,
+                "measuredNaiveMs": 3636.91,
+                "measuredThroughputMBPerMs": 0.518,
+                "checksum": 1308569324
+              },
+              {
+                "lines": 3000,
+                "utf16Len": 123559,
+                "utf8Len": 177559,
+                "boundaries": 48000,
+                "exactPrefixBytes": 4253357340,
+                "measuredNaiveMs": 4872.11,
+                "measuredThroughputMBPerMs": 0.873,
+                "checksum": 2956839340
+              }
+            ],
+            "fit": {
+              "model": "time = k * exactPrefixBytes  (least squares through the origin)",
+              "kMsPerPrefixByte": 0.0000012770487463321926,
+              "r2": 0.7961,
+              "exponentTimeVsWork": 0.892,
+              "exponentTimeVsFileBytes": 1.784,
+              "powerLaw": {
+                "model": "time = exp(intercept) * exactPrefixBytes ^ exponent  (least squares in log-log space, free intercept)",
+                "exponent": 0.8924187212926011,
+                "intercept": -11.126521780202562
+              },
+              "perPointKMsPerPrefixByte": [
+                0.0000015573,
+                0.0000019302,
+                0.0000011455
+              ],
+              "perPointThroughputMBPerMs": [
+                0.642,
+                0.518,
+                0.873
+              ]
+            }
+          },
+          "ladderPredictedTotalMs": 800625.99,
+          "ladderPredictionErrorPct": null,
+          "powerLawPredictedTotalMs": 496449.35,
+          "powerLawPredictionErrorPct": null,
+          "selectedModel": "linearThroughOrigin",
+          "bestEstimateMs": 800625.99,
+          "bestEstimateIsMeasured": false,
+          "naiveOverheadVsStreaming": 60496.7,
+          "naiveOverheadVsBulkTablePlusLookups": 9999.5
+        }
+      }
+    ],
+    "models": {
+      "model": "The naive conversion decodes the byte prefix [0, offset) on every call, so the TOTAL WORK is exactly sum(offsets) bytes - that quantity is computed exactly from the file, never modelled. The cost is then measured directly: for each file a LADDER of prefixes is measured with a FULL naive run over every segment boundary of that prefix, and the ladder is fitted to that measured data (two models: time = k * work through the origin, and a power law fitted in log-log space). Where the full run of the whole file was affordable it was ALSO measured end to end, both models are validated against that measurement, and the better-validated model is used to extrapolate the files where no full run was affordable.",
+      "exactQuantities": "sumOfByteOffsets is exact: conversion i decodes [0, offset_i), so the run decodes sum(offsets) bytes in total. leafSumOfByteOffsets is the same quantity for the per-leaf variant. These are the O(n^2) quantities: 268 KB -> 7.4 GB, 462 KB -> 36.7 GB, 3.1 MB -> 1.01 TB.",
+      "fullRunBudgetBytes": 60000000000,
+      "modelSelection": {
+        "note": "Two extrapolation models are fitted to the measured ladder: (a) time = k * work through the origin, (b) time = exp(intercept) * work ^ exponent fitted in log-log space with a free intercept. Both are validated against the MEASURED end-to-end full naive runs on the files where that run was affordable; the model with the lower mean absolute error is used for the files where no full run was affordable.",
+        "models": [
+          {
+            "id": "linearThroughOrigin",
+            "meanAbsErrorPctVsMeasured": 19.93
+          },
+          {
+            "id": "powerLaw",
+            "meanAbsErrorPctVsMeasured": 51.59
+          }
+        ],
+        "selectedModel": "linearThroughOrigin",
+        "validationFiles": [
+          "program",
+          "synth10k"
+        ]
+      },
+      "ladderValidation": [
+        {
+          "id": "program",
+          "fullFileWorkBytes": 7428819032,
+          "measuredFullRunMs": 4463.43,
+          "ladderPredictedMs": 3289.88,
+          "ladderPredictionErrorPct": -26.29,
+          "powerLawPredictedMs": 3362.5,
+          "powerLawPredictionErrorPct": -24.67,
+          "ladderPoints": 3,
+          "ladderExponentTimeVsFileBytes": 2.45,
+          "ladderExponentTimeVsWork": 1.27,
+          "ladderR2": 0.9733
+        },
+        {
+          "id": "synth10k",
+          "fullFileWorkBytes": 36717115105,
+          "measuredFullRunMs": 18561.27,
+          "ladderPredictedMs": 21079.82,
+          "ladderPredictionErrorPct": 13.57,
+          "powerLawPredictedMs": 33133.23,
+          "powerLawPredictionErrorPct": 78.51,
+          "ladderPoints": 3,
+          "ladderExponentTimeVsFileBytes": 2.707,
+          "ladderExponentTimeVsWork": 1.36,
+          "ladderR2": 0.9481
+        }
+      ],
+      "validationErrorPct": -26.29,
+      "validationErrorPctSynth10k": 13.57,
+      "validationErrorPctPowerLaw": -24.67,
+      "validationErrorPctPowerLawSynth10k": 78.51,
+      "worstCaseLadderErrorPct": 26.29,
+      "worstCasePowerLawErrorPct": 78.51,
+      "rejectedModel": {
+        "model": "msPerCall = a + b*byteOffset (least squares over the per-call profile)",
+        "whyRejected": "Fitted on real data it produces NEGATIVE intercepts (checker.ts a = -0.22 ms, synth10k a = -0.0105 ms), i.e. negative predicted costs, and errors up to 7,000% against measured values. The per-call cost is not linear in prefix length: measured decode throughput swings between 1.4 and 6.1 GB/s across prefix sizes because every call allocates a fresh prefix string and GC interferes. The throughput is therefore measured, not fitted.",
+        "secondRejectedModel": {
+          "model": "total = sum(offsets) / throughput, with the throughput taken from an instrumented stride sample of ~20,000 boundaries of the same file",
+          "whyRejected": "the sample and the full run disagree by 19% (program.ts) and 181% (synthetic 10,000-line ASCII): the sample runs cold, the full run hot, and the decode throughput moves by more than 3x inside one process. Replaced by the measured ladder of full runs."
+        }
+      },
+      "headlineNaive": [
+        {
+          "id": "checker",
+          "label": "corpus checker.ts (3.1 MB)",
+          "utf16Len": 3120980,
+          "utf8Len": 3120982,
+          "exactWorkBytes": 1013730583442,
+          "exactWorkBytesLeafGranularity": 1089903390074,
+          "bestEstimateMs": 414489.38,
+          "bestEstimateIsMeasured": false,
+          "overheadVsStreamingMerge": 18316.6
+        },
+        {
+          "id": "program",
+          "label": "corpus program.ts (268 KB)",
+          "utf16Len": 268287,
+          "utf8Len": 268287,
+          "exactWorkBytes": 7428819032,
+          "exactWorkBytesLeafGranularity": 8248322752,
+          "bestEstimateMs": 4463.43,
+          "bestEstimateIsMeasured": true,
+          "overheadVsStreamingMerge": 2009.6
+        },
+        {
+          "id": "synth10k",
+          "label": "synthetic 10,000-line ASCII",
+          "utf16Len": 462214,
+          "utf8Len": 462214,
+          "exactWorkBytes": 36717115105,
+          "exactWorkBytesLeafGranularity": 45896481919,
+          "bestEstimateMs": 18561.27,
+          "bestEstimateIsMeasured": true,
+          "overheadVsStreamingMerge": 5270.5
+        },
+        {
+          "id": "synthCJK1M",
+          "label": "synthetic 36,000-line heavy CJK/emoji (~1 MB UTF-16 / ~1.3 MB UTF-8)",
+          "utf16Len": 1539559,
+          "utf8Len": 2187559,
+          "exactWorkBytes": 626934560340,
+          "exactWorkBytesLeafGranularity": 783669626760,
+          "bestEstimateMs": 800625.99,
+          "bestEstimateIsMeasured": false,
+          "overheadVsStreamingMerge": 60496.7
+        }
+      ]
+    },
+    "modelSelection": {
+      "note": "Two extrapolation models are fitted to the measured ladder: (a) time = k * work through the origin, (b) time = exp(intercept) * work ^ exponent fitted in log-log space with a free intercept. Both are validated against the MEASURED end-to-end full naive runs on the files where that run was affordable; the model with the lower mean absolute error is used for the files where no full run was affordable.",
+      "models": [
+        {
+          "id": "linearThroughOrigin",
+          "meanAbsErrorPctVsMeasured": 19.93
+        },
+        {
+          "id": "powerLaw",
+          "meanAbsErrorPctVsMeasured": 51.59
+        }
+      ],
+      "selectedModel": "linearThroughOrigin",
+      "validationFiles": [
+        "program",
+        "synth10k"
+      ]
+    }
+  },
+  "section3_whatTheProductNeeds": {
+    "note": "Strategy A (slice the source into segments, then emit one <span> per segment) and Strategy B (single <pre>, wrap ranges) BOTH need UTF-16 offsets, because both slice/offset into a JavaScript string.",
+    "perFile": [
+      {
+        "id": "checker",
+        "label": "corpus checker.ts (3.1 MB)",
+        "leaves": 353418,
+        "segments": 328407,
+        "segmentToLeafRatio": 0.9292,
+        "segmentReductionPct": 7.08,
+        "avgSegmentUtf16Units": 9.5,
+        "analyzeMs": 12577.93
+      },
+      {
+        "id": "program",
+        "label": "corpus program.ts (268 KB)",
+        "leaves": 30470,
+        "segments": 27499,
+        "segmentToLeafRatio": 0.9025,
+        "segmentReductionPct": 9.75,
+        "avgSegmentUtf16Units": 9.76,
+        "analyzeMs": 361.52
+      },
+      {
+        "id": "synth10k",
+        "label": "synthetic 10,000-line ASCII",
+        "leaves": 99991,
+        "segments": 79993,
+        "segmentToLeafRatio": 0.8,
+        "segmentReductionPct": 20,
+        "avgSegmentUtf16Units": 5.78,
+        "analyzeMs": 1508.98
+      },
+      {
+        "id": "synthCJK1M",
+        "label": "synthetic 36,000-line heavy CJK/emoji (~1 MB UTF-16 / ~1.3 MB UTF-8)",
+        "leaves": 360000,
+        "segments": 288000,
+        "segmentToLeafRatio": 0.8,
+        "segmentReductionPct": 20,
+        "avgSegmentUtf16Units": 5.35,
+        "analyzeMs": 22869.09
+      }
+    ],
+    "historicalComparison": {
+      "source": "out/d1g-architecture.json",
+      "file": "corpus/ts/TypeScript-5.9.2/src/compiler/checker.ts",
+      "reportedLeaves": 353418,
+      "reportedSegments": 328407,
+      "reportedReductionPct": 7.08
+    }
+  },
+  "section4_oracle": {
+    "oracle": "TypeScript compiler API ts.createSourceFile (UTF-16 code-unit positions)",
+    "methodNote": "Every leaf of the tree is indexed by its start offset, and a TypeScript identifier counts as a match when ANY leaf starting at the same offset has the same end offset AND the same text. The tree-sitter node type is NOT assumed to be \"identifier\": TypeScript's isIdentifier() is also true for the `undefined` keyword, which tree-sitter-typescript gives its own node type, so a strict type comparison produces 5 false mismatches on checker.ts. The matched node types are recorded per check.",
+    "checks": [
+      {
+        "label": "corpus checker.ts (3.1 MB; 1 non-ASCII char at 73% in)",
+        "sample": "first 500",
+        "srcUtf16Len": 3120980,
+        "srcUtf8Len": 3120982,
+        "tsIdentifiersChecked": 500,
+        "matchedExactly": 500,
+        "matchRatePct": 100,
+        "startMatchedButEndDiffers": 0,
+        "mismatches": [],
+        "mismatchCount": 0,
+        "matchedNodeTypes": {
+          "identifier": 500
+        },
+        "byteHypothesis": {
+          "note": "slice(src, utf8ByteStart, utf8ByteEnd) - what a byte-offset implementation would produce",
+          "wrongTextCount": 0,
+          "wrongTextPct": 0,
+          "examples": []
+        }
+      },
+      {
+        "label": "corpus checker.ts (3.1 MB; 1 non-ASCII char at 73% in)",
+        "sample": "last 500",
+        "srcUtf16Len": 3120980,
+        "srcUtf8Len": 3120982,
+        "tsIdentifiersChecked": 500,
+        "matchedExactly": 500,
+        "matchRatePct": 100,
+        "startMatchedButEndDiffers": 0,
+        "mismatches": [],
+        "mismatchCount": 0,
+        "matchedNodeTypes": {
+          "property_identifier": 190,
+          "identifier": 227,
+          "type_identifier": 78,
+          "undefined": 5
+        },
+        "byteHypothesis": {
+          "note": "slice(src, utf8ByteStart, utf8ByteEnd) - what a byte-offset implementation would produce",
+          "wrongTextCount": 500,
+          "wrongTextPct": 100,
+          "examples": [
+            {
+              "tsStart": 3107425,
+              "naiveSlice": "ion &",
+              "expected": "Union"
+            },
+            {
+              "tsStart": 3107434,
+              "naiveSlice": "urce.f",
+              "expected": "source"
+            },
+            {
+              "tsStart": 3107441,
+              "naiveSlice": "ags &",
+              "expected": "flags"
+            },
+            {
+              "tsStart": 3107450,
+              "naiveSlice": "peFlags.I",
+              "expected": "TypeFlags"
+            },
+            {
+              "tsStart": 3107460,
+              "naiveSlice": "tersection |",
+              "expected": "Intersection"
+            }
+          ]
+        }
+      },
+      {
+        "label": "corpus extendedUnicodePlaneIdentifiers.ts (astral identifiers)",
+        "sample": "first 500",
+        "srcUtf16Len": 673,
+        "srcUtf8Len": 819,
+        "tsIdentifiersChecked": 40,
+        "matchedExactly": 40,
+        "matchRatePct": 100,
+        "startMatchedButEndDiffers": 0,
+        "mismatches": [],
+        "mismatchCount": 0,
+        "matchedNodeTypes": {
+          "identifier": 33,
+          "property_identifier": 6,
+          "type_identifier": 1
+        },
+        "byteHypothesis": {
+          "note": "slice(src, utf8ByteStart, utf8ByteEnd) - what a byte-offset implementation would produce",
+          "wrongTextCount": 40,
+          "wrongTextPct": 100,
+          "examples": [
+            {
+              "tsStart": 26,
+              "naiveSlice": "𝑚 =",
+              "expected": "𝑚"
+            },
+            {
+              "tsStart": 41,
+              "naiveSlice": " = 5",
+              "expected": "𝑀"
+            },
+            {
+              "tsStart": 50,
+              "naiveSlice": "ole.log",
+              "expected": "console"
+            },
+            {
+              "tsStart": 58,
+              "naiveSlice": "𝑀 ",
+              "expected": "log"
+            },
+            {
+              "tsStart": 62,
+              "naiveSlice": " 𝑚)",
+              "expected": "𝑀"
+            }
+          ]
+        }
+      },
+      {
+        "label": "corpus extendedUnicodePlaneIdentifiers.ts (astral identifiers)",
+        "sample": "last 500",
+        "srcUtf16Len": 673,
+        "srcUtf8Len": 819,
+        "tsIdentifiersChecked": 40,
+        "matchedExactly": 40,
+        "matchRatePct": 100,
+        "startMatchedButEndDiffers": 0,
+        "mismatches": [],
+        "mismatchCount": 0,
+        "matchedNodeTypes": {
+          "identifier": 33,
+          "property_identifier": 6,
+          "type_identifier": 1
+        },
+        "byteHypothesis": {
+          "note": "slice(src, utf8ByteStart, utf8ByteEnd) - what a byte-offset implementation would produce",
+          "wrongTextCount": 40,
+          "wrongTextPct": 100,
+          "examples": [
+            {
+              "tsStart": 26,
+              "naiveSlice": "𝑚 =",
+              "expected": "𝑚"
+            },
+            {
+              "tsStart": 41,
+              "naiveSlice": " = 5",
+              "expected": "𝑀"
+            },
+            {
+              "tsStart": 50,
+              "naiveSlice": "ole.log",
+              "expected": "console"
+            },
+            {
+              "tsStart": 58,
+              "naiveSlice": "𝑀 ",
+              "expected": "log"
+            },
+            {
+              "tsStart": 62,
+              "naiveSlice": " 𝑚)",
+              "expected": "𝑀"
+            }
+          ]
+        }
+      },
+      {
+        "label": "synthetic CJK/emoji file (500 lines)",
+        "sample": "first 500",
+        "srcUtf16Len": 20204,
+        "srcUtf8Len": 29200,
+        "tsIdentifiersChecked": 500,
+        "matchedExactly": 500,
+        "matchRatePct": 100,
+        "startMatchedButEndDiffers": 0,
+        "mismatches": [],
+        "mismatchCount": 0,
+        "matchedNodeTypes": {
+          "identifier": 417,
+          "property_identifier": 83
+        },
+        "byteHypothesis": {
+          "note": "slice(src, utf8ByteStart, utf8ByteEnd) - what a byte-offset implementation would produce",
+          "wrongTextCount": 500,
+          "wrongTextPct": 100,
+          "examples": [
+            {
+              "tsStart": 39,
+              "naiveSlice": " 関数0(引数",
+              "expected": "変数0"
+            },
+            {
+              "tsStart": 64,
+              "naiveSlice": "log(\"こん",
+              "expected": "関数0"
+            },
+            {
+              "tsStart": 68,
+              "naiveSlice": "ちは\", 引",
+              "expected": "引数"
+            },
+            {
+              "tsStart": 88,
+              "naiveSlice": "語のコメント ",
+              "expected": "console"
+            },
+            {
+              "tsStart": 96,
+              "naiveSlice": "\ude00 e",
+              "expected": "log"
+            }
+          ]
+        }
+      },
+      {
+        "label": "synthetic CJK/emoji file (500 lines)",
+        "sample": "last 500",
+        "srcUtf16Len": 20204,
+        "srcUtf8Len": 29200,
+        "tsIdentifiersChecked": 500,
+        "matchedExactly": 500,
+        "matchRatePct": 100,
+        "startMatchedButEndDiffers": 0,
+        "mismatches": [],
+        "mismatchCount": 0,
+        "matchedNodeTypes": {
+          "identifier": 417,
+          "property_identifier": 83
+        },
+        "byteHypothesis": {
+          "note": "slice(src, utf8ByteStart, utf8ByteEnd) - what a byte-offset implementation would produce",
+          "wrongTextCount": 498,
+          "wrongTextPct": 99.6,
+          "examples": [
+            {
+              "tsStart": 9913,
+              "naiveSlice": "(引数: s",
+              "expected": "引数"
+            },
+            {
+              "tsStart": 9960,
+              "naiveSlice": "oji here",
+              "expected": "変数83"
+            },
+            {
+              "tsStart": 9987,
+              "naiveSlice": "function",
+              "expected": "関数83"
+            },
+            {
+              "tsStart": 9992,
+              "naiveSlice": "関数120(",
+              "expected": "引数"
+            },
+            {
+              "tsStart": 10012,
+              "naiveSlice": "{ conso",
+              "expected": "console"
+            }
+          ]
+        }
+      },
+      {
+        "label": "synthetic ASCII file (500 lines)",
+        "sample": "first 500",
+        "srcUtf16Len": 22202,
+        "srcUtf8Len": 22202,
+        "tsIdentifiersChecked": 500,
+        "matchedExactly": 500,
+        "matchRatePct": 100,
+        "startMatchedButEndDiffers": 0,
+        "mismatches": [],
+        "mismatchCount": 0,
+        "matchedNodeTypes": {
+          "identifier": 417,
+          "property_identifier": 83
+        },
+        "byteHypothesis": {
+          "note": "slice(src, utf8ByteStart, utf8ByteEnd) - what a byte-offset implementation would produce",
+          "wrongTextCount": 0,
+          "wrongTextPct": 0,
+          "examples": []
+        }
+      },
+      {
+        "label": "synthetic ASCII file (500 lines)",
+        "sample": "last 500",
+        "srcUtf16Len": 22202,
+        "srcUtf8Len": 22202,
+        "tsIdentifiersChecked": 500,
+        "matchedExactly": 500,
+        "matchRatePct": 100,
+        "startMatchedButEndDiffers": 0,
+        "mismatches": [],
+        "mismatchCount": 0,
+        "matchedNodeTypes": {
+          "identifier": 417,
+          "property_identifier": 83
+        },
+        "byteHypothesis": {
+          "note": "slice(src, utf8ByteStart, utf8ByteEnd) - what a byte-offset implementation would produce",
+          "wrongTextCount": 0,
+          "wrongTextPct": 0,
+          "examples": []
+        }
+      }
+    ],
+    "census": [
+      {
+        "label": "corpus checker.ts (3.1 MB; 1 non-ASCII char at 73% in)",
+        "srcUtf16Len": 3120980,
+        "srcUtf8Len": 3120982,
+        "identifiersInFile": 122241,
+        "identicalSpanCount": 91805,
+        "shiftedSpanCount": 30436,
+        "shiftedButSameTextCount": 1,
+        "wrongTextCount": 30435,
+        "wrongTextPct": 24.9,
+        "firstWrongIdentifierIndex": 91805,
+        "firstWrongIdentifierStart": 2295111,
+        "firstWrongIdentifierText": "parent",
+        "examples": [
+          {
+            "tsStart": 2295111,
+            "expected": "parent",
+            "got": "rent }"
+          },
+          {
+            "tsStart": 2295122,
+            "expected": "decorator",
+            "got": "corator;\r"
+          },
+          {
+            "tsStart": 2295148,
+            "expected": "links",
+            "got": "nks ="
+          },
+          {
+            "tsStart": 2295156,
+            "expected": "getNodeLinks",
+            "got": "tNodeLinks(p"
+          },
+          {
+            "tsStart": 2295169,
+            "expected": "parent",
+            "got": "rent);"
+          }
+        ]
+      },
+      {
+        "label": "corpus extendedUnicodePlaneIdentifiers.ts (astral identifiers)",
+        "srcUtf16Len": 673,
+        "srcUtf8Len": 819,
+        "identifiersInFile": 40,
+        "identicalSpanCount": 0,
+        "shiftedSpanCount": 40,
+        "shiftedButSameTextCount": 0,
+        "wrongTextCount": 40,
+        "wrongTextPct": 100,
+        "firstWrongIdentifierIndex": 0,
+        "firstWrongIdentifierStart": 26,
+        "firstWrongIdentifierText": "𝑚",
+        "examples": [
+          {
+            "tsStart": 26,
+            "expected": "𝑚",
+            "got": "𝑚 ="
+          },
+          {
+            "tsStart": 41,
+            "expected": "𝑀",
+            "got": " = 5"
+          },
+          {
+            "tsStart": 50,
+            "expected": "console",
+            "got": "ole.log"
+          },
+          {
+            "tsStart": 58,
+            "expected": "log",
+            "got": "𝑀 "
+          },
+          {
+            "tsStart": 62,
+            "expected": "𝑀",
+            "got": " 𝑚)"
+          }
+        ]
+      },
+      {
+        "label": "synthetic CJK/emoji file (500 lines)",
+        "srcUtf16Len": 20204,
+        "srcUtf8Len": 29200,
+        "identifiersInFile": 997,
+        "identicalSpanCount": 0,
+        "shiftedSpanCount": 997,
+        "shiftedButSameTextCount": 2,
+        "wrongTextCount": 995,
+        "wrongTextPct": 99.8,
+        "firstWrongIdentifierIndex": 0,
+        "firstWrongIdentifierStart": 39,
+        "firstWrongIdentifierText": "変数0",
+        "examples": [
+          {
+            "tsStart": 39,
+            "expected": "変数0",
+            "got": " 関数0(引数"
+          },
+          {
+            "tsStart": 64,
+            "expected": "関数0",
+            "got": "log(\"こん"
+          },
+          {
+            "tsStart": 68,
+            "expected": "引数",
+            "got": "ちは\", 引"
+          },
+          {
+            "tsStart": 88,
+            "expected": "console",
+            "got": "語のコメント "
+          },
+          {
+            "tsStart": 96,
+            "expected": "log",
+            "got": "\ude00 e"
+          }
+        ]
+      },
+      {
+        "label": "synthetic ASCII file (500 lines)",
+        "srcUtf16Len": 22202,
+        "srcUtf8Len": 22202,
+        "identifiersInFile": 997,
+        "identicalSpanCount": 997,
+        "shiftedSpanCount": 0,
+        "shiftedButSameTextCount": 0,
+        "wrongTextCount": 0,
+        "wrongTextPct": 0,
+        "firstWrongIdentifierIndex": null,
+        "firstWrongIdentifierStart": null,
+        "firstWrongIdentifierText": null,
+        "examples": []
+      }
+    ]
+  },
+  "section5_recommendation": {
+    "internalCurrency": "UTF-16 code-unit offsets (JavaScript string indices)",
+    "rationale": [
+      "web-tree-sitter 0.27.2 already reports UTF-16 code-unit offsets: 0 mismatches between src.slice(node.startIndex, node.endIndex) and node.text across every leaf of every file tested.",
+      "UTF-16 code units are what the DOM needs: String.prototype.slice, Range.setStart, Text.splitText and Substring are all UTF-16 indexed.",
+      "The TypeScript compiler API oracle agrees 100% with no conversion at all.",
+      "Choosing UTF-8 bytes would mean converting EVERY segment boundary, and the naive conversion is O(n) per call = O(n^2) per file."
+    ],
+    "conversionHotPathCostMs": 0,
+    "whereConversionHappens": "nowhere in the hot path; only at the (optional) boundary where byte-based tooling is mixed in",
+    "guard": "add a unit test asserting src.slice(seg.start, seg.end) reproduces the source for a non-ASCII fixture - it fails loudly if a binding change re-introduces byte offsets",
+    "worstCase": {
+      "1MB file (synthetic heavy CJK)": {
+        "utf16Len": 1539559,
+        "utf8Len": 2187559,
+        "bulkTableBuildMs": 9.4594,
+        "bulkTableRamMb": 6.16,
+        "streamingMergeMs": 13.2342,
+        "naiveIfItWereNeededMs": 800625.99,
+        "naiveTotalIsEstimated": true,
+        "actualCostWithUtf16OffsetsMs": 0
+      },
+      "3MB file (corpus checker.ts)": {
+        "utf16Len": 3120980,
+        "utf8Len": 3120982,
+        "bulkTableBuildMs": 31.2965,
+        "bulkTableRamMb": 12.48,
+        "streamingMergeMs": 22.6292,
+        "naiveIfItWereNeededMs": 414489.38,
+        "naiveTotalIsEstimated": true,
+        "actualCostWithUtf16OffsetsMs": 0
+      },
+      "10,000-line file (synthetic ASCII)": {
+        "utf16Len": 462214,
+        "utf8Len": 462214,
+        "bulkTableBuildMs": 2.7815,
+        "bulkTableRamMb": 1.85,
+        "streamingMergeMs": 3.5217,
+        "naiveIfItWereNeededMs": 18561.27,
+        "naiveTotalIsEstimated": false,
+        "actualCostWithUtf16OffsetsMs": 0
+      }
+    },
+    "failureModeIfByteOffsetsUsedAsStringIndices": {
+      "summary": "every span after the first non-ASCII character is shifted by (utf8Bytes - utf16Units) per character, so the renderer colours the WRONG characters and the text is silently corrupted.",
+      "concrete": "in corpus checker.ts the single non-ASCII character is U+09F9 (Bengali letter KHANDA TA, 3 UTF-8 bytes, 1 UTF-16 unit) at UTF-16 index 2290232, so every span after it is shifted by +2 UTF-16 units; the whole-file oracle census measured 30435 of 122241 identifiers (24.9%) rendered with the WRONG text, the first of them at UTF-16 index 2295111 (\"parent\").",
+      "note": "the \"first 500 identifiers\" sample is NOT a valid measurement of this damage on checker.ts - all 500 sit before the divergence point, so the sample reports 0% wrong text while the file-wide census reports 24.9%"
+    }
+  },
+  "section6_sharedLibConsequence": {
+    "note": "lib/markdown.mjs computes stats.colouredBytePct by counting UTF-16 code units covered (the segment offsets) and dividing by Buffer.byteLength(source, \"utf8\"). The two numbers are in different coordinate systems.",
+    "libFile": "prototypes/lib/markdown.mjs:190-198",
+    "cases": [
+      {
+        "label": "synthetic CJK/emoji markdown",
+        "srcUtf16Len": 182,
+        "srcUtf8Len": 248,
+        "segments": 29,
+        "colouredSegments": 23,
+        "utf16CodeUnitsCovered": 35,
+        "utf8BytesCovered": 39,
+        "libColouredBytePct": 14.11,
+        "replicatedArithmeticPct": 14.11,
+        "replicationMatchesLib": true,
+        "correctColouredUtf8BytePct": 15.73,
+        "correctColouredUtf16UnitPct": 19.23,
+        "errorPctPoints": -1.62,
+        "relativeUnderreportPct": 10.3
+      }
+    ]
+  },
+  "headline": {
+    "webTreeSitterOffsetsAreUtf16CodeUnits": true,
+    "typescriptOracleMatchRatePct": [
+      {
+        "label": "corpus checker.ts (3.1 MB; 1 non-ASCII char at 73% in)",
+        "sample": "first 500",
+        "pct": 100
+      },
+      {
+        "label": "corpus checker.ts (3.1 MB; 1 non-ASCII char at 73% in)",
+        "sample": "last 500",
+        "pct": 100
+      },
+      {
+        "label": "corpus extendedUnicodePlaneIdentifiers.ts (astral identifiers)",
+        "sample": "first 500",
+        "pct": 100
+      },
+      {
+        "label": "corpus extendedUnicodePlaneIdentifiers.ts (astral identifiers)",
+        "sample": "last 500",
+        "pct": 100
+      },
+      {
+        "label": "synthetic CJK/emoji file (500 lines)",
+        "sample": "first 500",
+        "pct": 100
+      },
+      {
+        "label": "synthetic CJK/emoji file (500 lines)",
+        "sample": "last 500",
+        "pct": 100
+      },
+      {
+        "label": "synthetic ASCII file (500 lines)",
+        "sample": "first 500",
+        "pct": 100
+      },
+      {
+        "label": "synthetic ASCII file (500 lines)",
+        "sample": "last 500",
+        "pct": 100
+      }
+    ],
+    "oracleAllPerfect": true,
+    "byteHypothesisCensus": [
+      {
+        "label": "corpus checker.ts (3.1 MB; 1 non-ASCII char at 73% in)",
+        "wrongTextPct": 24.9
+      },
+      {
+        "label": "corpus extendedUnicodePlaneIdentifiers.ts (astral identifiers)",
+        "wrongTextPct": 100
+      },
+      {
+        "label": "synthetic CJK/emoji file (500 lines)",
+        "wrongTextPct": 99.8
+      },
+      {
+        "label": "synthetic ASCII file (500 lines)",
+        "wrongTextPct": 0
+      }
+    ],
+    "astralPairsTreatedAsOneCharacter": true
+  }
+}

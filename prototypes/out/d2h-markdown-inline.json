@@ -1,0 +1,117 @@
+{
+  "mdOriginalReleases": [
+    {
+      "tag": "v0.5.4",
+      "assets": [
+        "tree-sitter-markdown.tar.gz",
+        "tree-sitter-markdown.wasm",
+        "tree-sitter-markdown_inline.wasm"
+      ]
+    },
+    {
+      "tag": "v0.5.3",
+      "assets": [
+        "tree-sitter-markdown.tar.gz",
+        "tree-sitter-markdown.wasm",
+        "tree-sitter-markdown_inline.wasm"
+      ]
+    },
+    {
+      "tag": "v0.5.2",
+      "assets": [
+        "tree-sitter-markdown.tar.gz",
+        "tree-sitter-markdown.wasm",
+        "tree-sitter-markdown_inline.wasm"
+      ]
+    },
+    {
+      "tag": "v0.5.1",
+      "assets": [
+        "tree-sitter-markdown.wasm",
+        "tree-sitter-markdown_inline.wasm"
+      ]
+    },
+    {
+      "tag": "v0.5.0",
+      "assets": [
+        "tree-sitter-markdown.tar.gz",
+        "tree-sitter-markdown.wasm",
+        "tree-sitter-markdown_inline.wasm"
+      ]
+    },
+    {
+      "tag": "v0.4.1",
+      "assets": [
+        "tree-sitter-markdown-inline.wasm",
+        "tree-sitter-markdown.wasm"
+      ]
+    },
+    {
+      "tag": "v0.4.0",
+      "assets": []
+    },
+    {
+      "tag": "v0.3.2",
+      "assets": [
+        "tree-sitter-markdown-inline.wasm",
+        "tree-sitter-markdown.wasm"
+      ]
+    },
+    {
+      "tag": "v0.2.3",
+      "assets": [
+        "tree-sitter-markdown-inline.wasm",
+        "tree-sitter-markdown.wasm"
+      ]
+    },
+    {
+      "tag": "v0.2.0",
+      "assets": []
+    },
+    {
+      "tag": "v0.1.7",
+      "assets": []
+    },
+    {
+      "tag": "v0.1.6",
+      "assets": []
+    },
+    {
+      "tag": "v0.1.5",
+      "assets": []
+    },
+    {
+      "tag": "v0.1.4",
+      "assets": []
+    },
+    {
+      "tag": "v0.1.3",
+      "assets": []
+    }
+  ],
+  "blockSplit": {
+    "ok": true,
+    "bytes": 2429,
+    "errors": [],
+    "errorCount": 0
+  },
+  "inlineSplit": {
+    "ok": true,
+    "bytes": 116,
+    "errors": [
+      "Bad node name 'setext_heading'",
+      "Bad node name 'atx_heading'",
+      "Bad node name 'info_string'",
+      "Bad node name 'info_string'",
+      "Bad node name 'pipe_table_header'",
+      "Bad node name 'pipe_table_row'",
+      "Bad node name 'pipe_table_delimiter_row'",
+      "Bad node name 'pipe_table_delimiter_cell'",
+      "Bad node name 'indented_code_block'",
+      "Bad node name 'fenced_code_block'"
+    ],
+    "errorCount": 10
+  },
+  "inlineFragments": 4,
+  "inlineCaptures": 0
+}

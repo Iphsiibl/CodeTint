@@ -1,0 +1,147 @@
+{
+  "note": "Independent re-measurement of control-flow nesting depth (ESLint max-depth semantics).",
+  "filesMeasured": 1742,
+  "parseErrorFilesSkipped": 140,
+  "maxDepthPerFile": {
+    "min": 0,
+    "p50": 0,
+    "p75": 2,
+    "p90": 4,
+    "p95": 5,
+    "p99": 8,
+    "max": 15
+  },
+  "constructsByDepth": {
+    "1": 16617,
+    "2": 7571,
+    "3": 3547,
+    "4": 1684,
+    "5": 786,
+    "6": 324,
+    "7": 148,
+    "8": 73,
+    "9": 32,
+    "10": 19,
+    "11": 23,
+    "12": 8,
+    "13": 5,
+    "14": 3,
+    "15": 1
+  },
+  "fileLevelTripRate": {
+    "2": 511,
+    "3": 324,
+    "4": 231,
+    "5": 151,
+    "6": 80
+  },
+  "occurrencesAtOrAbove": {
+    "2": 14224,
+    "3": 6653,
+    "4": 3106,
+    "5": 1422,
+    "6": 636
+  },
+  "deepestFiles": [
+    {
+      "file": "corpus\\vue\\core-main\\packages\\compiler-ssr\\src\\transforms\\ssrTransformElement.ts",
+      "max": 15
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\scanner.ts",
+      "max": 14
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\checker.ts",
+      "max": 13
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\classifier.ts",
+      "max": 11
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\compiler-sfc\\src\\script\\resolveType.ts",
+      "max": 11
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\program.ts",
+      "max": 10
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\harness\\vfsUtil.ts",
+      "max": 10
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\binder.ts",
+      "max": 9
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\navigationBar.ts",
+      "max": 9
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\preProcess.ts",
+      "max": 9
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\utilities.ts",
+      "max": 9
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\compiler-core\\src\\compat\\transformFilter.ts",
+      "max": 9
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\moduleNameResolver.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\transformers\\declarations\\diagnostics.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\harness\\fourslashImpl.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\codefixes\\fixUnusedIdentifier.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\importTracker.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\compiler-core\\src\\babelUtils.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\compiler-core\\src\\transforms\\transformElement.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\compiler-core\\src\\transforms\\transformExpression.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\compiler-sfc\\src\\compileScript.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\runtime-core\\src\\componentProps.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\runtime-core\\src\\hydration.ts",
+      "max": 8
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\builder.ts",
+      "max": 7
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\transformers\\classFields.ts",
+      "max": 7
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "note": "Independent re-measurement of function length and parameter count.",
+  "filesMeasured": 1742,
+  "parseErrorFilesSkipped": 140,
+  "functions": 54011,
+  "functionLines": {
+    "p50": 6,
+    "p75": 15,
+    "p90": 34,
+    "p95": 56,
+    "p99": 215,
+    "p999": 1469,
+    "max": 52057
+  },
+  "parameterCount": {
+    "p50": 0,
+    "p75": 1,
+    "p90": 2,
+    "p95": 3,
+    "p99": 6,
+    "max": 26
+  },
+  "parameterHistogram": [
+    {
+      "value": 0,
+      "count": 27776
+    },
+    {
+      "value": 1,
+      "count": 16272
+    },
+    {
+      "value": 2,
+      "count": 5285
+    },
+    {
+      "value": 3,
+      "count": 2413
+    },
+    {
+      "value": 4,
+      "count": 1092
+    },
+    {
+      "value": 5,
+      "count": 499
+    },
+    {
+      "value": 6,
+      "count": 384
+    },
+    {
+      "value": 7,
+      "count": 140
+    },
+    {
+      "value": 8,
+      "count": 78
+    },
+    {
+      "value": 9,
+      "count": 41
+    },
+    {
+      "value": 10,
+      "count": 21
+    },
+    {
+      "value": 11,
+      "count": 3
+    },
+    {
+      "value": 12,
+      "count": 4
+    },
+    {
+      "value": 16,
+      "count": 1
+    },
+    {
+      "value": 24,
+      "count": 1
+    },
+    {
+      "value": 26,
+      "count": 1
+    }
+  ],
+  "longestFunctions": [
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\checker.ts",
+      "type": "function_declaration",
+      "line": 1476,
+      "lines": 52057,
+      "params": 1
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\factory\\nodeFactory.ts",
+      "type": "function_declaration",
+      "line": 492,
+      "lines": 6697,
+      "params": 2
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\runtime-core\\__tests__\\components\\Suspense.spec.ts",
+      "type": "arrow_function",
+      "line": 58,
+      "lines": 6524,
+      "params": 0
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\emitter.ts",
+      "type": "function_declaration",
+      "line": 1194,
+      "lines": 5119,
+      "params": 2
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\checker.ts",
+      "type": "function_declaration",
+      "line": 6233,
+      "lines": 4857,
+      "params": 0
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\runtime-core\\__tests__\\hydration.spec.ts",
+      "type": "arrow_function",
+      "line": 157,
+      "lines": 4691,
+      "params": 0
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\transformers\\es2015.ts",
+      "type": "function_declaration",
+      "line": 488,
+      "lines": 4578,
+      "params": 1
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\vue\\__tests__\\e2e\\Transition.spec.ts",
+      "type": "arrow_function",
+      "line": 4,
+      "lines": 4399,
+      "params": 0
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\compiler-core\\__tests__\\parse.spec.ts",
+      "type": "arrow_function",
+      "line": 19,
+      "lines": 3453,
+      "params": 0
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\binder.ts",
+      "type": "function_declaration",
+      "line": 520,
+      "lines": 3327,
+      "params": 0
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\program.ts",
+      "type": "function_declaration",
+      "line": 1515,
+      "lines": 3294,
+      "params": 5
+    },
+    {
+      "file": "corpus\\tsx\\query-main\\packages\\query-core\\src\\__tests__\\queryClient.test.tsx",
+      "type": "arrow_function",
+      "line": 25,
+      "lines": 3249,
+      "params": 0
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\scanner.ts",
+      "type": "function_declaration",
+      "line": 1022,
+      "lines": 3011,
+      "params": 7
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\transformers\\classFields.ts",
+      "type": "function_declaration",
+      "line": 354,
+      "lines": 2963,
+      "params": 1
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\transformers\\generators.ts",
+      "type": "function_declaration",
+      "line": 336,
+      "lines": 2949,
+      "params": 1
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\runtime-dom\\__tests__\\customElement.spec.ts",
+      "type": "arrow_function",
+      "line": 25,
+      "lines": 2678,
+      "params": 0
+    },
+    {
+      "file": "corpus\\svelte\\svelte-main\\packages\\svelte\\tests\\signals\\test.ts",
+      "type": "arrow_function",
+      "line": 117,
+      "lines": 2635,
+      "params": 0
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\checker.ts",
+      "type": "function_declaration",
+      "line": 22293,
+      "lines": 2514,
+      "params": 7
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\transformers\\ts.ts",
+      "type": "function_declaration",
+      "line": 235,
+      "lines": 2512,
+      "params": 1
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\testRunner\\unittests\\evaluation\\esDecorators.ts",
+      "type": "arrow_function",
+      "line": 5,
+      "lines": 2475,
+      "params": 0
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\testRunner\\unittests\\tscWatch\\programUpdates.ts",
+      "type": "arrow_function",
+      "line": 27,
+      "lines": 2465,
+      "params": 0
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\compiler-sfc\\__tests__\\compileScript\\resolveType.spec.ts",
+      "type": "arrow_function",
+      "line": 17,
+      "lines": 2418,
+      "params": 0
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\transformers\\module\\module.ts",
+      "type": "function_declaration",
+      "line": 174,
+      "lines": 2323,
+      "params": 1
+    },
+    {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\transformers\\esDecorators.ts",
+      "type": "function_declaration",
+      "line": 295,
+      "lines": 2239,
+      "params": 1
+    },
+    {
+      "file": "corpus\\vue\\core-main\\packages\\runtime-dom\\__tests__\\directives\\vModel.spec.ts",
+      "type": "arrow_function",
+      "line": 35,
+      "lines": 2194,
+      "params": 0
+    }
+  ]
+}

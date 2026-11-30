@@ -1,0 +1,407 @@
+{
+  "typescript": {
+    "lang": "typescript",
+    "parts": [
+      {
+        "path": "nvim/ecma__highlights.scm",
+        "kind": "highlights",
+        "bytes": 6263
+      },
+      {
+        "path": "nvim/typescript__highlights.scm",
+        "kind": "highlights",
+        "bytes": 3297
+      },
+      {
+        "path": "nvim/ecma__locals.scm",
+        "kind": "locals",
+        "bytes": 815
+      },
+      {
+        "path": "nvim/typescript__locals.scm",
+        "kind": "locals",
+        "bytes": 661
+      },
+      {
+        "path": "tags",
+        "kind": "tags",
+        "bytes": 573
+      },
+      {
+        "path": "authored/typescript.scm",
+        "kind": "authored",
+        "bytes": 1772
+      }
+    ],
+    "sourceBytes": 13386,
+    "predicateAudit": {
+      "used": [
+        "match?",
+        "any-of?",
+        "eq?",
+        "set!"
+      ],
+      "unsupported": [],
+      "silentlyIgnored": []
+    },
+    "compiled": true,
+    "captureCount": 560649,
+    "capturedNodes": 368726,
+    "sample": {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\checker.ts",
+      "bytes": 3120980,
+      "lines": 53767
+    },
+    "stats": {
+      "leaves": 353418,
+      "coloured": 177868,
+      "colouredPct": 50.33,
+      "unknownPct": 49.67,
+      "roleCounts": {
+        "unknown": 175550,
+        "variable": 54579,
+        "operator": 29830,
+        "property": 23559,
+        "definition": 18856,
+        "call": 18282,
+        "type-reference": 10321,
+        "keyword": 6938,
+        "comment": 6626,
+        "string": 3674,
+        "number": 1696,
+        "boolean": 1686,
+        "import": 1152,
+        "parameter": 669
+      },
+      "topUnknownNodeTypes": [
+        {
+          "type": "(",
+          "count": 30806
+        },
+        {
+          "type": ")",
+          "count": 30806
+        },
+        {
+          "type": ".",
+          "count": 24237
+        },
+        {
+          "type": ";",
+          "count": 17270
+        },
+        {
+          "type": ",",
+          "count": 17257
+        },
+        {
+          "type": "{",
+          "count": 9901
+        },
+        {
+          "type": "}",
+          "count": 9901
+        },
+        {
+          "type": ":",
+          "count": 6484
+        },
+        {
+          "type": "if",
+          "count": 6225
+        },
+        {
+          "type": "return",
+          "count": 5372
+        },
+        {
+          "type": "?",
+          "count": 2453
+        },
+        {
+          "type": "function",
+          "count": 2394
+        }
+      ],
+      "unmappedCaptures": [
+        {
+          "capture": "punctuation.bracket",
+          "count": 86582
+        },
+        {
+          "capture": "punctuation.delimiter",
+          "count": 78370
+        },
+        {
+          "capture": "keyword.conditional",
+          "count": 8679
+        },
+        {
+          "capture": "keyword.return",
+          "count": 5381
+        },
+        {
+          "capture": "keyword.conditional.ternary",
+          "count": 4272
+        },
+        {
+          "capture": "keyword.function",
+          "count": 2441
+        },
+        {
+          "capture": "constant.builtin",
+          "count": 2438
+        },
+        {
+          "capture": "keyword.operator",
+          "count": 2274
+        },
+        {
+          "capture": "keyword.import",
+          "count": 2140
+        },
+        {
+          "capture": "keyword.repeat",
+          "count": 934
+        },
+        {
+          "capture": "punctuation.special",
+          "count": 604
+        },
+        {
+          "capture": "keyword.modifier",
+          "count": 259
+        },
+        {
+          "capture": "keyword.type",
+          "count": 33
+        },
+        {
+          "capture": "keyword.exception",
+          "count": 8
+        }
+      ]
+    },
+    "segments": 326392,
+    "roles": [
+      "definition",
+      "call",
+      "type-reference",
+      "import",
+      "export",
+      "keyword",
+      "operator",
+      "punctuation",
+      "property",
+      "variable",
+      "parameter",
+      "string",
+      "number",
+      "boolean",
+      "null",
+      "comment",
+      "unknown"
+    ],
+    "roleCounts": {
+      "unknown": 175550,
+      "variable": 54579,
+      "operator": 29830,
+      "property": 23559,
+      "definition": 18856,
+      "call": 18282,
+      "type-reference": 10321,
+      "keyword": 6938,
+      "comment": 6626,
+      "string": 3674,
+      "number": 1696,
+      "boolean": 1686,
+      "import": 1152,
+      "parameter": 669
+    },
+    "colouredPct": 50.33,
+    "unknownPct": 49.67
+  },
+  "tsx": {
+    "lang": "tsx",
+    "parts": [
+      {
+        "path": "nvim/ecma__highlights.scm",
+        "kind": "highlights",
+        "bytes": 6263
+      },
+      {
+        "path": "nvim/typescript__highlights.scm",
+        "kind": "highlights",
+        "bytes": 3297
+      },
+      {
+        "path": "nvim/jsx__highlights.scm",
+        "kind": "highlights",
+        "bytes": 3196
+      },
+      {
+        "path": "nvim/ecma__locals.scm",
+        "kind": "locals",
+        "bytes": 815
+      },
+      {
+        "path": "nvim/typescript__locals.scm",
+        "kind": "locals",
+        "bytes": 661
+      },
+      {
+        "path": "tags",
+        "kind": "tags",
+        "bytes": 573
+      },
+      {
+        "path": "authored/typescript.scm",
+        "kind": "authored",
+        "bytes": 1772
+      }
+    ],
+    "sourceBytes": 16583,
+    "predicateAudit": {
+      "used": [
+        "match?",
+        "any-of?",
+        "eq?",
+        "set!"
+      ],
+      "unsupported": [],
+      "silentlyIgnored": []
+    },
+    "compiled": true,
+    "captureCount": 363,
+    "capturedNodes": 233,
+    "sample": {
+      "file": "corpus\\tsx\\query-main\\packages\\react-query\\src\\useQuery.ts",
+      "bytes": 10691,
+      "lines": 298
+    },
+    "stats": {
+      "leaves": 235,
+      "coloured": 192,
+      "colouredPct": 81.7,
+      "unknownPct": 18.3,
+      "roleCounts": {
+        "definition": 65,
+        "type-reference": 56,
+        "unknown": 43,
+        "operator": 30,
+        "import": 25,
+        "keyword": 6,
+        "string": 3,
+        "comment": 3,
+        "variable": 3,
+        "call": 1
+      },
+      "topUnknownNodeTypes": [
+        {
+          "type": ",",
+          "count": 10
+        },
+        {
+          "type": "{",
+          "count": 6
+        },
+        {
+          "type": "}",
+          "count": 6
+        },
+        {
+          "type": "import",
+          "count": 5
+        },
+        {
+          "type": "from",
+          "count": 5
+        },
+        {
+          "type": "export",
+          "count": 4
+        },
+        {
+          "type": "(",
+          "count": 2
+        },
+        {
+          "type": ")",
+          "count": 2
+        },
+        {
+          "type": "function",
+          "count": 1
+        },
+        {
+          "type": "?",
+          "count": 1
+        },
+        {
+          "type": "return",
+          "count": 1
+        }
+      ],
+      "unmappedCaptures": [
+        {
+          "capture": "punctuation.delimiter",
+          "count": 62
+        },
+        {
+          "capture": "punctuation.bracket",
+          "count": 40
+        },
+        {
+          "capture": "keyword.import",
+          "count": 14
+        },
+        {
+          "capture": "keyword.function",
+          "count": 4
+        },
+        {
+          "capture": "punctuation.special",
+          "count": 4
+        },
+        {
+          "capture": "keyword.return",
+          "count": 1
+        }
+      ]
+    },
+    "segments": 211,
+    "roles": [
+      "definition",
+      "call",
+      "type-reference",
+      "import",
+      "export",
+      "keyword",
+      "operator",
+      "punctuation",
+      "property",
+      "variable",
+      "parameter",
+      "string",
+      "number",
+      "boolean",
+      "null",
+      "comment",
+      "unknown"
+    ],
+    "roleCounts": {
+      "definition": 65,
+      "type-reference": 56,
+      "unknown": 43,
+      "operator": 30,
+      "import": 25,
+      "keyword": 6,
+      "string": 3,
+      "comment": 3,
+      "variable": 3,
+      "call": 1
+    },
+    "colouredPct": 81.7,
+    "unknownPct": 18.3
+  }
+}

@@ -1,0 +1,879 @@
+{
+  "generatedAt": "2026-11-30T05:06:55.867Z",
+  "runtime": {
+    "LANGUAGE_VERSION": 15,
+    "MIN_COMPATIBLE_VERSION": 13
+  },
+  "grammars": [
+    {
+      "lang": "typescript",
+      "pkg": "tree-sitter-typescript",
+      "wasm": "tree-sitter-typescript.wasm",
+      "hasWasm": true,
+      "sizes": {
+        "raw": 1413849,
+        "gzip": 139163,
+        "brotli": 93152
+      },
+      "abiVersion": 14,
+      "grammarVersion": null,
+      "abiCompatible": true,
+      "queries": [
+        {
+          "name": "highlights.scm",
+          "bytes": 515,
+          "captures": [
+            "keyword",
+            "punctuation.bracket",
+            "type",
+            "type.builtin",
+            "variable.parameter"
+          ]
+        },
+        {
+          "name": "locals.scm",
+          "bytes": 104,
+          "captures": [
+            "local.definition"
+          ]
+        },
+        {
+          "name": "tags.scm",
+          "bytes": 573,
+          "captures": [
+            "definition.class",
+            "definition.function",
+            "definition.interface",
+            "definition.method",
+            "definition.module",
+            "name",
+            "reference.class",
+            "reference.type"
+          ]
+        }
+      ]
+    },
+    {
+      "lang": "tsx",
+      "pkg": "tree-sitter-typescript",
+      "wasm": "tree-sitter-tsx.wasm",
+      "hasWasm": true,
+      "sizes": {
+        "raw": 1445638,
+        "gzip": 142518,
+        "brotli": 99258
+      },
+      "abiVersion": 14,
+      "grammarVersion": null,
+      "abiCompatible": true,
+      "queries": [
+        {
+          "name": "highlights.scm",
+          "bytes": 515,
+          "captures": [
+            "keyword",
+            "punctuation.bracket",
+            "type",
+            "type.builtin",
+            "variable.parameter"
+          ]
+        },
+        {
+          "name": "locals.scm",
+          "bytes": 104,
+          "captures": [
+            "local.definition"
+          ]
+        },
+        {
+          "name": "tags.scm",
+          "bytes": 573,
+          "captures": [
+            "definition.class",
+            "definition.function",
+            "definition.interface",
+            "definition.method",
+            "definition.module",
+            "name",
+            "reference.class",
+            "reference.type"
+          ]
+        }
+      ]
+    },
+    {
+      "lang": "javascript",
+      "pkg": "tree-sitter-javascript",
+      "wasm": "tree-sitter-javascript.wasm",
+      "hasWasm": true,
+      "sizes": {
+        "raw": 411770,
+        "gzip": 50662,
+        "brotli": 37757
+      },
+      "abiVersion": 15,
+      "grammarVersion": {
+        "major_version": 0,
+        "minor_version": 25,
+        "patch_version": 0
+      },
+      "abiCompatible": true,
+      "queries": [
+        {
+          "name": "highlights-jsx.scm",
+          "bytes": 437,
+          "captures": [
+            "attribute",
+            "punctuation.bracket",
+            "tag"
+          ]
+        },
+        {
+          "name": "highlights-params.scm",
+          "bytes": 293,
+          "captures": [
+            "variable.parameter"
+          ]
+        },
+        {
+          "name": "highlights.scm",
+          "bytes": 2739,
+          "captures": [
+            "comment",
+            "constant",
+            "constant.builtin",
+            "constructor",
+            "embedded",
+            "function",
+            "function.builtin",
+            "function.method",
+            "keyword",
+            "number",
+            "operator",
+            "property",
+            "punctuation.bracket",
+            "punctuation.delimiter",
+            "punctuation.special",
+            "string",
+            "string.special",
+            "variable",
+            "variable.builtin"
+          ]
+        },
+        {
+          "name": "injections.scm",
+          "bytes": 889,
+          "captures": [
+            "_name",
+            "glimmer",
+            "injection.content",
+            "injection.language"
+          ]
+        },
+        {
+          "name": "locals.scm",
+          "bytes": 336,
+          "captures": [
+            "local.definition",
+            "local.reference",
+            "local.scope"
+          ]
+        },
+        {
+          "name": "tags.scm",
+          "bytes": 2218,
+          "captures": [
+            "definition.class",
+            "definition.constant",
+            "definition.function",
+            "definition.method",
+            "doc",
+            "name",
+            "reference.call",
+            "reference.class"
+          ]
+        }
+      ]
+    },
+    {
+      "lang": "json",
+      "pkg": "tree-sitter-json",
+      "wasm": "tree-sitter-json.wasm",
+      "hasWasm": true,
+      "sizes": {
+        "raw": 5596,
+        "gzip": 2230,
+        "brotli": 1876
+      },
+      "abiVersion": 14,
+      "grammarVersion": null,
+      "abiCompatible": true,
+      "queries": [
+        {
+          "name": "highlights.scm",
+          "bytes": 172,
+          "captures": [
+            "comment",
+            "constant.builtin",
+            "escape",
+            "number",
+            "string",
+            "string.special.key"
+          ]
+        }
+      ]
+    },
+    {
+      "lang": "css",
+      "pkg": "tree-sitter-css",
+      "wasm": "tree-sitter-css.wasm",
+      "hasWasm": true,
+      "sizes": {
+        "raw": 128668,
+        "gzip": 21510,
+        "brotli": 15453
+      },
+      "abiVersion": 15,
+      "grammarVersion": {
+        "major_version": 0,
+        "minor_version": 25,
+        "patch_version": 0
+      },
+      "abiCompatible": true,
+      "queries": [
+        {
+          "name": "highlights.scm",
+          "bytes": 1177,
+          "captures": [
+            "attribute",
+            "charset",
+            "comment",
+            "function",
+            "import",
+            "keyframes",
+            "keyword",
+            "media",
+            "namespace",
+            "number",
+            "operator",
+            "property",
+            "punctuation.bracket",
+            "punctuation.delimiter",
+            "string",
+            "string.special",
+            "supports",
+            "tag",
+            "type",
+            "variable"
+          ]
+        }
+      ]
+    },
+    {
+      "lang": "html",
+      "pkg": "tree-sitter-html",
+      "wasm": "tree-sitter-html.wasm",
+      "hasWasm": true,
+      "sizes": {
+        "raw": 18385,
+        "gzip": 6795,
+        "brotli": 5617
+      },
+      "abiVersion": 14,
+      "grammarVersion": null,
+      "abiCompatible": true,
+      "queries": [
+        {
+          "name": "highlights.scm",
+          "bytes": 197,
+          "captures": [
+            "attribute",
+            "comment",
+            "constant",
+            "punctuation.bracket",
+            "string",
+            "tag",
+            "tag.error"
+          ]
+        },
+        {
+          "name": "injections.scm",
+          "bytes": 177,
+          "captures": [
+            "injection.content"
+          ]
+        }
+      ]
+    },
+    {
+      "lang": "markdown",
+      "pkg": "tree-sitter-markdown",
+      "wasm": "tree-sitter-markdown.wasm",
+      "hasWasm": false,
+      "queries": []
+    },
+    {
+      "lang": "yaml",
+      "pkg": "tree-sitter-yaml",
+      "wasm": "tree-sitter-yaml.wasm",
+      "hasWasm": false,
+      "queries": []
+    }
+  ],
+  "sample": {
+    "file": "ts\\TypeScript-5.9.2\\src\\compiler\\checker.ts",
+    "bytes": 3120982,
+    "lines": 53767,
+    "nodeCount": 519787,
+    "topNodeTypes": [
+      {
+        "type": "identifier",
+        "count": 86680
+      },
+      {
+        "type": "(",
+        "count": 31087
+      },
+      {
+        "type": ")",
+        "count": 31087
+      },
+      {
+        "type": "property_identifier",
+        "count": 25374
+      },
+      {
+        "type": "member_expression",
+        "count": 24644
+      },
+      {
+        "type": ".",
+        "count": 24333
+      },
+      {
+        "type": "arguments",
+        "count": 18423
+      },
+      {
+        "type": "call_expression",
+        "count": 18297
+      },
+      {
+        "type": ",",
+        "count": 17451
+      },
+      {
+        "type": ";",
+        "count": 17395
+      },
+      {
+        "type": "binary_expression",
+        "count": 13649
+      },
+      {
+        "type": ":",
+        "count": 10566
+      },
+      {
+        "type": "}",
+        "count": 10052
+      },
+      {
+        "type": "{",
+        "count": 9922
+      },
+      {
+        "type": "statement_block",
+        "count": 9536
+      },
+      {
+        "type": "parenthesized_expression",
+        "count": 9350
+      },
+      {
+        "type": "type_identifier",
+        "count": 8469
+      },
+      {
+        "type": "=",
+        "count": 8380
+      },
+      {
+        "type": "comment",
+        "count": 6626
+      },
+      {
+        "type": "type_annotation",
+        "count": 6604
+      },
+      {
+        "type": "variable_declarator",
+        "count": 6354
+      },
+      {
+        "type": "if_statement",
+        "count": 6225
+      },
+      {
+        "type": "if",
+        "count": 6225
+      },
+      {
+        "type": "lexical_declaration",
+        "count": 6073
+      },
+      {
+        "type": "const",
+        "count": 5558
+      }
+    ]
+  },
+  "queryRuns": [
+    {
+      "query": "highlights.scm",
+      "source": "; Types\n\n(type_identifier) @type\n(predefined_type) @type.builtin\n\n((identifier) @type\n (#match? @type \"^[A-Z]\"))\n\n(type_arguments\n  \"<\" @punctuation.bracket\n  \">\" @punctuation.bracket)\n\n; Variables\n\n(required_parameter (identifier) @variable.parameter)\n(optional_parameter (identifier) @variable.parameter)\n\n; Keywords\n\n[ \"abstract\"\n  \"declare\"\n  \"enum\"\n  \"export\"\n  \"implements\"\n  \"interface\"\n  \"keyof\"\n  \"namespace\"\n  \"private\"\n  \"protected\"\n  \"public\"\n  \"type\"\n  \"readonly\"\n  \"override\"\n  \"satisfies\"\n] @keyword\n",
+      "totalCaptures": 25547,
+      "captureCounts": [
+        {
+          "capture": "type",
+          "count": 18580
+        },
+        {
+          "capture": "variable.parameter",
+          "count": 5108
+        },
+        {
+          "capture": "type.builtin",
+          "count": 1161
+        },
+        {
+          "capture": "punctuation.bracket",
+          "count": 376
+        },
+        {
+          "capture": "keyword",
+          "count": 322
+        }
+      ],
+      "byNodeType": [
+        {
+          "nodeType": "identifier",
+          "count": 15219,
+          "captureNames": [
+            "type",
+            "variable.parameter"
+          ],
+          "parentTypes": [
+            "arguments",
+            "as_expression",
+            "binary_expression",
+            "call_expression",
+            "enum_assignment",
+            "enum_declaration",
+            "function_declaration",
+            "import_specifier",
+            "internal_module",
+            "member_expression",
+            "nested_type_identifier",
+            "new_expression"
+          ],
+          "parentTypeCount": 18,
+          "fields": []
+        },
+        {
+          "nodeType": "type_identifier",
+          "count": 8469,
+          "captureNames": [
+            "type"
+          ],
+          "parentTypes": [
+            "array_type",
+            "as_expression",
+            "class_declaration",
+            "constraint",
+            "extends_type_clause",
+            "function_type",
+            "generic_type",
+            "implements_clause",
+            "index_type_query",
+            "interface_declaration",
+            "intersection_type",
+            "lookup_type"
+          ],
+          "parentTypeCount": 20,
+          "fields": []
+        },
+        {
+          "nodeType": "predefined_type",
+          "count": 1161,
+          "captureNames": [
+            "type.builtin"
+          ],
+          "parentTypes": [
+            "array_type",
+            "as_expression",
+            "function_type",
+            "intersection_type",
+            "tuple_type",
+            "type_annotation",
+            "type_arguments",
+            "union_type"
+          ],
+          "parentTypeCount": 8,
+          "fields": []
+        },
+        {
+          "nodeType": "readonly",
+          "count": 258,
+          "captureNames": [
+            "keyword"
+          ],
+          "parentTypes": [
+            "property_signature",
+            "public_field_definition",
+            "readonly_type"
+          ],
+          "parentTypeCount": 3,
+          "fields": []
+        },
+        {
+          "nodeType": "<",
+          "count": 188,
+          "captureNames": [
+            "punctuation.bracket"
+          ],
+          "parentTypes": [
+            "type_arguments"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": ">",
+          "count": 188,
+          "captureNames": [
+            "punctuation.bracket"
+          ],
+          "parentTypes": [
+            "type_arguments"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "enum",
+          "count": 19,
+          "captureNames": [
+            "keyword"
+          ],
+          "parentTypes": [
+            "enum_declaration"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "export",
+          "count": 19,
+          "captureNames": [
+            "keyword"
+          ],
+          "parentTypes": [
+            "export_statement"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "interface",
+          "count": 10,
+          "captureNames": [
+            "keyword"
+          ],
+          "parentTypes": [
+            "interface_declaration"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "type",
+          "count": 8,
+          "captureNames": [
+            "keyword"
+          ],
+          "parentTypes": [
+            "type_alias_declaration"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "implements",
+          "count": 2,
+          "captureNames": [
+            "keyword"
+          ],
+          "parentTypes": [
+            "implements_clause"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "keyof",
+          "count": 2,
+          "captureNames": [
+            "keyword"
+          ],
+          "parentTypes": [
+            "index_type_query"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "namespace",
+          "count": 2,
+          "captureNames": [
+            "keyword"
+          ],
+          "parentTypes": [
+            "internal_module"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "declare",
+          "count": 1,
+          "captureNames": [
+            "keyword"
+          ],
+          "parentTypes": [
+            "public_field_definition"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "private",
+          "count": 1,
+          "captureNames": [
+            "keyword"
+          ],
+          "parentTypes": [
+            "accessibility_modifier"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        }
+      ]
+    },
+    {
+      "query": "locals.scm",
+      "source": "(required_parameter (identifier) @local.definition)\n(optional_parameter (identifier) @local.definition)\n",
+      "totalCaptures": 5108,
+      "captureCounts": [
+        {
+          "capture": "local.definition",
+          "count": 5108
+        }
+      ],
+      "byNodeType": [
+        {
+          "nodeType": "identifier",
+          "count": 5108,
+          "captureNames": [
+            "local.definition"
+          ],
+          "parentTypes": [
+            "optional_parameter",
+            "required_parameter"
+          ],
+          "parentTypeCount": 2,
+          "fields": []
+        }
+      ]
+    },
+    {
+      "query": "tags.scm",
+      "source": "(function_signature\n  name: (identifier) @name) @definition.function\n\n(method_signature\n  name: (property_identifier) @name) @definition.method\n\n(abstract_method_signature\n  name: (property_identifier) @name) @definition.method\n\n(abstract_class_declaration\n  name: (type_identifier) @name) @definition.class\n\n(module\n  name: (identifier) @name) @definition.module\n\n(interface_declaration\n  name: (type_identifier) @name) @definition.interface\n\n(type_annotation\n  (type_identifier) @name) @reference.type\n\n(new_expression\n  constructor: (identifier) @name) @reference.class\n",
+      "totalCaptures": 8104,
+      "captureCounts": [
+        {
+          "capture": "name",
+          "count": 4052
+        },
+        {
+          "capture": "reference.type",
+          "count": 3868
+        },
+        {
+          "capture": "reference.class",
+          "count": 125
+        },
+        {
+          "capture": "definition.function",
+          "count": 47
+        },
+        {
+          "capture": "definition.interface",
+          "count": 10
+        },
+        {
+          "capture": "definition.method",
+          "count": 2
+        }
+      ],
+      "byNodeType": [
+        {
+          "nodeType": "type_identifier",
+          "count": 3878,
+          "captureNames": [
+            "name"
+          ],
+          "parentTypes": [
+            "interface_declaration",
+            "type_annotation"
+          ],
+          "parentTypeCount": 2,
+          "fields": []
+        },
+        {
+          "nodeType": "type_annotation",
+          "count": 3868,
+          "captureNames": [
+            "reference.type"
+          ],
+          "parentTypes": [
+            "arrow_function",
+            "function_declaration",
+            "function_signature",
+            "generator_function_declaration",
+            "method_definition",
+            "optional_parameter",
+            "property_signature",
+            "public_field_definition",
+            "required_parameter",
+            "variable_declarator"
+          ],
+          "parentTypeCount": 10,
+          "fields": []
+        },
+        {
+          "nodeType": "identifier",
+          "count": 172,
+          "captureNames": [
+            "name"
+          ],
+          "parentTypes": [
+            "function_signature",
+            "new_expression"
+          ],
+          "parentTypeCount": 2,
+          "fields": []
+        },
+        {
+          "nodeType": "new_expression",
+          "count": 125,
+          "captureNames": [
+            "reference.class"
+          ],
+          "parentTypes": [
+            "arguments",
+            "as_expression",
+            "assignment_expression",
+            "augmented_assignment_expression",
+            "pair",
+            "required_parameter",
+            "return_statement",
+            "variable_declarator"
+          ],
+          "parentTypeCount": 8,
+          "fields": []
+        },
+        {
+          "nodeType": "function_signature",
+          "count": 47,
+          "captureNames": [
+            "definition.function"
+          ],
+          "parentTypes": [
+            "statement_block"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "interface_declaration",
+          "count": 10,
+          "captureNames": [
+            "definition.interface"
+          ],
+          "parentTypes": [
+            "program",
+            "statement_block"
+          ],
+          "parentTypeCount": 2,
+          "fields": []
+        },
+        {
+          "nodeType": "method_signature",
+          "count": 2,
+          "captureNames": [
+            "definition.method"
+          ],
+          "parentTypes": [
+            "object_type"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        },
+        {
+          "nodeType": "property_identifier",
+          "count": 2,
+          "captureNames": [
+            "name"
+          ],
+          "parentTypes": [
+            "method_signature"
+          ],
+          "parentTypeCount": 1,
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "ambiguousNodeTypes": [
+    {
+      "query": "highlights.scm",
+      "nodeType": "identifier",
+      "count": 15219,
+      "captureNames": [
+        "type",
+        "variable.parameter"
+      ],
+      "parentTypeCount": 18,
+      "parentTypes": [
+        "arguments",
+        "as_expression",
+        "binary_expression",
+        "call_expression",
+        "enum_assignment",
+        "enum_declaration",
+        "function_declaration",
+        "import_specifier",
+        "internal_module",
+        "member_expression",
+        "nested_type_identifier",
+        "new_expression"
+      ]
+    }
+  ],
+  "ambiguitySummary": {
+    "queriesRun": 3,
+    "nodeTypesWithMultipleRoles": 1,
+    "totalNodeTypesExamined": 24
+  }
+}

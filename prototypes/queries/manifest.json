@@ -1,0 +1,261 @@
+{
+  "helix": {
+    "root": "https://raw.githubusercontent.com/helix-editor/helix/master/runtime/queries",
+    "files": {
+      "ecma/highlights.scm": {
+        "bytes": 6078,
+        "inherits": []
+      },
+      "ecma/locals.scm": {
+        "bytes": 401,
+        "inherits": []
+      },
+      "typescript/highlights.scm": {
+        "bytes": 82,
+        "inherits": [
+          "ecma,_typescript"
+        ]
+      },
+      "typescript/locals.scm": {
+        "bytes": 82,
+        "inherits": [
+          "_typescript,ecma"
+        ]
+      },
+      "typescript/tags.scm": {
+        "bytes": 82,
+        "inherits": [
+          "_typescript,ecma"
+        ]
+      },
+      "tsx/highlights.scm": {
+        "bytes": 87,
+        "inherits": [
+          "ecma,_typescript,_jsx"
+        ]
+      },
+      "tsx/locals.scm": {
+        "bytes": 87,
+        "inherits": [
+          "_jsx,_typescript,ecma"
+        ]
+      },
+      "tsx/tags.scm": {
+        "bytes": 87,
+        "inherits": [
+          "_jsx,_typescript,ecma"
+        ]
+      },
+      "javascript/highlights.scm": {
+        "bytes": 330,
+        "inherits": [
+          "ecma,_javascript"
+        ]
+      },
+      "javascript/locals.scm": {
+        "bytes": 82,
+        "inherits": [
+          "_javascript,ecma"
+        ]
+      },
+      "javascript/tags.scm": {
+        "bytes": 82,
+        "inherits": [
+          "_javascript,ecma"
+        ]
+      },
+      "json/highlights.scm": {
+        "bytes": 309,
+        "inherits": []
+      },
+      "css/highlights.scm": {
+        "bytes": 1351,
+        "inherits": []
+      },
+      "html/highlights.scm": {
+        "bytes": 840,
+        "inherits": []
+      },
+      "html/injections.scm": {
+        "bytes": 463,
+        "inherits": []
+      },
+      "markdown/highlights.scm": {
+        "bytes": 1433,
+        "inherits": []
+      },
+      "markdown/injections.scm": {
+        "bytes": 942,
+        "inherits": []
+      },
+      "yaml/highlights.scm": {
+        "bytes": 947,
+        "inherits": []
+      },
+      "_typescript/highlights.scm": {
+        "bytes": 4100,
+        "inherits": []
+      },
+      "_typescript/locals.scm": {
+        "bytes": 728,
+        "inherits": []
+      },
+      "_javascript/highlights.scm": {
+        "bytes": 808,
+        "inherits": []
+      },
+      "_javascript/locals.scm": {
+        "bytes": 402,
+        "inherits": []
+      },
+      "_jsx/highlights.scm": {
+        "bytes": 931,
+        "inherits": []
+      }
+    },
+    "missing": [
+      "ecma/tags.scm (404)",
+      "ecma/_typescript.scm (404)",
+      "ecma/_jsx.scm (404)",
+      "json/locals.scm (404)",
+      "css/locals.scm (404)",
+      "html/locals.scm (404)",
+      "yaml/locals.scm (404)",
+      "_jsx/locals.scm (404)",
+      "ecma/_javascript.scm (404)",
+      "ecma/_typescript.scm (404)"
+    ]
+  },
+  "nvim": {
+    "root": "https://raw.githubusercontent.com/nvim-treesitter/nvim-treesitter/master/queries",
+    "files": {
+      "ecma/highlights.scm": {
+        "bytes": 6275,
+        "inherits": []
+      },
+      "ecma/locals.scm": {
+        "bytes": 815,
+        "inherits": []
+      },
+      "ecma/injections.scm": {
+        "bytes": 6190,
+        "inherits": []
+      },
+      "typescript/highlights.scm": {
+        "bytes": 3297,
+        "inherits": [
+          "ecma"
+        ]
+      },
+      "typescript/locals.scm": {
+        "bytes": 661,
+        "inherits": [
+          "ecma"
+        ]
+      },
+      "typescript/injections.scm": {
+        "bytes": 17,
+        "inherits": [
+          "ecma"
+        ]
+      },
+      "tsx/highlights.scm": {
+        "bytes": 27,
+        "inherits": [
+          "typescript,jsx"
+        ]
+      },
+      "tsx/locals.scm": {
+        "bytes": 27,
+        "inherits": [
+          "typescript,jsx"
+        ]
+      },
+      "javascript/highlights.scm": {
+        "bytes": 1261,
+        "inherits": [
+          "ecma,jsx"
+        ]
+      },
+      "javascript/locals.scm": {
+        "bytes": 1464,
+        "inherits": [
+          "ecma,jsx"
+        ]
+      },
+      "javascript/injections.scm": {
+        "bytes": 21,
+        "inherits": [
+          "ecma,jsx"
+        ]
+      },
+      "json/highlights.scm": {
+        "bytes": 412,
+        "inherits": []
+      },
+      "json/locals.scm": {
+        "bytes": 38,
+        "inherits": []
+      },
+      "css/highlights.scm": {
+        "bytes": 1177,
+        "inherits": []
+      },
+      "css/injections.scm": {
+        "bytes": 70,
+        "inherits": []
+      },
+      "html/highlights.scm": {
+        "bytes": 93,
+        "inherits": [
+          "html_tags"
+        ]
+      },
+      "html/injections.scm": {
+        "bytes": 671,
+        "inherits": []
+      },
+      "html/locals.scm": {
+        "bytes": 23,
+        "inherits": []
+      },
+      "html_tags/highlights.scm": {
+        "bytes": 1760,
+        "inherits": []
+      },
+      "html_tags/injections.scm": {
+        "bytes": 2620,
+        "inherits": []
+      },
+      "markdown/highlights.scm": {
+        "bytes": 2654,
+        "inherits": []
+      },
+      "markdown/injections.scm": {
+        "bytes": 685,
+        "inherits": []
+      },
+      "yaml/highlights.scm": {
+        "bytes": 1700,
+        "inherits": []
+      },
+      "yaml/locals.scm": {
+        "bytes": 120,
+        "inherits": []
+      },
+      "jsx/highlights.scm": {
+        "bytes": 3238,
+        "inherits": []
+      },
+      "jsx/injections.scm": {
+        "bytes": 308,
+        "inherits": []
+      }
+    },
+    "missing": [
+      "css/locals.scm (404)",
+      "markdown/locals.scm (404)",
+      "jsx/locals.scm (404)"
+    ]
+  }
+}

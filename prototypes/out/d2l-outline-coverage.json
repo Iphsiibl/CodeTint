@@ -1,0 +1,304 @@
+{
+  "typescript": {
+    "sample": "corpus/ts/TypeScript-5.9.2/src/services/services.ts",
+    "bytes": 159527,
+    "sources": [
+      {
+        "name": "grammar/tags.scm",
+        "bytes": 573,
+        "rewrittenBytes": 573,
+        "predicateAudit": {
+          "used": [],
+          "unsupported": [],
+          "silentlyIgnored": []
+        },
+        "error": null,
+        "captures": 546,
+        "kinds": {
+          "reference.type": 241,
+          "name": 273,
+          "reference.class": 22,
+          "definition.interface": 1,
+          "definition.method": 1,
+          "definition.function": 8
+        }
+      },
+      {
+        "name": "authored/typescript-outline.scm",
+        "bytes": 2052,
+        "rewrittenBytes": 2052,
+        "predicateAudit": {
+          "used": [],
+          "unsupported": [],
+          "silentlyIgnored": []
+        },
+        "error": null,
+        "captures": 796,
+        "kinds": {
+          "import": 6,
+          "source": 6,
+          "function": 138,
+          "name": 392,
+          "class": 13,
+          "property": 137,
+          "method": 102,
+          "interface": 1,
+          "type": 1
+        }
+      }
+    ],
+    "captures": 1342,
+    "kinds": {
+      "reference.type": 241,
+      "name": 665,
+      "reference.class": 22,
+      "definition.interface": 1,
+      "definition.method": 1,
+      "definition.function": 8,
+      "import": 6,
+      "source": 6,
+      "function": 138,
+      "class": 13,
+      "property": 137,
+      "method": 102,
+      "interface": 1,
+      "type": 1
+    },
+    "outlineAvailable": true
+  },
+  "tsx": {
+    "sample": "corpus/tsx/query-main/packages/react-query/src/useQuery.ts",
+    "bytes": 10691,
+    "sources": [
+      {
+        "name": "authored/typescript-outline.scm",
+        "bytes": 2052,
+        "rewrittenBytes": 2052,
+        "predicateAudit": {
+          "used": [],
+          "unsupported": [],
+          "silentlyIgnored": []
+        },
+        "error": null,
+        "captures": 12,
+        "kinds": {
+          "import": 5,
+          "source": 5,
+          "function": 1,
+          "name": 1
+        }
+      }
+    ],
+    "captures": 12,
+    "kinds": {
+      "import": 5,
+      "source": 5,
+      "function": 1,
+      "name": 1
+    },
+    "outlineAvailable": true
+  },
+  "javascript": {
+    "sample": "corpus/tsx/query-main/packages/react-query/src/queryOptions.ts",
+    "bytes": 10515,
+    "sources": [
+      {
+        "name": "grammar/tags.scm",
+        "bytes": 2218,
+        "rewrittenBytes": 2218,
+        "predicateAudit": {
+          "used": [
+            "not-eq?",
+            "strip!",
+            "select-adjacent!",
+            "not-match?"
+          ],
+          "unsupported": [
+            "strip!",
+            "select-adjacent!"
+          ],
+          "silentlyIgnored": []
+        },
+        "error": null,
+        "captures": 2,
+        "kinds": {
+          "definition.function": 1,
+          "name": 1
+        }
+      },
+      {
+        "name": "authored/javascript-outline.scm",
+        "bytes": 952,
+        "rewrittenBytes": 952,
+        "predicateAudit": {
+          "used": [],
+          "unsupported": [],
+          "silentlyIgnored": []
+        },
+        "error": null,
+        "captures": 6,
+        "kinds": {
+          "import": 2,
+          "name": 3,
+          "function": 1
+        }
+      }
+    ],
+    "captures": 8,
+    "kinds": {
+      "definition.function": 1,
+      "name": 4,
+      "import": 2,
+      "function": 1
+    },
+    "outlineAvailable": true
+  },
+  "json": {
+    "sample": "samples/sample.json",
+    "bytes": 66,
+    "sources": [
+      {
+        "name": "authored/json-outline.scm",
+        "bytes": 192,
+        "rewrittenBytes": 192,
+        "predicateAudit": {
+          "used": [],
+          "unsupported": [],
+          "silentlyIgnored": []
+        },
+        "error": null,
+        "captures": 8,
+        "kinds": {
+          "key": 4,
+          "name": 4
+        }
+      }
+    ],
+    "captures": 8,
+    "kinds": {
+      "key": 4,
+      "name": 4
+    },
+    "outlineAvailable": true
+  },
+  "css": {
+    "sample": "samples/sample.css",
+    "bytes": 55,
+    "sources": [
+      {
+        "name": "authored/css-outline.scm",
+        "bytes": 665,
+        "rewrittenBytes": 665,
+        "predicateAudit": {
+          "used": [],
+          "unsupported": [],
+          "silentlyIgnored": []
+        },
+        "error": null,
+        "captures": 9,
+        "kinds": {
+          "rule": 2,
+          "name": 4,
+          "property": 2,
+          "at-rule": 1
+        }
+      }
+    ],
+    "captures": 9,
+    "kinds": {
+      "rule": 2,
+      "name": 4,
+      "property": 2,
+      "at-rule": 1
+    },
+    "outlineAvailable": true
+  },
+  "html": {
+    "sample": "samples/sample.html",
+    "bytes": 102,
+    "sources": [
+      {
+        "name": "authored/html-outline.scm",
+        "bytes": 321,
+        "rewrittenBytes": 321,
+        "predicateAudit": {
+          "used": [],
+          "unsupported": [],
+          "silentlyIgnored": []
+        },
+        "error": null,
+        "captures": 11,
+        "kinds": {
+          "doctype": 1,
+          "element": 5,
+          "name": 5
+        }
+      }
+    ],
+    "captures": 11,
+    "kinds": {
+      "doctype": 1,
+      "element": 5,
+      "name": 5
+    },
+    "outlineAvailable": true
+  },
+  "markdown": {
+    "sample": "samples/sample.md",
+    "bytes": 49,
+    "sources": [
+      {
+        "name": "authored/markdown-outline.scm",
+        "bytes": 781,
+        "rewrittenBytes": 781,
+        "predicateAudit": {
+          "used": [],
+          "unsupported": [],
+          "silentlyIgnored": []
+        },
+        "error": null,
+        "captures": 6,
+        "kinds": {
+          "heading": 2,
+          "name": 3,
+          "code-block": 1
+        }
+      }
+    ],
+    "captures": 6,
+    "kinds": {
+      "heading": 2,
+      "name": 3,
+      "code-block": 1
+    },
+    "outlineAvailable": true
+  },
+  "yaml": {
+    "sample": "samples/sample.yaml",
+    "bytes": 48,
+    "sources": [
+      {
+        "name": "authored/yaml-outline.scm",
+        "bytes": 146,
+        "rewrittenBytes": 146,
+        "predicateAudit": {
+          "used": [],
+          "unsupported": [],
+          "silentlyIgnored": []
+        },
+        "error": null,
+        "captures": 8,
+        "kinds": {
+          "key": 4,
+          "name": 4
+        }
+      }
+    ],
+    "captures": 8,
+    "kinds": {
+      "key": 4,
+      "name": 4
+    },
+    "outlineAvailable": true
+  }
+}

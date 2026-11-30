@@ -1,0 +1,425 @@
+{
+  "generated": "2026-11-30T07:11:05.010Z",
+  "scope": {
+    "v1": [
+      "typescript",
+      "tsx",
+      "javascript",
+      "json"
+    ],
+    "all": [
+      "typescript",
+      "tsx",
+      "javascript",
+      "json",
+      "css",
+      "html",
+      "markdown",
+      "yaml"
+    ]
+  },
+  "grammars": [
+    {
+      "id": "typescript",
+      "file": "C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes\\node_modules\\tree-sitter-typescript\\tree-sitter-typescript.wasm",
+      "raw": 1413849,
+      "gzip": 139163,
+      "brotli": 93152
+    },
+    {
+      "id": "tsx",
+      "file": "C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes\\node_modules\\tree-sitter-typescript\\tree-sitter-tsx.wasm",
+      "raw": 1445638,
+      "gzip": 142518,
+      "brotli": 99258
+    },
+    {
+      "id": "javascript",
+      "file": "C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes\\node_modules\\tree-sitter-javascript\\tree-sitter-javascript.wasm",
+      "raw": 411770,
+      "gzip": 50662,
+      "brotli": 37757
+    },
+    {
+      "id": "json",
+      "file": "C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes\\node_modules\\tree-sitter-json\\tree-sitter-json.wasm",
+      "raw": 5596,
+      "gzip": 2230,
+      "brotli": 1876
+    },
+    {
+      "id": "css",
+      "file": "C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes\\node_modules\\tree-sitter-css\\tree-sitter-css.wasm",
+      "raw": 128668,
+      "gzip": 21510,
+      "brotli": 15453
+    },
+    {
+      "id": "html",
+      "file": "C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes\\node_modules\\tree-sitter-html\\tree-sitter-html.wasm",
+      "raw": 18385,
+      "gzip": 6795,
+      "brotli": 5617
+    },
+    {
+      "id": "markdown",
+      "file": "C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes\\vendor\\tree-sitter-markdown.wasm",
+      "raw": 388363,
+      "gzip": 61984,
+      "brotli": 42568
+    },
+    {
+      "id": "yaml",
+      "file": "C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes\\vendor\\tree-sitter-yaml.wasm",
+      "raw": 189197,
+      "gzip": 35570,
+      "brotli": 26677
+    }
+  ],
+  "queryAssets": {
+    "typescript": [
+      {
+        "rel": "nvim/ecma__highlights.scm",
+        "raw": 6275,
+        "gzip": 1758,
+        "brotli": 1510
+      },
+      {
+        "rel": "nvim/typescript__highlights.scm",
+        "raw": 3297,
+        "gzip": 911,
+        "brotli": 789
+      },
+      {
+        "rel": "nvim/ecma__locals.scm",
+        "raw": 815,
+        "gzip": 270,
+        "brotli": 210
+      },
+      {
+        "rel": "nvim/typescript__locals.scm",
+        "raw": 661,
+        "gzip": 220,
+        "brotli": 167
+      },
+      {
+        "rel": "authored/typescript.scm",
+        "raw": 2150,
+        "gzip": 727,
+        "brotli": 582
+      },
+      {
+        "rel": "authored/typescript-outline.scm",
+        "raw": 2052,
+        "gzip": 585,
+        "brotli": 486
+      }
+    ],
+    "tsx": [
+      {
+        "rel": "nvim/ecma__highlights.scm",
+        "raw": 6275,
+        "gzip": 1758,
+        "brotli": 1510
+      },
+      {
+        "rel": "nvim/typescript__highlights.scm",
+        "raw": 3297,
+        "gzip": 911,
+        "brotli": 789
+      },
+      {
+        "rel": "nvim/jsx__highlights.scm",
+        "raw": 3238,
+        "gzip": 603,
+        "brotli": 539
+      },
+      {
+        "rel": "nvim/ecma__locals.scm",
+        "raw": 815,
+        "gzip": 270,
+        "brotli": 210
+      },
+      {
+        "rel": "nvim/typescript__locals.scm",
+        "raw": 661,
+        "gzip": 220,
+        "brotli": 167
+      },
+      {
+        "rel": "authored/typescript.scm",
+        "raw": 2150,
+        "gzip": 727,
+        "brotli": 582
+      },
+      {
+        "rel": "authored/typescript-outline.scm",
+        "raw": 2052,
+        "gzip": 585,
+        "brotli": 486
+      }
+    ],
+    "javascript": [
+      {
+        "rel": "nvim/ecma__highlights.scm",
+        "raw": 6275,
+        "gzip": 1758,
+        "brotli": 1510
+      },
+      {
+        "rel": "nvim/javascript__highlights.scm",
+        "raw": 1261,
+        "gzip": 293,
+        "brotli": 244
+      },
+      {
+        "rel": "nvim/javascript__locals.scm",
+        "raw": 1464,
+        "gzip": 455,
+        "brotli": 400
+      },
+      {
+        "rel": "authored/javascript-outline.scm",
+        "raw": 954,
+        "gzip": 289,
+        "brotli": 216
+      }
+    ],
+    "json": [
+      {
+        "rel": "nvim/json__highlights.scm",
+        "raw": 412,
+        "gzip": 232,
+        "brotli": 200
+      },
+      {
+        "rel": "authored/json-outline.scm",
+        "raw": 194,
+        "gzip": 165,
+        "brotli": 136
+      }
+    ],
+    "css": [
+      {
+        "rel": "nvim/css__highlights.scm",
+        "raw": 1177,
+        "gzip": 507,
+        "brotli": 424
+      },
+      {
+        "rel": "authored/css-outline.scm",
+        "raw": 667,
+        "gzip": 253,
+        "brotli": 211
+      }
+    ],
+    "html": [
+      {
+        "rel": "nvim/html__highlights.scm",
+        "raw": 93,
+        "gzip": 103,
+        "brotli": 84
+      },
+      {
+        "rel": "nvim/html_tags__highlights.scm",
+        "raw": 1760,
+        "gzip": 424,
+        "brotli": 378
+      },
+      {
+        "rel": "authored/html-outline.scm",
+        "raw": 323,
+        "gzip": 173,
+        "brotli": 135
+      }
+    ],
+    "markdown": [
+      {
+        "rel": "nvim/markdown__highlights.scm",
+        "raw": 2654,
+        "gzip": 828,
+        "brotli": 716
+      },
+      {
+        "rel": "authored/markdown-outline.scm",
+        "raw": 783,
+        "gzip": 418,
+        "brotli": 350
+      }
+    ],
+    "yaml": [
+      {
+        "rel": "nvim/yaml__highlights.scm",
+        "raw": 1700,
+        "gzip": 662,
+        "brotli": 562
+      },
+      {
+        "rel": "nvim/yaml__locals.scm",
+        "raw": 120,
+        "gzip": 107,
+        "brotli": 77
+      },
+      {
+        "rel": "authored/yaml-outline.scm",
+        "raw": 148,
+        "gzip": 140,
+        "brotli": 113
+      }
+    ]
+  },
+  "binding": {
+    "js": {
+      "raw": 155405,
+      "gzip": 31870,
+      "brotli": 26799
+    },
+    "wasm": {
+      "raw": 210688,
+      "gzip": 83493,
+      "brotli": 68118
+    }
+  },
+  "prettier": [
+    {
+      "name": "standalone",
+      "raw": 84676,
+      "gzip": 28022,
+      "brotli": 24460
+    },
+    {
+      "name": "estree",
+      "raw": 220184,
+      "gzip": 64001,
+      "brotli": 53710
+    },
+    {
+      "name": "babel",
+      "raw": 319048,
+      "gzip": 80578,
+      "brotli": 66840
+    },
+    {
+      "name": "typescript",
+      "raw": 902898,
+      "gzip": 214089,
+      "brotli": 167109
+    },
+    {
+      "name": "postcss",
+      "raw": 164794,
+      "gzip": 47893,
+      "brotli": 41716
+    },
+    {
+      "name": "html",
+      "raw": 172585,
+      "gzip": 51966,
+      "brotli": 44856
+    },
+    {
+      "name": "markdown",
+      "raw": 296409,
+      "gzip": 96568,
+      "brotli": 71545
+    },
+    {
+      "name": "yaml",
+      "raw": 143312,
+      "gzip": 44311,
+      "brotli": 39451
+    }
+  ],
+  "parserMatrix": {
+    "standalone :: typescript (typescript)": "Couldn't resolve parser \"typescript\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone :: tsx (typescript)": "Couldn't resolve parser \"typescript\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone :: javascript (babel)": "Couldn't resolve parser \"babel\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone :: json (json)": "Couldn't resolve parser \"json\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+estree :: typescript (typescript)": "Couldn't resolve parser \"typescript\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+estree :: tsx (typescript)": "Couldn't resolve parser \"typescript\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+estree :: javascript (babel)": "Couldn't resolve parser \"babel\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+estree :: json (json)": "Couldn't resolve parser \"json\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+babel :: typescript (typescript)": "Couldn't resolve parser \"typescript\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+babel :: tsx (typescript)": "Couldn't resolve parser \"typescript\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+babel :: javascript (babel)": "Couldn't find plugin for AST format \"estree\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+babel :: json (json)": "Couldn't find plugin for AST format \"estree\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+typescript :: typescript (typescript)": "Couldn't find plugin for AST format \"estree\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+typescript :: tsx (typescript)": "Couldn't find plugin for AST format \"estree\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+typescript :: javascript (babel)": "Couldn't resolve parser \"babel\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+typescript :: json (json)": "Couldn't resolve parser \"json\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+estree+babel :: typescript (typescript)": "Couldn't resolve parser \"typescript\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+estree+babel :: tsx (typescript)": "Couldn't resolve parser \"typescript\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+estree+babel :: javascript (babel)": "OK",
+    "standalone+estree+babel :: json (json)": "OK",
+    "standalone+estree+typescript :: typescript (typescript)": "OK",
+    "standalone+estree+typescript :: tsx (typescript)": "OK",
+    "standalone+estree+typescript :: javascript (babel)": "Couldn't resolve parser \"babel\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+estree+typescript :: json (json)": "Couldn't resolve parser \"json\". Plugins must be explicitly added to the standalone bundle.",
+    "standalone+estree+babel+typescript :: typescript (typescript)": "OK",
+    "standalone+estree+babel+typescript :: tsx (typescript)": "OK",
+    "standalone+estree+babel+typescript :: javascript (babel)": "OK",
+    "standalone+estree+babel+typescript :: json (json)": "OK",
+    "standalone+estree+babel+typescript+postcss+html+markdown+yaml :: typescript (typescript)": "OK",
+    "standalone+estree+babel+typescript+postcss+html+markdown+yaml :: tsx (typescript)": "OK",
+    "standalone+estree+babel+typescript+postcss+html+markdown+yaml :: javascript (babel)": "OK",
+    "standalone+estree+babel+typescript+postcss+html+markdown+yaml :: json (json)": "OK"
+  },
+  "totals": {
+    "v1": {
+      "grammars": {
+        "raw": 3276853,
+        "gzip": 334573,
+        "brotli": 232043
+      },
+      "queries": {
+        "raw": 22773,
+        "gzip": 6508,
+        "brotli": 5479
+      },
+      "queryFileCount": 12,
+      "combined": {
+        "raw": 3299626,
+        "gzip": 341081,
+        "brotli": 237522
+      },
+      "prettier": {
+        "raw": 1526806,
+        "gzip": 386690,
+        "brotli": 312119
+      },
+      "whole": {
+        "raw": 5192525,
+        "gzip": 843134,
+        "brotli": 644558
+      }
+    },
+    "all": {
+      "grammars": {
+        "raw": 4001466,
+        "gzip": 460432,
+        "brotli": 322358
+      },
+      "queries": {
+        "raw": 32198,
+        "gzip": 10123,
+        "brotli": 8529
+      },
+      "queryFileCount": 22,
+      "combined": {
+        "raw": 4033664,
+        "gzip": 470555,
+        "brotli": 330887
+      },
+      "prettier": {
+        "raw": 2303906,
+        "gzip": 627428,
+        "brotli": 509687
+      },
+      "whole": {
+        "raw": 6703663,
+        "gzip": 1213346,
+        "brotli": 935491
+      }
+    }
+  }
+}

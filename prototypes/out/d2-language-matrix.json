@@ -1,0 +1,131 @@
+{
+  "releaseCandidates": [
+    {
+      "lang": "markdown",
+      "label": "npm tree-sitter-markdown@0.7.1",
+      "kind": "npm",
+      "bytes": null,
+      "note": "ships no wasm, no queries (Rust rewrite)"
+    },
+    {
+      "lang": "yaml",
+      "label": "npm tree-sitter-yaml@0.5.0",
+      "kind": "npm",
+      "bytes": null,
+      "note": "ships no wasm, no queries (Rust rewrite)"
+    },
+    {
+      "lang": "markdown",
+      "label": "github tree-sitter-grammars/tree-sitter-markdown v0.5.4",
+      "kind": "release",
+      "asset": "tree-sitter-markdown.wasm",
+      "repo": "tree-sitter-grammars/tree-sitter-markdown",
+      "tag": "v0.5.4",
+      "bytes": 388363,
+      "gzip": 61984,
+      "brotli": 42568,
+      "path": "vendor\\tree-sitter-markdown.wasm",
+      "loadMs": 5.43,
+      "abiVersion": 15,
+      "loadable": true
+    },
+    {
+      "lang": "markdown",
+      "label": "github tree-sitter-grammars/tree-sitter-markdown v0.5.4 (inline)",
+      "kind": "release",
+      "asset": "tree-sitter-markdown_inline.wasm",
+      "repo": "tree-sitter-grammars/tree-sitter-markdown",
+      "tag": "v0.5.4",
+      "bytes": 378884,
+      "gzip": 63218,
+      "brotli": 42204,
+      "path": "vendor\\tree-sitter-markdown_inline.wasm",
+      "loadMs": 2.92,
+      "abiVersion": 15,
+      "loadable": true
+    },
+    {
+      "lang": "yaml",
+      "label": "github tree-sitter-grammars/tree-sitter-yaml v0.7.2",
+      "kind": "release",
+      "asset": "tree-sitter-yaml.wasm",
+      "repo": "tree-sitter-grammars/tree-sitter-yaml",
+      "tag": "v0.7.2",
+      "bytes": 189197,
+      "gzip": 35570,
+      "brotli": 26677,
+      "path": "vendor\\tree-sitter-yaml.wasm",
+      "loadMs": 1.32,
+      "abiVersion": 14,
+      "loadable": true
+    }
+  ],
+  "npmGrammars": [
+    {
+      "lang": "typescript",
+      "label": "node_modules/tree-sitter-typescript/tree-sitter-typescript.wasm",
+      "bytes": 1413849,
+      "gzip": 139163,
+      "brotli": 93152,
+      "loadMs": 3.03,
+      "abiVersion": 14,
+      "loadable": true,
+      "nodeTypeCount": 383
+    },
+    {
+      "lang": "tsx",
+      "label": "node_modules/tree-sitter-typescript/tree-sitter-tsx.wasm",
+      "bytes": 1445638,
+      "gzip": 142518,
+      "brotli": 99258,
+      "loadMs": 2.3,
+      "abiVersion": 14,
+      "loadable": true,
+      "nodeTypeCount": 400
+    },
+    {
+      "lang": "javascript",
+      "label": "node_modules/tree-sitter-javascript/tree-sitter-javascript.wasm",
+      "bytes": 411770,
+      "gzip": 50662,
+      "brotli": 37757,
+      "loadMs": 2.09,
+      "abiVersion": 15,
+      "loadable": true,
+      "nodeTypeCount": 265
+    },
+    {
+      "lang": "json",
+      "label": "node_modules/tree-sitter-json/tree-sitter-json.wasm",
+      "bytes": 5596,
+      "gzip": 2230,
+      "brotli": 1876,
+      "loadMs": 0.73,
+      "abiVersion": 14,
+      "loadable": true,
+      "nodeTypeCount": 25
+    },
+    {
+      "lang": "css",
+      "label": "node_modules/tree-sitter-css/tree-sitter-css.wasm",
+      "bytes": 128668,
+      "gzip": 21510,
+      "brotli": 15453,
+      "loadMs": 1.53,
+      "abiVersion": 15,
+      "loadable": true,
+      "nodeTypeCount": 151
+    },
+    {
+      "lang": "html",
+      "label": "node_modules/tree-sitter-html/tree-sitter-html.wasm",
+      "bytes": 18385,
+      "gzip": 6795,
+      "brotli": 5617,
+      "loadMs": 0.93,
+      "abiVersion": 14,
+      "loadable": true,
+      "nodeTypeCount": 41
+    }
+  ]
+}

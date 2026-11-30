@@ -1,0 +1,176 @@
+{
+  "typescript": {
+    "lang": "typescript",
+    "parts": [
+      {
+        "path": "nvim/ecma__highlights.scm",
+        "kind": "highlights",
+        "bytes": 6263
+      },
+      {
+        "path": "nvim/typescript__highlights.scm",
+        "kind": "highlights",
+        "bytes": 3297
+      },
+      {
+        "path": "nvim/ecma__locals.scm",
+        "kind": "locals",
+        "bytes": 815
+      },
+      {
+        "path": "nvim/typescript__locals.scm",
+        "kind": "locals",
+        "bytes": 661
+      },
+      {
+        "path": "tags",
+        "kind": "tags",
+        "bytes": 573
+      },
+      {
+        "path": "authored/typescript.scm",
+        "kind": "authored",
+        "bytes": 1772
+      }
+    ],
+    "sourceBytes": 13386,
+    "predicateAudit": {
+      "used": [
+        "match?",
+        "any-of?",
+        "eq?",
+        "set!"
+      ],
+      "unsupported": []
+    },
+    "compiled": true,
+    "sample": {
+      "file": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\checker.ts",
+      "bytes": 3120980,
+      "lines": 53767,
+      "leaves": 353418
+    },
+    "roleCounts": {
+      "punctuation": 156721,
+      "variable": 89256,
+      "operator": 29830,
+      "keyword": 29113,
+      "property": 25619,
+      "type-reference": 8469,
+      "comment": 6626,
+      "unknown": 4383,
+      "number": 1696,
+      "boolean": 1686,
+      "string": 19
+    },
+    "colouredPct": 98.76,
+    "unknownPct": 1.24,
+    "topUnknownNodeTypes": [
+      {
+        "type": "\"",
+        "count": 2006
+      },
+      {
+        "type": "string_fragment",
+        "count": 1046
+      },
+      {
+        "type": "boolean",
+        "count": 663
+      },
+      {
+        "type": "string",
+        "count": 240
+      },
+      {
+        "type": "`",
+        "count": 156
+      },
+      {
+        "type": "number",
+        "count": 138
+      },
+      {
+        "type": "void",
+        "count": 109
+      },
+      {
+        "type": "statement_identifier",
+        "count": 7
+      },
+      {
+        "type": "'",
+        "count": 6
+      },
+      {
+        "type": "any",
+        "count": 5
+      },
+      {
+        "type": "object",
+        "count": 3
+      },
+      {
+        "type": "unknown",
+        "count": 2
+      }
+    ],
+    "unmappedCaptures": [
+      {
+        "capture": "label",
+        "count": 7
+      }
+    ]
+  },
+  "tsx": {
+    "lang": "tsx",
+    "parts": [
+      {
+        "path": "nvim/ecma__highlights.scm",
+        "kind": "highlights",
+        "bytes": 6263
+      },
+      {
+        "path": "nvim/typescript__highlights.scm",
+        "kind": "highlights",
+        "bytes": 3297
+      },
+      {
+        "path": "nvim/jsx__highlights.scm",
+        "kind": "highlights",
+        "bytes": 3226
+      },
+      {
+        "path": "nvim/ecma__locals.scm",
+        "kind": "locals",
+        "bytes": 815
+      },
+      {
+        "path": "nvim/typescript__locals.scm",
+        "kind": "locals",
+        "bytes": 661
+      },
+      {
+        "path": "tags",
+        "kind": "tags",
+        "bytes": 573
+      },
+      {
+        "path": "authored/typescript.scm",
+        "kind": "authored",
+        "bytes": 1772
+      }
+    ],
+    "sourceBytes": 16613,
+    "predicateAudit": {
+      "used": [
+        "match?",
+        "any-of?",
+        "eq?",
+        "set!"
+      ],
+      "unsupported": []
+    },
+    "compileError": "Wrong number of arguments to `#set!` predicate. Expected 1 or 2. Got 3."
+  }
+}

@@ -1,0 +1,62 @@
+[D4.1] prettier API forms
+[D4.2] prettier scaling curve
+   controlled 1000 lines -> 124.321 ms (124.321 ms/1k lines)
+   controlled 5000 lines -> 445.13 ms (89.026 ms/1k lines)
+   controlled 10000 lines -> 531.585 ms (53.158 ms/1k lines)
+   controlled 25000 lines -> 1284.999 ms (51.4 ms/1k lines)
+   controlled 50000 lines -> 2530.688 ms (50.614 ms/1k lines)
+   real 200 lines (resolveJsonModule.ts) -> 18.435 ms
+   real 1000 lines (incrementalParser.ts) -> 75.016 ms
+   real 5066 lines (es2015.ts) -> 448.829 ms
+   real 10654 lines (types.ts) -> 535.46 ms
+   real 13133 lines (webworker.generated.d.ts) -> 598.034 ms
+   real 53767 lines (checker.ts) -> 3755.675 ms
+[D4.3] prettier parse/print split
+[D4.4] tree-sitter phases
+   controlled-1x (1000 lines): parse 12.861 ms, tint 78.991 ms
+   controlled-10x (10000 lines): parse 119.898 ms, tint 1148.67 ms
+   controlled-50x (50000 lines): parse 468.089 ms, tint 3946.486 ms
+   checker.ts: parse 582.303 ms, tint 4093.027 ms
+   corpus-median-file: parse 1.422 ms, tint 8.048 ms
+   analyze(controlled-1x (1000 lines)) = 65.402 ms, outline nodes 23
+   analyze(controlled-2x (2000 lines)) = 107.644 ms, outline nodes 46
+   analyze(controlled-5x (5000 lines)) = 311.673 ms, outline nodes 115
+   analyze(controlled-10x (10000 lines)) = 681.225 ms, outline nodes 230
+   analyze(checker.ts) = 10372.582 ms, outline nodes 40
+[D4.5] cold grammar load (fresh process per language)
+   typescript: 204.524 ms cold
+   tsx: 228.062 ms cold
+   javascript: 104.314 ms cold
+   json: 22.966 ms cold
+   css: 24.567 ms cold
+   html: 29.879 ms cold
+   markdown: 61.041 ms cold
+   yaml: 53.707 ms cold
+[D4.6] combined first paint
+   200 lines: format 11.38 + parse 1.567 + tint 4.947 = 17.894 ms
+   1000 lines: format 61.731 + parse 11.222 + tint 52.213 = 125.165 ms
+   5000 lines: format 273.237 + parse 48.054 + tint 235.495 = 556.787 ms
+   10000 lines: format 490.814 + parse 80.588 + tint 508.329 = 1079.731 ms
+[D4.7] raw vs formatted across the TS corpus
+   ... 50/701 files
+   ... 100/701 files
+   ... 150/701 files
+   ... 200/701 files
+   ... 250/701 files
+   ... 300/701 files
+   ... 350/701 files
+   ... 400/701 files
+   ... 450/701 files
+   ... 500/701 files
+   ... 550/701 files
+   ... 600/701 files
+   ... 650/701 files
+   ... 700/701 files
+[D4.8] formatter alternatives
+[D7.1] prettier browser bundle sizes
+[D7.2] wasm MIME / GitHub Pages
+[D7.3] worker feasibility
+[D7.4] offline payload
+[D7.5] cold-cache load timings
+writing markdown
+done in 204.8 s -> C:\Users\Windows\Desktop\work\CodeTint\prototypes\out\d4-d7-costs.json, C:\Users\Windows\Desktop\work\CodeTint\prototypes\out\d4-d7-costs.md

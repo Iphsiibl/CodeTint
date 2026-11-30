@@ -1,0 +1,1682 @@
+{
+  "results": {
+    "typescript": {
+      "sample": "corpus/ts/TypeScript-5.9.2/src/compiler/program.ts",
+      "bytes": 268287,
+      "leaves": 30470,
+      "segments": 27499,
+      "colouredPct": 100,
+      "unknownPct": 0,
+      "roleCounts": {
+        "punctuation": 14517,
+        "variable": 4491,
+        "keyword": 2032,
+        "operator": 1841,
+        "property": 1779,
+        "call": 1384,
+        "type-reference": 1135,
+        "string": 895,
+        "parameter": 789,
+        "comment": 477,
+        "import": 334,
+        "definition": 310,
+        "null": 299,
+        "boolean": 129,
+        "number": 58
+      },
+      "rolesPresent": [
+        "definition",
+        "call",
+        "type-reference",
+        "import",
+        "keyword",
+        "operator",
+        "punctuation",
+        "property",
+        "variable",
+        "parameter",
+        "string",
+        "number",
+        "boolean",
+        "null",
+        "comment"
+      ],
+      "rolesMissing": [
+        "export",
+        "unknown"
+      ],
+      "topUnknownNodeTypes": [],
+      "unmappedCaptures": [],
+      "captureNames": [
+        [
+          "punctuation.delimiter",
+          8261
+        ],
+        [
+          "punctuation.bracket",
+          7039
+        ],
+        [
+          "local.reference",
+          6827
+        ],
+        [
+          "variable",
+          6731
+        ],
+        [
+          "variable.member",
+          2385
+        ],
+        [
+          "operator",
+          2154
+        ],
+        [
+          "type",
+          1415
+        ],
+        [
+          "reference.call",
+          1384
+        ],
+        [
+          "local.scope",
+          1094
+        ],
+        [
+          "function.call",
+          861
+        ],
+        [
+          "variable.parameter",
+          789
+        ],
+        [
+          "local.definition",
+          690
+        ],
+        [
+          "keyword.conditional",
+          619
+        ],
+        [
+          "function.method.call",
+          523
+        ],
+        [
+          "keyword",
+          508
+        ],
+        [
+          "comment",
+          477
+        ],
+        [
+          "spell",
+          477
+        ],
+        [
+          "local.definition.var",
+          447
+        ],
+        [
+          "type.builtin",
+          372
+        ],
+        [
+          "keyword.return",
+          366
+        ],
+        [
+          "local.definition.import",
+          328
+        ],
+        [
+          "import",
+          324
+        ],
+        [
+          "string",
+          301
+        ],
+        [
+          "constant.builtin",
+          299
+        ],
+        [
+          "keyword.function",
+          222
+        ],
+        [
+          "function",
+          213
+        ],
+        [
+          "local.definition.function",
+          207
+        ],
+        [
+          "definition.function",
+          206
+        ],
+        [
+          "keyword.conditional.ternary",
+          184
+        ],
+        [
+          "boolean",
+          129
+        ],
+        [
+          "keyword.import",
+          107
+        ],
+        [
+          "local.definition.parameter",
+          102
+        ],
+        [
+          "punctuation.special",
+          100
+        ],
+        [
+          "keyword.operator",
+          96
+        ],
+        [
+          "function.method",
+          83
+        ],
+        [
+          "keyword.modifier",
+          70
+        ],
+        [
+          "keyword.repeat",
+          60
+        ],
+        [
+          "number",
+          58
+        ],
+        [
+          "constructor",
+          44
+        ],
+        [
+          "reference.class",
+          44
+        ],
+        [
+          "comment.documentation",
+          41
+        ],
+        [
+          "none",
+          34
+        ],
+        [
+          "keyword.type",
+          13
+        ],
+        [
+          "definition.interface",
+          11
+        ],
+        [
+          "keyword.exception",
+          8
+        ],
+        [
+          "string.escape",
+          7
+        ],
+        [
+          "character.special",
+          6
+        ],
+        [
+          "string.regexp",
+          6
+        ],
+        [
+          "import.source",
+          2
+        ],
+        [
+          "definition.enum",
+          2
+        ],
+        [
+          "module",
+          1
+        ],
+        [
+          "definition.method",
+          1
+        ]
+      ]
+    },
+    "tsx": {
+      "sample": "corpus/tsx/query-main/packages/react-query/src/useQuery.ts",
+      "bytes": 10691,
+      "leaves": 235,
+      "segments": 210,
+      "colouredPct": 100,
+      "unknownPct": 0,
+      "roleCounts": {
+        "punctuation": 95,
+        "type-reference": 56,
+        "keyword": 25,
+        "import": 25,
+        "operator": 12,
+        "parameter": 8,
+        "variable": 6,
+        "string": 3,
+        "comment": 3,
+        "definition": 1,
+        "call": 1
+      },
+      "rolesPresent": [
+        "definition",
+        "call",
+        "type-reference",
+        "import",
+        "keyword",
+        "operator",
+        "punctuation",
+        "variable",
+        "parameter",
+        "string",
+        "comment"
+      ],
+      "rolesMissing": [
+        "export",
+        "property",
+        "number",
+        "boolean",
+        "null",
+        "unknown"
+      ],
+      "topUnknownNodeTypes": [],
+      "unmappedCaptures": [],
+      "captureNames": [
+        [
+          "type",
+          71
+        ],
+        [
+          "punctuation.delimiter",
+          62
+        ],
+        [
+          "punctuation.bracket",
+          40
+        ],
+        [
+          "operator",
+          30
+        ],
+        [
+          "variable",
+          26
+        ],
+        [
+          "local.reference",
+          26
+        ],
+        [
+          "keyword.import",
+          14
+        ],
+        [
+          "local.definition.import",
+          10
+        ],
+        [
+          "import",
+          10
+        ],
+        [
+          "variable.parameter",
+          8
+        ],
+        [
+          "local.definition",
+          8
+        ],
+        [
+          "string",
+          6
+        ],
+        [
+          "keyword",
+          6
+        ],
+        [
+          "import.source",
+          5
+        ],
+        [
+          "keyword.function",
+          4
+        ],
+        [
+          "punctuation.special",
+          4
+        ],
+        [
+          "comment",
+          3
+        ],
+        [
+          "spell",
+          3
+        ],
+        [
+          "type.builtin",
+          3
+        ],
+        [
+          "local.scope",
+          2
+        ],
+        [
+          "function",
+          1
+        ],
+        [
+          "local.definition.function",
+          1
+        ],
+        [
+          "definition.function",
+          1
+        ],
+        [
+          "keyword.return",
+          1
+        ],
+        [
+          "function.call",
+          1
+        ],
+        [
+          "reference.call",
+          1
+        ]
+      ]
+    },
+    "javascript": {
+      "sample": "export function greet(name) {\n  const msg = `hello ${name}`;\n  console.log(msg);\n  return msg;\n}\nclass Box { constructor(v) { this.v = v; } get value() { return this.v; } }\nconst r = new Box(1);\nconst o = { a: 1, b: [2, 3], c: null, d: true };\n",
+      "bytes": 244,
+      "leaves": 89,
+      "segments": 83,
+      "colouredPct": 100,
+      "unknownPct": 0,
+      "roleCounts": {
+        "punctuation": 42,
+        "variable": 11,
+        "keyword": 10,
+        "property": 5,
+        "operator": 4,
+        "number": 4,
+        "definition": 3,
+        "string": 3,
+        "parameter": 2,
+        "type-reference": 2,
+        "call": 1,
+        "null": 1,
+        "boolean": 1
+      },
+      "rolesPresent": [
+        "definition",
+        "call",
+        "type-reference",
+        "keyword",
+        "operator",
+        "punctuation",
+        "property",
+        "variable",
+        "parameter",
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ],
+      "rolesMissing": [
+        "import",
+        "export",
+        "comment",
+        "unknown"
+      ],
+      "topUnknownNodeTypes": [],
+      "unmappedCaptures": [],
+      "captureNames": [
+        [
+          "punctuation.bracket",
+          23
+        ],
+        [
+          "punctuation.delimiter",
+          18
+        ],
+        [
+          "variable",
+          13
+        ],
+        [
+          "variable.member",
+          9
+        ],
+        [
+          "keyword",
+          4
+        ],
+        [
+          "operator",
+          4
+        ],
+        [
+          "number",
+          4
+        ],
+        [
+          "variable.builtin",
+          3
+        ],
+        [
+          "variable.parameter",
+          2
+        ],
+        [
+          "local.definition.parameter",
+          2
+        ],
+        [
+          "none",
+          2
+        ],
+        [
+          "punctuation.special",
+          2
+        ],
+        [
+          "keyword.return",
+          2
+        ],
+        [
+          "type",
+          2
+        ],
+        [
+          "function.method",
+          2
+        ],
+        [
+          "constructor",
+          2
+        ],
+        [
+          "local.definition.function",
+          2
+        ],
+        [
+          "local.reference",
+          2
+        ],
+        [
+          "keyword.import",
+          1
+        ],
+        [
+          "keyword.function",
+          1
+        ],
+        [
+          "function",
+          1
+        ],
+        [
+          "string",
+          1
+        ],
+        [
+          "function.method.call",
+          1
+        ],
+        [
+          "keyword.type",
+          1
+        ],
+        [
+          "local.definition.var",
+          1
+        ],
+        [
+          "keyword.operator",
+          1
+        ],
+        [
+          "constant.builtin",
+          1
+        ],
+        [
+          "boolean",
+          1
+        ]
+      ]
+    },
+    "json": {
+      "sample": "{\n  \"name\": \"codetint\",\n  \"version\": 1,\n  \"nested\": { \"ok\": true, \"list\": [1, 2, 3], \"nil\": null }\n}\n",
+      "bytes": 101,
+      "leaves": 45,
+      "segments": 30,
+      "colouredPct": 100,
+      "unknownPct": 0,
+      "roleCounts": {
+        "punctuation": 18,
+        "property": 18,
+        "number": 4,
+        "string": 3,
+        "boolean": 1,
+        "null": 1
+      },
+      "rolesPresent": [
+        "punctuation",
+        "property",
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ],
+      "rolesMissing": [
+        "definition",
+        "call",
+        "type-reference",
+        "import",
+        "export",
+        "keyword",
+        "operator",
+        "variable",
+        "parameter",
+        "comment",
+        "unknown"
+      ],
+      "topUnknownNodeTypes": [],
+      "unmappedCaptures": [
+        {
+          "capture": "conceal",
+          "count": 14
+        }
+      ],
+      "captureNames": [
+        [
+          "conceal",
+          14
+        ],
+        [
+          "punctuation.delimiter",
+          12
+        ],
+        [
+          "punctuation.bracket",
+          6
+        ],
+        [
+          "property",
+          6
+        ],
+        [
+          "number",
+          4
+        ],
+        [
+          "string",
+          1
+        ],
+        [
+          "boolean",
+          1
+        ],
+        [
+          "constant.builtin",
+          1
+        ]
+      ]
+    },
+    "css": {
+      "sample": ":root { --brand: #2f6f4f; }\n.card { color: var(--brand); padding: 12px 16px; }\n.card:hover { text-decoration: underline; }\n@media (max-width: 600px) { .card { padding: 8px; } }\n",
+      "bytes": 177,
+      "leaves": 50,
+      "segments": 49,
+      "colouredPct": 98,
+      "unknownPct": 2,
+      "roleCounts": {
+        "punctuation": 31,
+        "property": 6,
+        "type-reference": 5,
+        "string": 4,
+        "definition": 1,
+        "variable": 1,
+        "unknown": 1,
+        "keyword": 1
+      },
+      "rolesPresent": [
+        "definition",
+        "type-reference",
+        "keyword",
+        "punctuation",
+        "property",
+        "variable",
+        "string",
+        "unknown"
+      ],
+      "rolesMissing": [
+        "call",
+        "import",
+        "export",
+        "operator",
+        "parameter",
+        "number",
+        "boolean",
+        "null",
+        "comment"
+      ],
+      "topUnknownNodeTypes": [
+        {
+          "type": "plain_value",
+          "count": 1
+        }
+      ],
+      "unmappedCaptures": [],
+      "captureNames": [
+        [
+          "punctuation.delimiter",
+          17
+        ],
+        [
+          "punctuation.bracket",
+          14
+        ],
+        [
+          "property",
+          6
+        ],
+        [
+          "type",
+          5
+        ],
+        [
+          "string",
+          5
+        ],
+        [
+          "number",
+          4
+        ],
+        [
+          "attribute",
+          2
+        ],
+        [
+          "variable",
+          2
+        ],
+        [
+          "function",
+          1
+        ],
+        [
+          "keyword.directive",
+          1
+        ]
+      ]
+    },
+    "html": {
+      "sample": "<!doctype html>\n<html lang=\"en\">\n  <head><meta charset=\"utf-8\"><title>CodeTint</title></head>\n  <body><main class=\"wrap\"><h1>Hello</h1><p>Text &amp; more</p></main></body>\n</html>\n",
+      "bytes": 180,
+      "leaves": 68,
+      "segments": 20,
+      "colouredPct": 23.53,
+      "unknownPct": 76.47,
+      "roleCounts": {
+        "unknown": 52,
+        "string": 10,
+        "variable": 3,
+        "operator": 3
+      },
+      "rolesPresent": [
+        "operator",
+        "variable",
+        "string",
+        "unknown"
+      ],
+      "rolesMissing": [
+        "definition",
+        "call",
+        "type-reference",
+        "import",
+        "export",
+        "keyword",
+        "punctuation",
+        "property",
+        "parameter",
+        "number",
+        "boolean",
+        "null",
+        "comment"
+      ],
+      "topUnknownNodeTypes": [
+        {
+          "type": "tag_name",
+          "count": 15
+        },
+        {
+          "type": ">",
+          "count": 15
+        },
+        {
+          "type": "<",
+          "count": 8
+        },
+        {
+          "type": "</",
+          "count": 7
+        },
+        {
+          "type": "text",
+          "count": 4
+        },
+        {
+          "type": "attribute_name",
+          "count": 3
+        }
+      ],
+      "unmappedCaptures": [
+        {
+          "capture": "tag.delimiter",
+          "count": 32
+        },
+        {
+          "capture": "tag",
+          "count": 15
+        },
+        {
+          "capture": "tag.attribute",
+          "count": 3
+        },
+        {
+          "capture": "_tag",
+          "count": 2
+        },
+        {
+          "capture": "markup.heading",
+          "count": 1
+        },
+        {
+          "capture": "markup.heading.1",
+          "count": 1
+        }
+      ],
+      "captureNames": [
+        [
+          "tag.delimiter",
+          32
+        ],
+        [
+          "tag",
+          15
+        ],
+        [
+          "none",
+          4
+        ],
+        [
+          "spell",
+          4
+        ],
+        [
+          "tag.attribute",
+          3
+        ],
+        [
+          "operator",
+          3
+        ],
+        [
+          "string",
+          3
+        ],
+        [
+          "_tag",
+          2
+        ],
+        [
+          "constant",
+          1
+        ],
+        [
+          "markup.heading",
+          1
+        ],
+        [
+          "markup.heading.1",
+          1
+        ],
+        [
+          "character.special",
+          1
+        ]
+      ]
+    },
+    "markdown": {
+      "sample": "# Title\n\nSome **bold** text with `code` and a [link](https://example.com).\n\n- item one\n- item two\n\n```js\nconst x = 1;\n```\n",
+      "bytes": 122,
+      "leaves": 29,
+      "segments": 21,
+      "colouredPct": 13.79,
+      "unknownPct": 86.21,
+      "roleCounts": {
+        "unknown": 25,
+        "punctuation": 3,
+        "variable": 1
+      },
+      "rolesPresent": [
+        "punctuation",
+        "variable",
+        "unknown"
+      ],
+      "rolesMissing": [
+        "definition",
+        "call",
+        "type-reference",
+        "import",
+        "export",
+        "keyword",
+        "operator",
+        "property",
+        "parameter",
+        "string",
+        "number",
+        "boolean",
+        "null",
+        "comment"
+      ],
+      "topUnknownNodeTypes": [
+        {
+          "type": "*",
+          "count": 4
+        },
+        {
+          "type": "inline",
+          "count": 3
+        },
+        {
+          "type": "`",
+          "count": 2
+        },
+        {
+          "type": "/",
+          "count": 2
+        },
+        {
+          "type": ".",
+          "count": 2
+        },
+        {
+          "type": "list_marker_minus",
+          "count": 2
+        },
+        {
+          "type": "fenced_code_block_delimiter",
+          "count": 2
+        },
+        {
+          "type": "atx_h1_marker",
+          "count": 1
+        },
+        {
+          "type": "[",
+          "count": 1
+        },
+        {
+          "type": "]",
+          "count": 1
+        },
+        {
+          "type": "(",
+          "count": 1
+        },
+        {
+          "type": ":",
+          "count": 1
+        }
+      ],
+      "unmappedCaptures": [
+        {
+          "capture": "markup.raw.block",
+          "count": 3
+        },
+        {
+          "capture": "markup.list",
+          "count": 2
+        },
+        {
+          "capture": "markup.heading.1",
+          "count": 1
+        }
+      ],
+      "captureNames": [
+        [
+          "spell",
+          4
+        ],
+        [
+          "punctuation.special",
+          3
+        ],
+        [
+          "markup.raw.block",
+          3
+        ],
+        [
+          "markup.list",
+          2
+        ],
+        [
+          "label",
+          2
+        ],
+        [
+          "markup.heading.1",
+          1
+        ]
+      ]
+    },
+    "yaml": {
+      "sample": "name: codetint\nversion: 1\nnested:\n  ok: true\n  list:\n    - 1\n    - 2\n  nil: null\n",
+      "bytes": 81,
+      "leaves": 20,
+      "segments": 20,
+      "colouredPct": 100,
+      "unknownPct": 0,
+      "roleCounts": {
+        "punctuation": 8,
+        "property": 6,
+        "number": 3,
+        "string": 1,
+        "boolean": 1,
+        "null": 1
+      },
+      "rolesPresent": [
+        "punctuation",
+        "property",
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ],
+      "rolesMissing": [
+        "definition",
+        "call",
+        "type-reference",
+        "import",
+        "export",
+        "keyword",
+        "operator",
+        "variable",
+        "parameter",
+        "comment",
+        "unknown"
+      ],
+      "topUnknownNodeTypes": [],
+      "unmappedCaptures": [],
+      "captureNames": [
+        [
+          "punctuation.delimiter",
+          8
+        ],
+        [
+          "string",
+          7
+        ],
+        [
+          "property",
+          6
+        ],
+        [
+          "local.scope",
+          5
+        ],
+        [
+          "number",
+          3
+        ],
+        [
+          "boolean",
+          1
+        ],
+        [
+          "constant.builtin",
+          1
+        ]
+      ]
+    }
+  },
+  "seenCaptures": {
+    "typescript": [
+      [
+        "punctuation.delimiter",
+        8261
+      ],
+      [
+        "punctuation.bracket",
+        7039
+      ],
+      [
+        "local.reference",
+        6827
+      ],
+      [
+        "variable",
+        6731
+      ],
+      [
+        "variable.member",
+        2385
+      ],
+      [
+        "operator",
+        2154
+      ],
+      [
+        "type",
+        1415
+      ],
+      [
+        "reference.call",
+        1384
+      ],
+      [
+        "local.scope",
+        1094
+      ],
+      [
+        "function.call",
+        861
+      ],
+      [
+        "variable.parameter",
+        789
+      ],
+      [
+        "local.definition",
+        690
+      ],
+      [
+        "keyword.conditional",
+        619
+      ],
+      [
+        "function.method.call",
+        523
+      ],
+      [
+        "keyword",
+        508
+      ],
+      [
+        "comment",
+        477
+      ],
+      [
+        "spell",
+        477
+      ],
+      [
+        "local.definition.var",
+        447
+      ],
+      [
+        "type.builtin",
+        372
+      ],
+      [
+        "keyword.return",
+        366
+      ],
+      [
+        "local.definition.import",
+        328
+      ],
+      [
+        "import",
+        324
+      ],
+      [
+        "string",
+        301
+      ],
+      [
+        "constant.builtin",
+        299
+      ],
+      [
+        "keyword.function",
+        222
+      ],
+      [
+        "function",
+        213
+      ],
+      [
+        "local.definition.function",
+        207
+      ],
+      [
+        "definition.function",
+        206
+      ],
+      [
+        "keyword.conditional.ternary",
+        184
+      ],
+      [
+        "boolean",
+        129
+      ],
+      [
+        "keyword.import",
+        107
+      ],
+      [
+        "local.definition.parameter",
+        102
+      ],
+      [
+        "punctuation.special",
+        100
+      ],
+      [
+        "keyword.operator",
+        96
+      ],
+      [
+        "function.method",
+        83
+      ],
+      [
+        "keyword.modifier",
+        70
+      ],
+      [
+        "keyword.repeat",
+        60
+      ],
+      [
+        "number",
+        58
+      ],
+      [
+        "constructor",
+        44
+      ],
+      [
+        "reference.class",
+        44
+      ],
+      [
+        "comment.documentation",
+        41
+      ],
+      [
+        "none",
+        34
+      ],
+      [
+        "keyword.type",
+        13
+      ],
+      [
+        "definition.interface",
+        11
+      ],
+      [
+        "keyword.exception",
+        8
+      ],
+      [
+        "string.escape",
+        7
+      ],
+      [
+        "character.special",
+        6
+      ],
+      [
+        "string.regexp",
+        6
+      ],
+      [
+        "import.source",
+        2
+      ],
+      [
+        "definition.enum",
+        2
+      ],
+      [
+        "module",
+        1
+      ],
+      [
+        "definition.method",
+        1
+      ]
+    ],
+    "tsx": [
+      [
+        "type",
+        71
+      ],
+      [
+        "punctuation.delimiter",
+        62
+      ],
+      [
+        "punctuation.bracket",
+        40
+      ],
+      [
+        "operator",
+        30
+      ],
+      [
+        "variable",
+        26
+      ],
+      [
+        "local.reference",
+        26
+      ],
+      [
+        "keyword.import",
+        14
+      ],
+      [
+        "local.definition.import",
+        10
+      ],
+      [
+        "import",
+        10
+      ],
+      [
+        "variable.parameter",
+        8
+      ],
+      [
+        "local.definition",
+        8
+      ],
+      [
+        "string",
+        6
+      ],
+      [
+        "keyword",
+        6
+      ],
+      [
+        "import.source",
+        5
+      ],
+      [
+        "keyword.function",
+        4
+      ],
+      [
+        "punctuation.special",
+        4
+      ],
+      [
+        "comment",
+        3
+      ],
+      [
+        "spell",
+        3
+      ],
+      [
+        "type.builtin",
+        3
+      ],
+      [
+        "local.scope",
+        2
+      ],
+      [
+        "function",
+        1
+      ],
+      [
+        "local.definition.function",
+        1
+      ],
+      [
+        "definition.function",
+        1
+      ],
+      [
+        "keyword.return",
+        1
+      ],
+      [
+        "function.call",
+        1
+      ],
+      [
+        "reference.call",
+        1
+      ]
+    ],
+    "javascript": [
+      [
+        "punctuation.bracket",
+        23
+      ],
+      [
+        "punctuation.delimiter",
+        18
+      ],
+      [
+        "variable",
+        13
+      ],
+      [
+        "variable.member",
+        9
+      ],
+      [
+        "keyword",
+        4
+      ],
+      [
+        "operator",
+        4
+      ],
+      [
+        "number",
+        4
+      ],
+      [
+        "variable.builtin",
+        3
+      ],
+      [
+        "variable.parameter",
+        2
+      ],
+      [
+        "local.definition.parameter",
+        2
+      ],
+      [
+        "none",
+        2
+      ],
+      [
+        "punctuation.special",
+        2
+      ],
+      [
+        "keyword.return",
+        2
+      ],
+      [
+        "type",
+        2
+      ],
+      [
+        "function.method",
+        2
+      ],
+      [
+        "constructor",
+        2
+      ],
+      [
+        "local.definition.function",
+        2
+      ],
+      [
+        "local.reference",
+        2
+      ],
+      [
+        "keyword.import",
+        1
+      ],
+      [
+        "keyword.function",
+        1
+      ],
+      [
+        "function",
+        1
+      ],
+      [
+        "string",
+        1
+      ],
+      [
+        "function.method.call",
+        1
+      ],
+      [
+        "keyword.type",
+        1
+      ],
+      [
+        "local.definition.var",
+        1
+      ],
+      [
+        "keyword.operator",
+        1
+      ],
+      [
+        "constant.builtin",
+        1
+      ],
+      [
+        "boolean",
+        1
+      ]
+    ],
+    "json": [
+      [
+        "conceal",
+        14
+      ],
+      [
+        "punctuation.delimiter",
+        12
+      ],
+      [
+        "punctuation.bracket",
+        6
+      ],
+      [
+        "property",
+        6
+      ],
+      [
+        "number",
+        4
+      ],
+      [
+        "string",
+        1
+      ],
+      [
+        "boolean",
+        1
+      ],
+      [
+        "constant.builtin",
+        1
+      ]
+    ],
+    "css": [
+      [
+        "punctuation.delimiter",
+        17
+      ],
+      [
+        "punctuation.bracket",
+        14
+      ],
+      [
+        "property",
+        6
+      ],
+      [
+        "type",
+        5
+      ],
+      [
+        "string",
+        5
+      ],
+      [
+        "number",
+        4
+      ],
+      [
+        "attribute",
+        2
+      ],
+      [
+        "variable",
+        2
+      ],
+      [
+        "function",
+        1
+      ],
+      [
+        "keyword.directive",
+        1
+      ]
+    ],
+    "html": [
+      [
+        "tag.delimiter",
+        32
+      ],
+      [
+        "tag",
+        15
+      ],
+      [
+        "none",
+        4
+      ],
+      [
+        "spell",
+        4
+      ],
+      [
+        "tag.attribute",
+        3
+      ],
+      [
+        "operator",
+        3
+      ],
+      [
+        "string",
+        3
+      ],
+      [
+        "_tag",
+        2
+      ],
+      [
+        "constant",
+        1
+      ],
+      [
+        "markup.heading",
+        1
+      ],
+      [
+        "markup.heading.1",
+        1
+      ],
+      [
+        "character.special",
+        1
+      ]
+    ],
+    "markdown": [
+      [
+        "spell",
+        4
+      ],
+      [
+        "punctuation.special",
+        3
+      ],
+      [
+        "markup.raw.block",
+        3
+      ],
+      [
+        "markup.list",
+        2
+      ],
+      [
+        "label",
+        2
+      ],
+      [
+        "markup.heading.1",
+        1
+      ]
+    ],
+    "yaml": [
+      [
+        "punctuation.delimiter",
+        8
+      ],
+      [
+        "string",
+        7
+      ],
+      [
+        "property",
+        6
+      ],
+      [
+        "local.scope",
+        5
+      ],
+      [
+        "number",
+        3
+      ],
+      [
+        "boolean",
+        1
+      ],
+      [
+        "constant.builtin",
+        1
+      ]
+    ]
+  }
+}

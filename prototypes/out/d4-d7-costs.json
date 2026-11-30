@@ -1,0 +1,2570 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-30T06:25:19.835Z",
+    "node": "v26.13.0",
+    "platform": "win32 x64",
+    "cwd": "C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes",
+    "prettierVersion": "3.10.1",
+    "typescriptVersion": "5.9.3",
+    "webTreeSitterVersion": "0.27.2"
+  },
+  "d4": {
+    "prettierApiForms": {
+      "forms": [
+        {
+          "form": "A",
+          "entry": "import * as prettier from 'prettier'   (Node -> node_modules/prettier/index.mjs)",
+          "ok": true,
+          "output": "const x: number = 1;\n"
+        },
+        {
+          "form": "B",
+          "entry": "import * as prettier from 'prettier/standalone.js' + prettier/plugins/{estree,typescript}.js",
+          "ok": true,
+          "output": "const x: number = 1;\n"
+        },
+        {
+          "form": "C",
+          "entry": "prettier/standalone.js with NO plugins",
+          "ok": false,
+          "error": "Couldn't resolve parser \"typescript\". Plugins must be explicitly added to the standalone bundle."
+        }
+      ],
+      "pluginParserInventory": {
+        "estree": {
+          "parsers": [],
+          "printers": [
+            "estree",
+            "estree-json"
+          ],
+          "languages": [
+            "JavaScript",
+            "Flow",
+            "JSX",
+            "TypeScript",
+            "TSX",
+            "JSON.stringify",
+            "JSON",
+            "JSON with Comments",
+            "JSON5"
+          ]
+        },
+        "babel": {
+          "parsers": [
+            "__babel_estree",
+            "__js_expression",
+            "__ts_expression",
+            "__vue_event_binding",
+            "__vue_expression",
+            "__vue_ts_event_binding",
+            "__vue_ts_expression",
+            "babel",
+            "babel-flow",
+            "babel-ts",
+            "json",
+            "json-stringify",
+            "json5",
+            "jsonc"
+          ],
+          "printers": [],
+          "languages": []
+        },
+        "typescript": {
+          "parsers": [
+            "typescript"
+          ],
+          "printers": [],
+          "languages": []
+        },
+        "postcss": {
+          "parsers": [
+            "css",
+            "less",
+            "scss"
+          ],
+          "printers": [
+            "postcss"
+          ],
+          "languages": [
+            "CSS",
+            "PostCSS",
+            "Less",
+            "SCSS"
+          ]
+        },
+        "html": {
+          "parsers": [
+            "angular",
+            "html",
+            "lwc",
+            "mjml",
+            "vue"
+          ],
+          "printers": [
+            "html"
+          ],
+          "languages": [
+            "Angular",
+            "HTML",
+            "Lightning Web Components",
+            "MJML",
+            "Vue"
+          ]
+        },
+        "markdown": {
+          "parsers": [
+            "markdown",
+            "mdx",
+            "remark"
+          ],
+          "printers": [
+            "mdast"
+          ],
+          "languages": [
+            "Markdown",
+            "MDX"
+          ]
+        },
+        "yaml": {
+          "parsers": [
+            "yaml"
+          ],
+          "printers": [
+            "yaml"
+          ],
+          "languages": [
+            "YAML"
+          ]
+        }
+      }
+    },
+    "prettierScaling": {
+      "baseFile": "testRunner/unittests/incrementalParser.ts",
+      "baseFileLines": 1000,
+      "curve": [
+        {
+          "series": "controlled",
+          "label": "1x of testRunner/unittests/incrementalParser.ts",
+          "lines": 1000,
+          "bytes": 43897,
+          "runsMs": [
+            141.373,
+            124.321,
+            88.875
+          ],
+          "ms": 124.321,
+          "msPer1000Lines": 124.321,
+          "mbPerSec": 0.35
+        },
+        {
+          "series": "controlled",
+          "label": "5x of testRunner/unittests/incrementalParser.ts",
+          "lines": 5000,
+          "bytes": 219489,
+          "runsMs": [
+            445.13,
+            467.238,
+            368.144
+          ],
+          "ms": 445.13,
+          "msPer1000Lines": 89.026,
+          "mbPerSec": 0.49
+        },
+        {
+          "series": "controlled",
+          "label": "10x of testRunner/unittests/incrementalParser.ts",
+          "lines": 10000,
+          "bytes": 438979,
+          "runsMs": [
+            492.644,
+            553.72,
+            531.585
+          ],
+          "ms": 531.585,
+          "msPer1000Lines": 53.158,
+          "mbPerSec": 0.83
+        },
+        {
+          "series": "controlled",
+          "label": "25x of testRunner/unittests/incrementalParser.ts",
+          "lines": 25000,
+          "bytes": 1097449,
+          "runsMs": [
+            1467.335,
+            1284.999,
+            1281.775
+          ],
+          "ms": 1284.999,
+          "msPer1000Lines": 51.4,
+          "mbPerSec": 0.85
+        },
+        {
+          "series": "controlled",
+          "label": "50x of testRunner/unittests/incrementalParser.ts",
+          "lines": 50000,
+          "bytes": 2194899,
+          "runsMs": [
+            2530.688,
+            2350.675,
+            2634.932
+          ],
+          "ms": 2530.688,
+          "msPer1000Lines": 50.614,
+          "mbPerSec": 0.87
+        }
+      ],
+      "realFileSeries": [
+        {
+          "series": "real-file",
+          "target": 200,
+          "file": "corpus/ts/TypeScript-5.9.2/src/testRunner/unittests/tsbuild/resolveJsonModule.ts",
+          "lines": 200,
+          "bytes": 7423,
+          "runsMs": [
+            34.587,
+            18.09,
+            18.435
+          ],
+          "ms": 18.435,
+          "msPer1000Lines": 92.176,
+          "mbPerSec": 0.4
+        },
+        {
+          "series": "real-file",
+          "target": 1000,
+          "file": "corpus/ts/TypeScript-5.9.2/src/testRunner/unittests/incrementalParser.ts",
+          "lines": 1000,
+          "bytes": 43897,
+          "runsMs": [
+            94.108,
+            73.107,
+            75.016
+          ],
+          "ms": 75.016,
+          "msPer1000Lines": 75.016,
+          "mbPerSec": 0.59
+        },
+        {
+          "series": "real-file",
+          "target": 5000,
+          "file": "corpus/ts/TypeScript-5.9.2/src/compiler/transformers/es2015.ts",
+          "lines": 5066,
+          "bytes": 231365,
+          "runsMs": [
+            448.829,
+            471.364,
+            291.669
+          ],
+          "ms": 448.829,
+          "msPer1000Lines": 88.596,
+          "mbPerSec": 0.52
+        },
+        {
+          "series": "real-file",
+          "target": 10000,
+          "file": "corpus/ts/TypeScript-5.9.2/src/compiler/types.ts",
+          "lines": 10654,
+          "bytes": 486788,
+          "runsMs": [
+            596.111,
+            535.46,
+            518.833
+          ],
+          "ms": 535.46,
+          "msPer1000Lines": 50.259,
+          "mbPerSec": 0.91
+        },
+        {
+          "series": "real-file",
+          "target": 25000,
+          "file": "corpus/ts/TypeScript-5.9.2/src/lib/webworker.generated.d.ts",
+          "lines": 13133,
+          "bytes": 608704,
+          "runsMs": [
+            587.059,
+            773.263,
+            598.034
+          ],
+          "ms": 598.034,
+          "msPer1000Lines": 45.537,
+          "mbPerSec": 1.02
+        },
+        {
+          "series": "real-file",
+          "target": 50000,
+          "file": "corpus/ts/TypeScript-5.9.2/src/compiler/checker.ts",
+          "lines": 53767,
+          "bytes": 3120982,
+          "runsMs": [
+            4062.036,
+            3755.675,
+            3530.01
+          ],
+          "ms": 3755.675,
+          "msPer1000Lines": 69.851,
+          "mbPerSec": 0.83
+        }
+      ],
+      "checkerTs": {
+        "path": "corpus/ts/TypeScript-5.9.2/src/compiler/checker.ts",
+        "bytes": 3120982,
+        "lines": 53767,
+        "runsMs": [
+          3132.855,
+          3293.229
+        ],
+        "ms": 3213.042,
+        "msPer1000Lines": 59.759,
+        "mbPerSec": 0.97
+      },
+      "corpusMedian": {
+        "corpusFiles": 701,
+        "corpusTotalLines": 443682,
+        "corpusTotalBytes": 20557836,
+        "medianFile": "corpus/ts/TypeScript-5.9.2/src/services/codefixes/addMissingAsync.ts",
+        "medianLines": 124,
+        "medianBytes": 5366,
+        "medianFileRunsMs": [
+          9.065,
+          8.868,
+          12.299
+        ],
+        "medianFileMs": 9.065,
+        "medianFileMsPer1000Lines": 73.108,
+        "hundredFileSample": {
+          "n": 100,
+          "medianMs": 8.459,
+          "meanMs": 8.888,
+          "minMs": 3.762,
+          "maxMs": 18.166,
+          "p90Ms": 13.307,
+          "medianMsPer1000Lines": 68.218
+        }
+      }
+    },
+    "prettierInternals": {
+      "split": [
+        {
+          "lines": 1000,
+          "parseOnlyMs": 85.133,
+          "fullFormatMs": 61.525,
+          "printMs": -23.607,
+          "parseSharePct": 138.4
+        },
+        {
+          "lines": 10000,
+          "parseOnlyMs": 240.986,
+          "fullFormatMs": 817.141,
+          "printMs": 576.155,
+          "parseSharePct": 29.5
+        },
+        {
+          "lines": 50000,
+          "parseOnlyMs": 1308.154,
+          "fullFormatMs": 2987.341,
+          "printMs": 1679.188,
+          "parseSharePct": 43.8
+        }
+      ],
+      "mainEntryVsStandalone": [
+        {
+          "lines": 1000,
+          "mainEntryMs": 239.409,
+          "standaloneMs": 60.859,
+          "ratio": 3.934
+        },
+        {
+          "lines": 10000,
+          "mainEntryMs": 745.369,
+          "standaloneMs": 476.561,
+          "ratio": 1.564
+        }
+      ]
+    },
+    "treeSitterPhases": {
+      "phases": [
+        {
+          "label": "controlled-1x (1000 lines)",
+          "lines": 1000,
+          "bytes": 43897,
+          "parseMs": 12.861,
+          "captureMs": 27.121,
+          "groupMs": 27.645,
+          "paintMs": 24.225,
+          "outlineCaptureMs": 3.64,
+          "totalMs": 95.108,
+          "segments": 5849,
+          "leaves": 7400,
+          "colouredPct": 100,
+          "rootHasError": false
+        },
+        {
+          "label": "controlled-10x (10000 lines)",
+          "lines": 10000,
+          "bytes": 438979,
+          "parseMs": 119.898,
+          "captureMs": 357.419,
+          "groupMs": 429.639,
+          "paintMs": 361.612,
+          "outlineCaptureMs": 40.296,
+          "totalMs": 1315.675,
+          "segments": 58490,
+          "leaves": 74000,
+          "colouredPct": 100,
+          "rootHasError": false
+        },
+        {
+          "label": "controlled-50x (50000 lines)",
+          "lines": 50000,
+          "bytes": 2194899,
+          "parseMs": 468.089,
+          "captureMs": 1326.263,
+          "groupMs": 1499.579,
+          "paintMs": 1120.644,
+          "outlineCaptureMs": 148.352,
+          "totalMs": 4455.362,
+          "segments": 292450,
+          "leaves": 370000,
+          "colouredPct": 100,
+          "rootHasError": false
+        },
+        {
+          "label": "checker.ts",
+          "lines": 53767,
+          "bytes": 3120982,
+          "parseMs": 582.303,
+          "captureMs": 1459.642,
+          "groupMs": 1512.727,
+          "paintMs": 1120.658,
+          "outlineCaptureMs": 160.517,
+          "totalMs": 4833.648,
+          "segments": 328407,
+          "leaves": 353418,
+          "colouredPct": 100,
+          "rootHasError": false
+        },
+        {
+          "label": "corpus-median-file",
+          "lines": 124,
+          "bytes": 5366,
+          "parseMs": 1.422,
+          "captureMs": 2.914,
+          "groupMs": 3.193,
+          "paintMs": 1.941,
+          "outlineCaptureMs": 0.434,
+          "totalMs": 10.348,
+          "segments": 717,
+          "leaves": 784,
+          "colouredPct": 100,
+          "rootHasError": false
+        }
+      ],
+      "analyzeEndToEnd": [
+        {
+          "label": "controlled-1x (1000 lines)",
+          "lines": 1000,
+          "analyzeMs": 65.402,
+          "msPer1000Lines": 65.402,
+          "segments": 5849,
+          "outlineNodes": 23,
+          "rootHasError": false
+        },
+        {
+          "label": "controlled-2x (2000 lines)",
+          "lines": 2000,
+          "analyzeMs": 107.644,
+          "msPer1000Lines": 53.822,
+          "segments": 11698,
+          "outlineNodes": 46,
+          "rootHasError": false
+        },
+        {
+          "label": "controlled-5x (5000 lines)",
+          "lines": 5000,
+          "analyzeMs": 311.673,
+          "msPer1000Lines": 62.335,
+          "segments": 29245,
+          "outlineNodes": 115,
+          "rootHasError": false
+        },
+        {
+          "label": "controlled-10x (10000 lines)",
+          "lines": 10000,
+          "analyzeMs": 681.225,
+          "msPer1000Lines": 68.123,
+          "segments": 58490,
+          "outlineNodes": 230,
+          "rootHasError": false
+        },
+        {
+          "label": "checker.ts",
+          "lines": 53767,
+          "analyzeMs": 10372.582,
+          "msPer1000Lines": 192.917,
+          "segments": 328407,
+          "outlineNodes": 40,
+          "rootHasError": false
+        }
+      ]
+    },
+    "coldLanguageLoad": {
+      "typescript": {
+        "importMs": 7.299,
+        "parserInitMs": 15.667,
+        "languageLoadMs": 4.43,
+        "queryRewriteMs": 1.146,
+        "queryCompileMs": 162.082,
+        "outlineCompileMs": 13.899,
+        "wasmBytes": 1413849,
+        "tintQueryBytes": 13120,
+        "outlineQueryBytes": 2052,
+        "tintQueryFiles": 5,
+        "outlineQueryFiles": 1,
+        "totalMs": 204.524
+      },
+      "tsx": {
+        "importMs": 7.405,
+        "parserInitMs": 8.098,
+        "languageLoadMs": 4.707,
+        "queryRewriteMs": 1.28,
+        "queryCompileMs": 192.366,
+        "outlineCompileMs": 14.206,
+        "wasmBytes": 1445638,
+        "tintQueryBytes": 16248,
+        "outlineQueryBytes": 2052,
+        "tintQueryFiles": 6,
+        "outlineQueryFiles": 1,
+        "totalMs": 228.062
+      },
+      "javascript": {
+        "importMs": 7.904,
+        "parserInitMs": 9.337,
+        "languageLoadMs": 4.283,
+        "queryRewriteMs": 1.207,
+        "queryCompileMs": 75.827,
+        "outlineCompileMs": 5.757,
+        "wasmBytes": 411770,
+        "tintQueryBytes": 8953,
+        "outlineQueryBytes": 952,
+        "tintQueryFiles": 3,
+        "outlineQueryFiles": 1,
+        "totalMs": 104.314
+      },
+      "json": {
+        "importMs": 7.686,
+        "parserInitMs": 8.025,
+        "languageLoadMs": 2.588,
+        "queryRewriteMs": 0.415,
+        "queryCompileMs": 3.792,
+        "outlineCompileMs": 0.461,
+        "wasmBytes": 5596,
+        "tintQueryBytes": 374,
+        "outlineQueryBytes": 192,
+        "tintQueryFiles": 1,
+        "outlineQueryFiles": 1,
+        "totalMs": 22.966
+      },
+      "css": {
+        "importMs": 6.894,
+        "parserInitMs": 7.57,
+        "languageLoadMs": 3.267,
+        "queryRewriteMs": 0.488,
+        "queryCompileMs": 4.787,
+        "outlineCompileMs": 1.562,
+        "wasmBytes": 128668,
+        "tintQueryBytes": 1161,
+        "outlineQueryBytes": 665,
+        "tintQueryFiles": 1,
+        "outlineQueryFiles": 1,
+        "totalMs": 24.567
+      },
+      "html": {
+        "importMs": 9.196,
+        "parserInitMs": 9.654,
+        "languageLoadMs": 3.256,
+        "queryRewriteMs": 1.037,
+        "queryCompileMs": 6.008,
+        "outlineCompileMs": 0.729,
+        "wasmBytes": 18385,
+        "tintQueryBytes": 1784,
+        "outlineQueryBytes": 321,
+        "tintQueryFiles": 2,
+        "outlineQueryFiles": 1,
+        "totalMs": 29.879
+      },
+      "markdown": {
+        "importMs": 7.261,
+        "parserInitMs": 7.647,
+        "languageLoadMs": 4.379,
+        "queryRewriteMs": 0.483,
+        "queryCompileMs": 30.535,
+        "outlineCompileMs": 10.736,
+        "wasmBytes": 388363,
+        "tintQueryBytes": 2429,
+        "outlineQueryBytes": 781,
+        "tintQueryFiles": 1,
+        "outlineQueryFiles": 1,
+        "totalMs": 61.041
+      },
+      "yaml": {
+        "importMs": 9.547,
+        "parserInitMs": 10.305,
+        "languageLoadMs": 3.919,
+        "queryRewriteMs": 0.765,
+        "queryCompileMs": 26.21,
+        "outlineCompileMs": 2.963,
+        "wasmBytes": 189197,
+        "tintQueryBytes": 1802,
+        "outlineQueryBytes": 146,
+        "tintQueryFiles": 2,
+        "outlineQueryFiles": 1,
+        "totalMs": 53.707
+      }
+    },
+    "combinedFirstPaint": [
+      {
+        "requestedLines": 200,
+        "actualLines": 200,
+        "bytes": 7423,
+        "formatFirst": {
+          "formatMs": 11.38,
+          "parseMs": 1.567,
+          "tintMs": 4.947,
+          "totalMs": 17.894,
+          "segments": 687
+        },
+        "parseFirstRaw": {
+          "parseMs": 1.689,
+          "tintMs": 4.625,
+          "totalMs": 6.314,
+          "segments": 665
+        },
+        "savingsIfNoFormatting": {
+          "savedMs": 11.38,
+          "savedPct": 63.6,
+          "ratio": 2.83
+        },
+        "coldStart": {
+          "prettierBundleLoadMs": 157.661,
+          "formatMs": 74.531,
+          "treeSitterInitMs": 18.445,
+          "grammarAndQueryLoadMs": 189.264,
+          "parseMs": 11.503,
+          "tintMs": 34.801,
+          "segments": 687,
+          "totalMs": 486.207,
+          "paintOnlyMs": 120.836
+        },
+        "coldAddOnMs": 204.524
+      },
+      {
+        "requestedLines": 1000,
+        "actualLines": 1000,
+        "bytes": 43897,
+        "formatFirst": {
+          "formatMs": 61.731,
+          "parseMs": 11.222,
+          "tintMs": 52.213,
+          "totalMs": 125.165,
+          "segments": 5970
+        },
+        "parseFirstRaw": {
+          "parseMs": 11.014,
+          "tintMs": 49.215,
+          "totalMs": 60.229,
+          "segments": 5849
+        },
+        "savingsIfNoFormatting": {
+          "savedMs": 61.731,
+          "savedPct": 49.3,
+          "ratio": 2.08
+        },
+        "coldStart": {
+          "prettierBundleLoadMs": 175.616,
+          "formatMs": 199.777,
+          "treeSitterInitMs": 17.282,
+          "grammarAndQueryLoadMs": 216.673,
+          "parseMs": 39.643,
+          "tintMs": 104.863,
+          "segments": 5970,
+          "totalMs": 753.854,
+          "paintOnlyMs": 344.283
+        },
+        "coldAddOnMs": 204.524
+      },
+      {
+        "requestedLines": 5000,
+        "actualLines": 5000,
+        "bytes": 219489,
+        "formatFirst": {
+          "formatMs": 273.237,
+          "parseMs": 48.054,
+          "tintMs": 235.495,
+          "totalMs": 556.787,
+          "segments": 29850
+        },
+        "parseFirstRaw": {
+          "parseMs": 53.342,
+          "tintMs": 215.677,
+          "totalMs": 269.02,
+          "segments": 29245
+        },
+        "savingsIfNoFormatting": {
+          "savedMs": 273.237,
+          "savedPct": 49.1,
+          "ratio": 2.07
+        },
+        "coldStart": {
+          "prettierBundleLoadMs": 160.837,
+          "formatMs": 550.4,
+          "treeSitterInitMs": 14.127,
+          "grammarAndQueryLoadMs": 198.118,
+          "parseMs": 87.313,
+          "tintMs": 270.634,
+          "segments": 29850,
+          "totalMs": 1281.43,
+          "paintOnlyMs": 908.348
+        },
+        "coldAddOnMs": 204.524
+      },
+      {
+        "requestedLines": 10000,
+        "actualLines": 10000,
+        "bytes": 438979,
+        "formatFirst": {
+          "formatMs": 490.814,
+          "parseMs": 80.588,
+          "tintMs": 508.329,
+          "totalMs": 1079.731,
+          "segments": 59700
+        },
+        "parseFirstRaw": {
+          "parseMs": 91.669,
+          "tintMs": 442.795,
+          "totalMs": 534.464,
+          "segments": 58490
+        },
+        "savingsIfNoFormatting": {
+          "savedMs": 490.814,
+          "savedPct": 45.5,
+          "ratio": 2.02
+        },
+        "coldStart": {
+          "prettierBundleLoadMs": 179.352,
+          "formatMs": 807.686,
+          "treeSitterInitMs": 12.706,
+          "grammarAndQueryLoadMs": 196.508,
+          "parseMs": 143.254,
+          "tintMs": 530.449,
+          "segments": 59700,
+          "totalMs": 1869.955,
+          "paintOnlyMs": 1481.388
+        },
+        "coldAddOnMs": 204.524
+      }
+    ],
+    "rawVsFormatted": {
+      "corpusFiles": 701,
+      "analyzeCompareFileLimitBytes": 500000,
+      "prettierFailures": [],
+      "totalFormattedMs": 23210.03,
+      "files": 701,
+      "errorCounts": {
+        "raw": 4,
+        "formatted": 3
+      },
+      "nodeCountEqual": 176,
+      "nodeCountDifferent": 525,
+      "depthEqual": 669,
+      "depthDifferent": 32,
+      "functionsEqual": 701,
+      "functionsDifferent": 0,
+      "functionLines": {
+        "raw": 531227,
+        "formatted": 796529,
+        "rawCount": 45364,
+        "formattedCount": 45364
+      },
+      "analyzeComparedFiles": 696,
+      "analyzeIdentical": 173,
+      "analyzeDifferent": 523,
+      "analyzeFieldDiffs": {
+        "segmentCountDiffers": 520,
+        "outlineCountDiffers": 0,
+        "leafCountDiffers": 517
+      },
+      "differenceExamples": [
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\binder.ts",
+          "kind": "nodeCount",
+          "raw": 32488,
+          "formatted": 32936,
+          "rawMetrics": {
+            "nodes": 32488,
+            "maxDepth": 34,
+            "functions": 386,
+            "functionLines": 6667
+          },
+          "fmtMetrics": {
+            "nodes": 32936,
+            "maxDepth": 34,
+            "functions": 386,
+            "functionLines": 9628
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\builder.ts",
+          "kind": "nodeCount",
+          "raw": 20228,
+          "formatted": 20668,
+          "rawMetrics": {
+            "nodes": 20228,
+            "maxDepth": 30,
+            "functions": 256,
+            "functionLines": 2998
+          },
+          "fmtMetrics": {
+            "nodes": 20668,
+            "maxDepth": 30,
+            "functions": 256,
+            "functionLines": 4079
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\builderPublic.ts",
+          "kind": "nodeCount",
+          "raw": 1400,
+          "formatted": 1409,
+          "rawMetrics": {
+            "nodes": 1400,
+            "maxDepth": 13,
+            "functions": 38,
+            "functionLines": 94
+          },
+          "fmtMetrics": {
+            "nodes": 1409,
+            "maxDepth": 13,
+            "functions": 38,
+            "functionLines": 130
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\builderState.ts",
+          "kind": "nodeCount",
+          "raw": 4640,
+          "formatted": 4736,
+          "rawMetrics": {
+            "nodes": 4640,
+            "maxDepth": 27,
+            "functions": 85,
+            "functionLines": 539
+          },
+          "fmtMetrics": {
+            "nodes": 4736,
+            "maxDepth": 27,
+            "functions": 85,
+            "functionLines": 740
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\builderStatePublic.ts",
+          "kind": "nodeCount",
+          "raw": 91,
+          "formatted": 90,
+          "rawMetrics": {
+            "nodes": 91,
+            "maxDepth": 9,
+            "functions": 0,
+            "functionLines": 0
+          },
+          "fmtMetrics": {
+            "nodes": 90,
+            "maxDepth": 9,
+            "functions": 0,
+            "functionLines": 0
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\checker.ts",
+          "kind": "nodeCount",
+          "raw": 519787,
+          "formatted": 530925,
+          "rawMetrics": {
+            "nodes": 519787,
+            "maxDepth": 56,
+            "functions": 5790,
+            "functionLines": 114321
+          },
+          "fmtMetrics": {
+            "nodes": 530925,
+            "maxDepth": 56,
+            "functions": 5790,
+            "functionLines": 191789
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\commandLineParser.ts",
+          "kind": "nodeCount",
+          "raw": 33533,
+          "formatted": 34044,
+          "rawMetrics": {
+            "nodes": 33533,
+            "maxDepth": 29,
+            "functions": 314,
+            "functionLines": 2406
+          },
+          "fmtMetrics": {
+            "nodes": 34044,
+            "maxDepth": 29,
+            "functions": 314,
+            "functionLines": 3981
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\core.ts",
+          "kind": "nodeCount",
+          "raw": 25435,
+          "formatted": 25644,
+          "rawMetrics": {
+            "nodes": 25435,
+            "maxDepth": 25,
+            "functions": 528,
+            "functionLines": 1612
+          },
+          "fmtMetrics": {
+            "nodes": 25644,
+            "maxDepth": 25,
+            "functions": 528,
+            "functionLines": 2249
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\debug.ts",
+          "kind": "nodeCount",
+          "raw": 13449,
+          "formatted": 13537,
+          "rawMetrics": {
+            "nodes": 13449,
+            "maxDepth": 61,
+            "functions": 237,
+            "functionLines": 1363
+          },
+          "fmtMetrics": {
+            "nodes": 13537,
+            "maxDepth": 61,
+            "functions": 237,
+            "functionLines": 1932
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\emitter.ts",
+          "kind": "nodeCount",
+          "raw": 52689,
+          "formatted": 53224,
+          "rawMetrics": {
+            "nodes": 52689,
+            "maxDepth": 25,
+            "functions": 873,
+            "functionLines": 10316
+          },
+          "fmtMetrics": {
+            "nodes": 53224,
+            "maxDepth": 25,
+            "functions": 873,
+            "functionLines": 14632
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\executeCommandLine.ts",
+          "kind": "nodeCount",
+          "raw": 11590,
+          "formatted": 11776,
+          "rawMetrics": {
+            "nodes": 11590,
+            "maxDepth": 24,
+            "functions": 162,
+            "functionLines": 1351
+          },
+          "fmtMetrics": {
+            "nodes": 11776,
+            "maxDepth": 24,
+            "functions": 162,
+            "functionLines": 1791
+          }
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\expressionToTypeNode.ts",
+          "kind": "nodeCount",
+          "raw": 13110,
+          "formatted": 13347,
+          "rawMetrics": {
+            "nodes": 13110,
+            "maxDepth": 29,
+            "functions": 144,
+            "functionLines": 2737
+          },
+          "fmtMetrics": {
+            "nodes": 13347,
+            "maxDepth": 29,
+            "functions": 144,
+            "functionLines": 4727
+          }
+        }
+      ],
+      "analyzeDifferenceExamples": [
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\binder.ts",
+          "rawSegments": 20665,
+          "fmtSegments": 21085,
+          "rawOutline": 17,
+          "fmtOutline": 17,
+          "rawLeaves": 21971,
+          "fmtLeaves": 22362,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\builder.ts",
+          "rawSegments": 12445,
+          "fmtSegments": 12719,
+          "rawOutline": 83,
+          "fmtOutline": 83,
+          "rawLeaves": 13572,
+          "fmtLeaves": 13885,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\builderPublic.ts",
+          "rawSegments": 769,
+          "fmtSegments": 778,
+          "rawOutline": 10,
+          "fmtOutline": 10,
+          "rawLeaves": 934,
+          "fmtLeaves": 943,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\builderState.ts",
+          "rawSegments": 2799,
+          "fmtSegments": 2868,
+          "rawOutline": 32,
+          "fmtOutline": 32,
+          "rawLeaves": 3093,
+          "fmtLeaves": 3163,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\builderStatePublic.ts",
+          "rawSegments": 50,
+          "fmtSegments": 49,
+          "rawOutline": 3,
+          "fmtOutline": 3,
+          "rawLeaves": 57,
+          "fmtLeaves": 56,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\commandLineParser.ts",
+          "rawSegments": 20223,
+          "fmtSegments": 20624,
+          "rawOutline": 116,
+          "fmtOutline": 116,
+          "rawLeaves": 23439,
+          "fmtLeaves": 23841,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\core.ts",
+          "rawSegments": 14906,
+          "fmtSegments": 15103,
+          "rawOutline": 169,
+          "fmtOutline": 169,
+          "rawLeaves": 16632,
+          "fmtLeaves": 16828,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\debug.ts",
+          "rawSegments": 7903,
+          "fmtSegments": 7989,
+          "rawOutline": 71,
+          "fmtOutline": 71,
+          "rawLeaves": 9000,
+          "fmtLeaves": 9081,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\emitter.ts",
+          "rawSegments": 31952,
+          "fmtSegments": 32482,
+          "rawOutline": 43,
+          "fmtOutline": 43,
+          "rawLeaves": 35335,
+          "fmtLeaves": 35828,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\executeCommandLine.ts",
+          "rawSegments": 6921,
+          "fmtSegments": 7074,
+          "rawOutline": 49,
+          "fmtOutline": 49,
+          "rawLeaves": 7832,
+          "fmtLeaves": 7980,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\expressionToTypeNode.ts",
+          "rawSegments": 8354,
+          "fmtSegments": 8575,
+          "rawOutline": 4,
+          "fmtOutline": 4,
+          "rawLeaves": 8958,
+          "fmtLeaves": 9168,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\factory\\baseNodeFactory.ts",
+          "rawSegments": 357,
+          "fmtSegments": 366,
+          "rawOutline": 3,
+          "fmtOutline": 3,
+          "rawLeaves": 397,
+          "fmtLeaves": 401,
+          "rawColouredPct": 100,
+          "fmtColouredPct": 100
+        }
+      ],
+      "depthDeltas": [
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\factory\\nodeTests.ts",
+          "rawDepth": 9,
+          "fmtDepth": 10,
+          "delta": 1,
+          "rawNodes": 8705,
+          "fmtNodes": 8749
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\factory\\utilitiesPublic.ts",
+          "rawDepth": 32,
+          "fmtDepth": 33,
+          "delta": 1,
+          "rawNodes": 446,
+          "fmtNodes": 453
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\sys.ts",
+          "rawDepth": 37,
+          "fmtDepth": 36,
+          "delta": -1,
+          "rawNodes": 16278,
+          "fmtNodes": 16465
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\utilitiesPublic.ts",
+          "rawDepth": 42,
+          "fmtDepth": 43,
+          "delta": 1,
+          "rawNodes": 19774,
+          "fmtNodes": 20204
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\harness\\client.ts",
+          "rawDepth": 29,
+          "fmtDepth": 28,
+          "delta": -1,
+          "rawNodes": 12222,
+          "fmtNodes": 12540
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\harness\\documentsUtil.ts",
+          "rawDepth": 20,
+          "fmtDepth": 22,
+          "delta": 2,
+          "rawNodes": 2015,
+          "fmtNodes": 2038
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\harness\\findUpDir.ts",
+          "rawDepth": 12,
+          "fmtDepth": 13,
+          "delta": 1,
+          "rawNodes": 196,
+          "fmtNodes": 197
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\harness\\fourslashImpl.ts",
+          "rawDepth": 37,
+          "fmtDepth": 38,
+          "delta": 1,
+          "rawNodes": 62676,
+          "fmtNodes": 63941
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\harness\\runnerbase.ts",
+          "rawDepth": 17,
+          "fmtDepth": 16,
+          "delta": -1,
+          "rawNodes": 578,
+          "fmtNodes": 574
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\jsTyping\\jsTyping.ts",
+          "rawDepth": 23,
+          "fmtDepth": 25,
+          "delta": 2,
+          "rawNodes": 3326,
+          "fmtNodes": 3404
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\jsTyping\\types.ts",
+          "rawDepth": 14,
+          "fmtDepth": 15,
+          "delta": 1,
+          "rawNodes": 741,
+          "fmtNodes": 745
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\lib\\dom.generated.d.ts",
+          "rawDepth": 40,
+          "fmtDepth": 41,
+          "delta": 1,
+          "rawNodes": 198527,
+          "fmtNodes": 198517
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\lib\\es2017.sharedmemory.d.ts",
+          "rawDepth": 15,
+          "fmtDepth": 16,
+          "delta": 1,
+          "rawNodes": 945,
+          "fmtNodes": 974
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\lib\\es2020.bigint.d.ts",
+          "rawDepth": 27,
+          "fmtDepth": 28,
+          "delta": 1,
+          "rawNodes": 3879,
+          "fmtNodes": 3947
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\lib\\es2023.intl.d.ts",
+          "rawDepth": 25,
+          "fmtDepth": 26,
+          "delta": 1,
+          "rawNodes": 612,
+          "fmtNodes": 623
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\lib\\es5.d.ts",
+          "rawDepth": 28,
+          "fmtDepth": 29,
+          "delta": 1,
+          "rawNodes": 23438,
+          "fmtNodes": 23660
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\lib\\webworker.generated.d.ts",
+          "rawDepth": 30,
+          "fmtDepth": 31,
+          "delta": 1,
+          "rawNodes": 72043,
+          "fmtNodes": 72287
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\callHierarchy.ts",
+          "rawDepth": 19,
+          "fmtDepth": 21,
+          "delta": 2,
+          "rawNodes": 5841,
+          "fmtNodes": 5955
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\codefixes\\addMissingAsync.ts",
+          "rawDepth": 24,
+          "fmtDepth": 25,
+          "delta": 1,
+          "rawNodes": 1157,
+          "fmtNodes": 1209
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\codefixes\\addMissingAwait.ts",
+          "rawDepth": 21,
+          "fmtDepth": 22,
+          "delta": 1,
+          "rawNodes": 3286,
+          "fmtNodes": 3384
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\codefixes\\annotateWithTypeFromJSDoc.ts",
+          "rawDepth": 19,
+          "fmtDepth": 20,
+          "delta": 1,
+          "rawNodes": 2373,
+          "fmtNodes": 2422
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\findAllReferences.ts",
+          "rawDepth": 31,
+          "fmtDepth": 32,
+          "delta": 1,
+          "rawNodes": 24463,
+          "fmtNodes": 25063
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\formatting\\rules.ts",
+          "rawDepth": 21,
+          "fmtDepth": 22,
+          "delta": 1,
+          "rawNodes": 10504,
+          "fmtNodes": 10875
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\formatting\\smartIndenter.ts",
+          "rawDepth": 23,
+          "fmtDepth": 24,
+          "delta": 1,
+          "rawNodes": 6025,
+          "fmtNodes": 6138
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\preProcess.ts",
+          "rawDepth": 30,
+          "fmtDepth": 31,
+          "delta": 1,
+          "rawNodes": 2977,
+          "fmtNodes": 2991
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\refactors\\inferFunctionReturnType.ts",
+          "rawDepth": 18,
+          "fmtDepth": 19,
+          "delta": 1,
+          "rawNodes": 1292,
+          "fmtNodes": 1325
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\services.ts",
+          "rawDepth": 26,
+          "fmtDepth": 27,
+          "delta": 1,
+          "rawNodes": 30354,
+          "fmtNodes": 30886
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\textChanges.ts",
+          "rawDepth": 30,
+          "fmtDepth": 31,
+          "delta": 1,
+          "rawNodes": 18200,
+          "fmtNodes": 18556
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\transpile.ts",
+          "rawDepth": 19,
+          "fmtDepth": 20,
+          "delta": 1,
+          "rawNodes": 1655,
+          "fmtNodes": 1690
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\testRunner\\unittests\\config\\matchFiles.ts",
+          "rawDepth": 28,
+          "fmtDepth": 29,
+          "delta": 1,
+          "rawNodes": 4812,
+          "fmtNodes": 4763
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\testRunner\\unittests\\helpers\\tsc.ts",
+          "rawDepth": 31,
+          "fmtDepth": 30,
+          "delta": -1,
+          "rawNodes": 4874,
+          "fmtNodes": 4950
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\testRunner\\unittests\\tsserver\\pluginsAsync.ts",
+          "rawDepth": 28,
+          "fmtDepth": 29,
+          "delta": 1,
+          "rawNodes": 2742,
+          "fmtNodes": 2789
+        }
+      ],
+      "depthDeltaHistogram": {
+        "1": 25,
+        "2": 3,
+        "-1": 4
+      },
+      "errorFiles": [
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\transformers\\utilities.ts",
+          "rawHasError": true,
+          "fmtHasError": true,
+          "rawDepth": 26,
+          "fmtDepth": 26
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\compiler\\types.ts",
+          "rawHasError": true,
+          "fmtHasError": true,
+          "rawDepth": 141,
+          "fmtDepth": 141
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\lib\\es2015.symbol.wellknown.d.ts",
+          "rawHasError": true,
+          "fmtHasError": false,
+          "rawDepth": 19,
+          "fmtDepth": 19
+        },
+        {
+          "path": "corpus\\ts\\TypeScript-5.9.2\\src\\services\\exportInfoMap.ts",
+          "rawHasError": true,
+          "fmtHasError": true,
+          "rawDepth": 29,
+          "fmtDepth": 29
+        }
+      ],
+      "functionLinesRatio": 1.499,
+      "meanFormatMsPerFile": 33.11
+    },
+    "alternatives": {
+      "options": [
+        {
+          "label": "default",
+          "ms": 563.83,
+          "msPer1000Lines": 56.383,
+          "ratioToDefault": 1
+        },
+        {
+          "label": "printWidth 80",
+          "ms": 504.483,
+          "msPer1000Lines": 50.448,
+          "ratioToDefault": 0.895
+        },
+        {
+          "label": "printWidth 120",
+          "ms": 446.933,
+          "msPer1000Lines": 44.693,
+          "ratioToDefault": 0.793
+        },
+        {
+          "label": "printWidth 200",
+          "ms": 450.092,
+          "msPer1000Lines": 45.009,
+          "ratioToDefault": 0.798
+        },
+        {
+          "label": "printWidth 1000",
+          "ms": 468.108,
+          "msPer1000Lines": 46.811,
+          "ratioToDefault": 0.83
+        },
+        {
+          "label": "semi false",
+          "ms": 448.379,
+          "msPer1000Lines": 44.838,
+          "ratioToDefault": 0.795
+        },
+        {
+          "label": "singleQuote true",
+          "ms": 455.423,
+          "msPer1000Lines": 45.542,
+          "ratioToDefault": 0.808
+        },
+        {
+          "label": "tabWidth 4",
+          "ms": 506.53,
+          "msPer1000Lines": 50.653,
+          "ratioToDefault": 0.898
+        },
+        {
+          "label": "useTabs true",
+          "ms": 472.079,
+          "msPer1000Lines": 47.208,
+          "ratioToDefault": 0.837
+        }
+      ],
+      "sample": {
+        "sampleFiles": 40,
+        "prettier": {
+          "totalMs": 241.412,
+          "perFileMs": [
+            7.399200000014389,
+            6.013200000015786,
+            7.303399999975227,
+            5.661900000006426,
+            4.9375,
+            5.009099999995669,
+            4.496000000013737,
+            7.9874999999883585,
+            2.927800000004936,
+            3.529099999985192,
+            2.9224000000103842,
+            4.794300000008661,
+            5.85930000001099,
+            5.285700000007637,
+            6.574300000007497,
+            6.299800000007963,
+            8.355999999999767,
+            7.878900000010617,
+            5.122900000016671,
+            6.259400000009919,
+            5.235899999999674,
+            7.602100000018254,
+            8.879699999990407,
+            10.184799999988172,
+            4.225299999990966,
+            6.492399999988265,
+            6.409500000008848,
+            4.52379999999539,
+            5.645300000003772,
+            5.460099999996601,
+            3.1759000000020023,
+            5.400900000007823,
+            8.320999999996275,
+            7.9113000000070315,
+            5.223200000007637,
+            3.5662000000011176,
+            7.413100000005215,
+            7.75800000000163,
+            8.991700000013225,
+            4.374299999995856
+          ],
+          "medianMs": 5.761
+        },
+        "naiveReindent": {
+          "totalMs": 3.152,
+          "perFileMs": [
+            0.396100000012666,
+            0.10529999999562278,
+            0.09219999998458661,
+            0.098599999997532,
+            0.08349999997881241,
+            0.10260000001289882,
+            0.1035000000265427,
+            0.10269999998854473,
+            0.12269999997806735,
+            0.05069999999250285,
+            0.055699999997159466,
+            0.04959999999846332,
+            0.05989999999292195,
+            0.053099999990081415,
+            0.06149999998160638,
+            0.05899999997927807,
+            0.0629999999946449,
+            0.06489999999757856,
+            0.04899999999906868,
+            0.06190000000060536,
+            0.05920000001788139,
+            0.07289999999920838,
+            0.07600000000093132,
+            0.06489999999757856,
+            0.061400000005960464,
+            0.06479999999282882,
+            0.06280000001424924,
+            0.07209999999031425,
+            0.060200000007171184,
+            0.0507999999972526,
+            0.04589999999734573,
+            0.05520000000251457,
+            0.05660000001080334,
+            0.0981000000028871,
+            0.07489999997778796,
+            0.061399999976856634,
+            0.06909999999334104,
+            0.07359999997424893,
+            0.08300000001327135,
+            0.054099999979371205
+          ],
+          "parseErrorDelta": 0,
+          "nodeCountChanged": 0,
+          "medianMs": 0.064
+        },
+        "noFormat": {
+          "totalMs": 41.633,
+          "perFileMs": [
+            1.2523000000219326,
+            0.9519000000145752,
+            1.371099999989383,
+            0.954200000007404,
+            1.4315999999816995,
+            1.121500000008382,
+            0.933099999994738,
+            1.4596000000019558,
+            0.5342999999993481,
+            0.6426999999966938,
+            0.5589999999792781,
+            0.8253999999724329,
+            0.9393999999738298,
+            0.8159000000159722,
+            1.1546999999845866,
+            1.0579999999899883,
+            0.8520000000135042,
+            1.4135000000242144,
+            0.7967000000062399,
+            1.0553000000072643,
+            0.9946999999810942,
+            1.3263999999908265,
+            1.3117999999958556,
+            1.0619999999762513,
+            0.7184999999881256,
+            1.2119999999995343,
+            1.0516000000061467,
+            0.8850000000093132,
+            0.9028000000107568,
+            0.8889999999955762,
+            0.46579999997629784,
+            0.9165000000211876,
+            0.8784000000159722,
+            1.4120999999868218,
+            1.0291999999899417,
+            0.597299999993993,
+            1.2811999999976251,
+            2.051000000006752,
+            1.8206000000063796,
+            0.7044999999925494
+          ],
+          "medianMs": 0.974
+        },
+        "speedupVsPrettier": 76.6
+      }
+    }
+  },
+  "d7": {
+    "prettierBundle": {
+      "fileSizes": {
+        "standalone": {
+          "file": "node_modules/prettier/standalone.js",
+          "raw": 85210,
+          "gzip": 28204,
+          "brotli": 24620
+        },
+        "standaloneMjs": {
+          "file": "node_modules/prettier/standalone.mjs",
+          "raw": 84676,
+          "gzip": 28022,
+          "brotli": 24460
+        },
+        "indexMjs": {
+          "file": "node_modules/prettier/index.mjs",
+          "raw": 678160,
+          "gzip": 147652,
+          "brotli": 122781
+        },
+        "indexCjs": {
+          "file": "node_modules/prettier/index.cjs",
+          "raw": 41635,
+          "gzip": 9221,
+          "brotli": 7616
+        },
+        "estree": {
+          "file": "node_modules/prettier/plugins/estree.js",
+          "raw": 220845,
+          "gzip": 64264,
+          "brotli": 53989
+        },
+        "babel": {
+          "file": "node_modules/prettier/plugins/babel.js",
+          "raw": 319739,
+          "gzip": 80850,
+          "brotli": 67029
+        },
+        "typescript": {
+          "file": "node_modules/prettier/plugins/typescript.js",
+          "raw": 903594,
+          "gzip": 214318,
+          "brotli": 167420
+        },
+        "postcss": {
+          "file": "node_modules/prettier/plugins/postcss.js",
+          "raw": 165152,
+          "gzip": 48000,
+          "brotli": 41788
+        },
+        "html": {
+          "file": "node_modules/prettier/plugins/html.js",
+          "raw": 173230,
+          "gzip": 52166,
+          "brotli": 45079
+        },
+        "markdown": {
+          "file": "node_modules/prettier/plugins/markdown.js",
+          "raw": 296768,
+          "gzip": 96688,
+          "brotli": 71697
+        },
+        "yaml": {
+          "file": "node_modules/prettier/plugins/yaml.js",
+          "raw": 136822,
+          "gzip": 42377,
+          "brotli": 37750
+        }
+      },
+      "full9Languages": {
+        "raw": 2301360,
+        "gzip": 626867,
+        "brotli": 509372,
+        "files": "standalone+estree+babel+typescript+postcss+html+markdown+yaml"
+      },
+      "minimalTypeScriptOnly": {
+        "raw": 1209649,
+        "gzip": 306786,
+        "brotli": 246029,
+        "files": "standalone+estree+typescript"
+      },
+      "parserMatrix": [
+        {
+          "parser": "typescript",
+          "plugins": [
+            "estree",
+            "typescript"
+          ],
+          "ok": true,
+          "output": "const x: number = 1;"
+        },
+        {
+          "parser": "babel-ts",
+          "plugins": [
+            "estree",
+            "babel"
+          ],
+          "ok": true,
+          "output": "const x: number = 1;"
+        },
+        {
+          "parser": "babel",
+          "plugins": [
+            "estree",
+            "babel"
+          ],
+          "ok": true,
+          "output": "const x = 1;"
+        },
+        {
+          "parser": "json",
+          "plugins": [
+            "estree",
+            "babel"
+          ],
+          "ok": true,
+          "output": "{ \"a\": 1 }"
+        },
+        {
+          "parser": "json5",
+          "plugins": [
+            "estree",
+            "babel"
+          ],
+          "ok": true,
+          "output": "{ a: 1 }"
+        },
+        {
+          "parser": "jsonc",
+          "plugins": [
+            "estree",
+            "babel"
+          ],
+          "ok": true,
+          "output": "{ \"a\": 1 } // c"
+        },
+        {
+          "parser": "json-stringify",
+          "plugins": [
+            "estree",
+            "babel"
+          ],
+          "ok": true,
+          "output": "{\n  \"a\": 1\n}"
+        },
+        {
+          "parser": "css",
+          "plugins": [
+            "postcss"
+          ],
+          "ok": true,
+          "output": "a {\n  color: red;\n}"
+        },
+        {
+          "parser": "scss",
+          "plugins": [
+            "postcss"
+          ],
+          "ok": true,
+          "output": "$a: 1;"
+        },
+        {
+          "parser": "less",
+          "plugins": [
+            "postcss"
+          ],
+          "ok": true,
+          "output": "@a: 1;"
+        },
+        {
+          "parser": "html",
+          "plugins": [
+            "html"
+          ],
+          "ok": true,
+          "output": "<p>hi</p>"
+        },
+        {
+          "parser": "vue",
+          "plugins": [
+            "html"
+          ],
+          "ok": true,
+          "output": "<template><p /></template>"
+        },
+        {
+          "parser": "markdown",
+          "plugins": [
+            "markdown"
+          ],
+          "ok": true,
+          "output": "# h"
+        },
+        {
+          "parser": "mdx",
+          "plugins": [
+            "markdown"
+          ],
+          "ok": true,
+          "output": "# h"
+        },
+        {
+          "parser": "yaml",
+          "plugins": [
+            "yaml"
+          ],
+          "ok": true,
+          "output": "a: 1"
+        }
+      ],
+      "pluginFilesOnDisk": [
+        "acorn.d.ts",
+        "acorn.js",
+        "acorn.mjs",
+        "angular.d.ts",
+        "angular.js",
+        "angular.mjs",
+        "babel.d.ts",
+        "babel.js",
+        "babel.mjs",
+        "estree.d.ts",
+        "estree.js",
+        "estree.mjs",
+        "flow.d.ts",
+        "flow.js",
+        "flow.mjs",
+        "glimmer.d.ts",
+        "glimmer.js",
+        "glimmer.mjs",
+        "graphql.d.ts",
+        "graphql.js",
+        "graphql.mjs",
+        "html.d.ts",
+        "html.js",
+        "html.mjs",
+        "markdown.d.ts",
+        "markdown.js",
+        "markdown.mjs",
+        "meriyah.d.ts",
+        "meriyah.js",
+        "meriyah.mjs",
+        "postcss.d.ts",
+        "postcss.js",
+        "postcss.mjs",
+        "typescript.d.ts",
+        "typescript.js",
+        "typescript.mjs",
+        "yaml.d.ts",
+        "yaml.js",
+        "yaml.mjs"
+      ]
+    },
+    "wasmMime": {
+      "liveChecks": [
+        {
+          "url": "https://iphsiibl.github.io/CodeTint/",
+          "status": 404,
+          "contentType": "text/html; charset=utf-8",
+          "contentLength": "5142",
+          "bytes": 9115,
+          "magic": "3c 21 44 4f",
+          "isWasm": false,
+          "cacheControl": null,
+          "accessControlAllowOrigin": null
+        },
+        {
+          "url": "https://iphsiibl.github.io/CodeTint/tree-sitter-typescript.wasm",
+          "status": 404,
+          "contentType": "text/html; charset=utf-8",
+          "contentLength": "5142",
+          "bytes": 9115,
+          "magic": "3c 21 44 4f",
+          "isWasm": false,
+          "cacheControl": null,
+          "accessControlAllowOrigin": null
+        },
+        {
+          "url": "https://wasm-bindgen.github.io/wasm-bindgen/benchmarks/raw.wasm",
+          "status": 200,
+          "contentType": "application/wasm",
+          "contentLength": "214",
+          "bytes": 214,
+          "magic": "00 61 73 6d",
+          "isWasm": true,
+          "cacheControl": "max-age=600",
+          "accessControlAllowOrigin": "*"
+        },
+        {
+          "url": "https://wasm-bindgen.github.io/wasm-bindgen/exbuild/wasm-in-wasm/443863fa8b4e15375bc0.module.wasm",
+          "status": 200,
+          "contentType": "application/wasm",
+          "contentLength": "63348",
+          "bytes": 364670,
+          "magic": "00 61 73 6d",
+          "isWasm": true,
+          "cacheControl": "max-age=600",
+          "accessControlAllowOrigin": "*"
+        },
+        {
+          "url": "https://webassembly.github.io/wabt/demo/libwabt.wasm",
+          "status": 200,
+          "contentType": "application/wasm",
+          "contentLength": "212896",
+          "bytes": 628731,
+          "magic": "00 61 73 6d",
+          "isWasm": true,
+          "cacheControl": "max-age=600",
+          "accessControlAllowOrigin": "*"
+        }
+      ],
+      "codeTintSite": {
+        "url": "https://iphsiibl.github.io/CodeTint/",
+        "status": 404,
+        "contentType": "text/html; charset=utf-8",
+        "contentLength": "5142",
+        "bytes": 9115,
+        "magic": "3c 21 44 4f",
+        "isWasm": false,
+        "cacheControl": null,
+        "accessControlAllowOrigin": null
+      },
+      "mimeBehaviour": {
+        "uint8ArrayPath": {
+          "ok": true,
+          "ms": 2.81,
+          "rootType": "program",
+          "note": "Language.load(Uint8Array) never fetches and never looks at a MIME type"
+        },
+        "responsePath": null,
+        "compileStreamingWrongMime": {
+          "compileStreamingThrew": "TypeError [ERR_WEBASSEMBLY_RESPONSE]: WebAssembly response has unsupported MIME type 'application/octet-stream'",
+          "errorName": "TypeError [ERR_WEBASSEMBLY_RESPONSE]: WebAssembly response has unsupported MIME type 'application/octet-stream'",
+          "fellBackToArrayBuffer": true,
+          "recoveredBytes": 1413849,
+          "recoveredMagic": "00 61 73 6d"
+        },
+        "compileStreamingRightMime": {
+          "threw": null
+        }
+      },
+      "webTreeSitterPackage": {
+        "dir": "node_modules/web-tree-sitter",
+        "version": "0.27.2",
+        "files": [
+          "debug",
+          "LICENSE",
+          "package.json",
+          "README.md",
+          "web-tree-sitter.cjs",
+          "web-tree-sitter.d.cts",
+          "web-tree-sitter.d.ts",
+          "web-tree-sitter.js",
+          "web-tree-sitter.wasm"
+        ],
+        "exports": {
+          ".": {
+            "import": {
+              "types": "./web-tree-sitter.d.ts",
+              "default": "./web-tree-sitter.js"
+            },
+            "require": {
+              "types": "./web-tree-sitter.d.cts",
+              "default": "./web-tree-sitter.cjs"
+            }
+          },
+          "./web-tree-sitter.wasm": "./web-tree-sitter.wasm",
+          "./debug": {
+            "import": {
+              "types": "./web-tree-sitter.d.ts",
+              "default": "./debug/web-tree-sitter.js"
+            },
+            "require": {
+              "types": "./web-tree-sitter.d.cts",
+              "default": "./debug/web-tree-sitter.cjs"
+            }
+          },
+          "./debug/web-tree-sitter.wasm": "./debug/web-tree-sitter.wasm"
+        },
+        "browserField": {
+          "fs": false,
+          "fs/promises": false,
+          "module": false
+        },
+        "note": "There is NO index.mjs / standalone.mjs: the ESM entry `web-tree-sitter.js` IS the browser build, and Node `import` resolves to the same file."
+      },
+      "webTreeSitterSource": {
+        "file": "node_modules/web-tree-sitter/web-tree-sitter.js",
+        "languageLoad": [
+          "1488:   /**",
+          "1489:    * Load a language from a WebAssembly module.",
+          "1490:    * The module can be provided as a path to a file, a `URL` to a file, or as a",
+          "1491:    * buffer.",
+          "1492:    */",
+          "1493:   static async load(input) {",
+          "1494:     let binary2;",
+          "1495:     if (input instanceof Uint8Array) {",
+          "1496:       binary2 = input;",
+          "1497:     } else if (globalThis.process?.versions.node) {",
+          "1498:       const fs2 = await import(\"fs/promises\");",
+          "1499:       binary2 = await fs2.readFile(input);",
+          "1500:     } else {",
+          "1501:       const response = await fetch(input);",
+          "1502:       if (!response.ok) {",
+          "1503:         const body2 = await response.text();",
+          "1504:         throw new Error(`Language.load failed with status ${response.status}.",
+          "1505: ",
+          "1506: ${body2}`);",
+          "1507:       }",
+          "1508:       const retryResp = response.clone();",
+          "1509:       try {",
+          "1510:         binary2 = await WebAssembly.compileStreaming(response);",
+          "1511:       } catch (reason) {",
+          "1512:         console.error(\"wasm streaming compile failed:\", reason);",
+          "1513:         console.error(\"falling back to ArrayBuffer instantiation\");",
+          "1514:         binary2 = new Uint8Array(await retryResp.arrayBuffer());",
+          "1515:       }",
+          "1516:     }",
+          "1517:     const mod = await C.loadWebAssemblyModule(binary2, { loadAsync: true });",
+          "1518:     return _Language.loadFromWasmExports(mod, { sync: false });",
+          "1519:   }"
+        ],
+        "instantiateAsync": [
+          "1758:   async function instantiateArrayBuffer(binaryFile, imports) {",
+          "1759:     try {",
+          "1760:       var binary2 = await getWasmBinary(binaryFile);",
+          "1761:       var instance2 = await WebAssembly.instantiate(binary2, imports);",
+          "1762:       return instance2;",
+          "1763:     } catch (reason) {",
+          "1764:       err(`failed to asynchronously prepare wasm: ${reason}`);",
+          "1765:       abort(reason);",
+          "1766:     }",
+          "1767:   }",
+          "1768:   __name(instantiateArrayBuffer, \"instantiateArrayBuffer\");",
+          "1769:   async function instantiateAsync(binary2, binaryFile, imports) {",
+          "1770:     if (!binary2 && !isFileURI(binaryFile) && !ENVIRONMENT_IS_NODE) {",
+          "1771:       try {",
+          "1772:         var response = fetch(binaryFile, {",
+          "1773:           credentials: \"same-origin\"",
+          "1774:         });",
+          "1775:         var instantiationResult = await WebAssembly.instantiateStreaming(response, imports);",
+          "1776:         return instantiationResult;",
+          "1777:       } catch (reason) {",
+          "1778:         err(`wasm streaming compile failed: ${reason}`);",
+          "1779:         err(\"falling back to ArrayBuffer instantiation\");",
+          "1780:       }",
+          "1781:     }",
+          "1782:     return instantiateArrayBuffer(binaryFile, imports);",
+          "1783:   }",
+          "1784:   __name(instantiateAsync, \"instantiateAsync\");"
+        ],
+        "environmentBranches": [
+          "1544:   var Module = moduleArg;",
+          "1545:   var ENVIRONMENT_IS_WEB = typeof window == \"object\";",
+          "1546:   var ENVIRONMENT_IS_WORKER = typeof WorkerGlobalScope != \"undefined\";",
+          "1547:   var ENVIRONMENT_IS_NODE = typeof process == \"object\" && process.versions?.node && process.type != \"renderer\";",
+          "1548:   if (ENVIRONMENT_IS_NODE) {"
+        ],
+        "loadSync": [
+          "1531:   /**",
+          "1532:    * Load a language synchronously from a pre-compiled WebAssembly module.",
+          "1533:    * Use this when the host environment provides a `WebAssembly.Module` directly.",
+          "1534:    */",
+          "1535:   static loadSync(wasmModule) {",
+          "1536:     const mod = C.loadWebAssemblyModule(wasmModule, { loadAsync: false });",
+          "1537:     return _Language.loadFromWasmExports(mod, { sync: true });",
+          "1538:   }"
+        ],
+        "findWasmBinary": [
+          "1729:   var wasmBinaryFile;",
+          "1730:   function findWasmBinary() {",
+          "1731:     if (Module[\"locateFile\"]) {",
+          "1732:       return locateFile(\"web-tree-sitter.wasm\");",
+          "1733:     }",
+          "1734:     return new URL(\"web-tree-sitter.wasm\", import.meta.url).href;",
+          "1735:   }",
+          "1736:   __name(findWasmBinary, \"findWasmBinary\");"
+        ],
+        "readAsyncWebBranch": [
+          "1629:         var response = await fetch(url, {",
+          "1630:           credentials: \"same-origin\"",
+          "1631:         });",
+          "1632:         if (response.ok) {",
+          "1633:           return response.arrayBuffer();",
+          "1634:         }",
+          "1635:         throw new Error(response.status + \" : \" + response.url);",
+          "1636:       }, \"readAsync\");"
+        ],
+        "getWasmBinary": [
+          "1747:   async function getWasmBinary(binaryFile) {",
+          "1748:     if (!wasmBinary) {",
+          "1749:       try {",
+          "1750:         var response = await readAsync(binaryFile);",
+          "1751:         return new Uint8Array(response);",
+          "1752:       } catch {",
+          "1753:       }",
+          "1754:     }",
+          "1755:     return getBinarySync(binaryFile);",
+          "1756:   }"
+        ]
+      }
+    },
+    "worker": {
+      "nodeWorkerThreads": {
+        "note": "node:worker_threads is NOT a browser Worker, but it is the closest Node analogue: separate thread, message passing, no DOM.",
+        "cjsBuild": {
+          "importMs": 8.855699999985518,
+          "initMs": 7.178799999994226,
+          "loadMs": 5.6657000000122935,
+          "parseMs": 11.871500000008382,
+          "queryMs": 11.524499999999534,
+          "captures": 1470,
+          "rootType": "program"
+        },
+        "browserBuild": {
+          "importMs": 6.187599999975646,
+          "initMs": 6.400500000017928,
+          "loadMs": 5.365000000019791,
+          "parseMs": 11.676699999981793,
+          "queryMs": 12.07809999998426,
+          "captures": 1470,
+          "rootType": "program"
+        }
+      },
+      "prettierInWorker": {
+        "importMs": 140.53099999998813,
+        "formatMs": 180.50620000000345,
+        "output": "import * as ts from \"../_namespaces/ts.js\";\nimport * as Utils from \"../_namespaces/Utils.js\";\n\nfunction withChange(\n  text: ts.IScriptSnapshot,\n  start: number,\n  length: number,\n  newText: string,\n): { text: ts.IScriptSnapshot; textChangeRange: ts.TextChangeRange } {\n  const contents = ts.getSnapshotText(text);\n  const newContents =\n    contents.substr(0, start) + newText + contents.substring(sta",
+        "outputOk": false,
+        "outputLength": 44084,
+        "expectedLength": 44085
+      }
+    },
+    "offline": {
+      "grammarAssets": [
+        {
+          "lang": "typescript",
+          "file": "node_modules/tree-sitter-typescript/tree-sitter-typescript.wasm",
+          "raw": 1413849,
+          "gzip": 139163,
+          "brotli": 93152
+        },
+        {
+          "lang": "tsx",
+          "file": "node_modules/tree-sitter-typescript/tree-sitter-tsx.wasm",
+          "raw": 1445638,
+          "gzip": 142518,
+          "brotli": 99258
+        },
+        {
+          "lang": "javascript",
+          "file": "node_modules/tree-sitter-javascript/tree-sitter-javascript.wasm",
+          "raw": 411770,
+          "gzip": 50662,
+          "brotli": 37757
+        },
+        {
+          "lang": "json",
+          "file": "node_modules/tree-sitter-json/tree-sitter-json.wasm",
+          "raw": 5596,
+          "gzip": 2230,
+          "brotli": 1876
+        },
+        {
+          "lang": "css",
+          "file": "node_modules/tree-sitter-css/tree-sitter-css.wasm",
+          "raw": 128668,
+          "gzip": 21510,
+          "brotli": 15453
+        },
+        {
+          "lang": "html",
+          "file": "node_modules/tree-sitter-html/tree-sitter-html.wasm",
+          "raw": 18385,
+          "gzip": 6795,
+          "brotli": 5617
+        },
+        {
+          "lang": "markdown",
+          "file": "vendor/tree-sitter-markdown.wasm",
+          "raw": 388363,
+          "gzip": 61984,
+          "brotli": 42568
+        },
+        {
+          "lang": "yaml",
+          "file": "vendor/tree-sitter-yaml.wasm",
+          "raw": 189197,
+          "gzip": 35570,
+          "brotli": 26677
+        }
+      ],
+      "prettierBundleItems": [
+        {
+          "file": "node_modules/prettier/standalone.js",
+          "raw": 85210,
+          "gzip": 28204,
+          "brotli": 24620
+        },
+        {
+          "file": "node_modules/prettier/plugins/estree.js",
+          "raw": 220845,
+          "gzip": 64264,
+          "brotli": 53989
+        },
+        {
+          "file": "node_modules/prettier/plugins/babel.js",
+          "raw": 319739,
+          "gzip": 80850,
+          "brotli": 67029
+        },
+        {
+          "file": "node_modules/prettier/plugins/typescript.js",
+          "raw": 903594,
+          "gzip": 214318,
+          "brotli": 167420
+        },
+        {
+          "file": "node_modules/prettier/plugins/postcss.js",
+          "raw": 165152,
+          "gzip": 48000,
+          "brotli": 41788
+        },
+        {
+          "file": "node_modules/prettier/plugins/html.js",
+          "raw": 173230,
+          "gzip": 52166,
+          "brotli": 45079
+        },
+        {
+          "file": "node_modules/prettier/plugins/markdown.js",
+          "raw": 296768,
+          "gzip": 96688,
+          "brotli": 71697
+        },
+        {
+          "file": "node_modules/prettier/plugins/yaml.js",
+          "raw": 136822,
+          "gzip": 42377,
+          "brotli": 37750
+        }
+      ],
+      "coreWts": {
+        "file": "node_modules/web-tree-sitter/web-tree-sitter.wasm",
+        "raw": 210688,
+        "gzip": 83493,
+        "brotli": 68118
+      },
+      "totals": {
+        "grammars": {
+          "raw": 4001466,
+          "gzip": 460432,
+          "brotli": 322358
+        },
+        "prettierPlugins": {
+          "raw": 2301360,
+          "gzip": 626867,
+          "brotli": 509372
+        },
+        "webTreeSitterCoreWasm": {
+          "raw": 210688,
+          "gzip": 83493,
+          "brotli": 68118
+        },
+        "total": {
+          "raw": 6513514,
+          "gzip": 1170792,
+          "brotli": 899848
+        },
+        "minimalTypeScriptOnly": {
+          "raw": 2834186,
+          "gzip": 529442,
+          "brotli": 407299
+        }
+      }
+    },
+    "coldLoad": {
+      "perLanguage": [
+        {
+          "lang": "typescript",
+          "url": "http://127.0.0.1:60539/typescript.wasm",
+          "bytes": 1413849,
+          "contentType": "application/wasm",
+          "fetchMs": 26.736,
+          "languageLoadMs": 14.736,
+          "totalMs": 41.472,
+          "rootType": "program",
+          "rootHasError": false,
+          "parsedOk": true
+        },
+        {
+          "lang": "tsx",
+          "url": "http://127.0.0.1:60539/tsx.wasm",
+          "bytes": 1445638,
+          "contentType": "application/wasm",
+          "fetchMs": 10.702,
+          "languageLoadMs": 2.352,
+          "totalMs": 13.054,
+          "rootType": "program",
+          "rootHasError": false,
+          "parsedOk": true
+        },
+        {
+          "lang": "javascript",
+          "url": "http://127.0.0.1:60539/javascript.wasm",
+          "bytes": 411770,
+          "contentType": "application/wasm",
+          "fetchMs": 4.688,
+          "languageLoadMs": 1.376,
+          "totalMs": 6.064,
+          "rootType": "program",
+          "rootHasError": false,
+          "parsedOk": true
+        },
+        {
+          "lang": "json",
+          "url": "http://127.0.0.1:60539/json.wasm",
+          "bytes": 5596,
+          "contentType": "application/wasm",
+          "fetchMs": 3.675,
+          "languageLoadMs": 0.836,
+          "totalMs": 4.511,
+          "rootType": "document",
+          "rootHasError": false,
+          "parsedOk": true
+        },
+        {
+          "lang": "css",
+          "url": "http://127.0.0.1:60539/css.wasm",
+          "bytes": 128668,
+          "contentType": "application/wasm",
+          "fetchMs": 4.533,
+          "languageLoadMs": 1.389,
+          "totalMs": 5.922,
+          "rootType": "stylesheet",
+          "rootHasError": false,
+          "parsedOk": true
+        },
+        {
+          "lang": "html",
+          "url": "http://127.0.0.1:60539/html.wasm",
+          "bytes": 18385,
+          "contentType": "application/wasm",
+          "fetchMs": 2.707,
+          "languageLoadMs": 0.855,
+          "totalMs": 3.563,
+          "rootType": "document",
+          "rootHasError": false,
+          "parsedOk": true
+        },
+        {
+          "lang": "markdown",
+          "url": "http://127.0.0.1:60539/markdown.wasm",
+          "bytes": 388363,
+          "contentType": "application/wasm",
+          "fetchMs": 4.039,
+          "languageLoadMs": 2.026,
+          "totalMs": 6.066,
+          "rootType": "document",
+          "rootHasError": false,
+          "parsedOk": true
+        },
+        {
+          "lang": "yaml",
+          "url": "http://127.0.0.1:60539/yaml.wasm",
+          "bytes": 189197,
+          "contentType": "application/wasm",
+          "fetchMs": 3.123,
+          "languageLoadMs": 1.07,
+          "totalMs": 4.193,
+          "rootType": "stream",
+          "rootHasError": false,
+          "parsedOk": true
+        }
+      ],
+      "typescriptFirstUseRepeated": [
+        {
+          "fetchMs": 6.983,
+          "totalMs": 8.778
+        },
+        {
+          "fetchMs": 7.656,
+          "totalMs": 38.901
+        },
+        {
+          "fetchMs": 8.858,
+          "totalMs": 10.658
+        },
+        {
+          "fetchMs": 7.066,
+          "totalMs": 8.754
+        },
+        {
+          "fetchMs": 7.612,
+          "totalMs": 9.45
+        }
+      ],
+      "allGrammars": {
+        "sequentialMs": 39.458,
+        "parallelMs": 33.023,
+        "languages": 8
+      },
+      "languageLoadUrlInNode": {
+        "ok": false,
+        "error": "ENOENT: no such file or directory, open 'C:\\Users\\Windows\\Desktop\\work\\CodeTint\\prototypes\\http:\\127.0.0.1:60539\\typescript.wasm'",
+        "errorCode": "ENOENT"
+      },
+      "browserEmulation": {
+        "correctMime": {
+          "url": "http://127.0.0.1:60539/typescript.wasm",
+          "contentType": "application/wasm",
+          "fetchMs": 3.712,
+          "compileMs": 4.034,
+          "streamingError": null,
+          "pathTaken": "compileStreaming",
+          "languageLoadMs": 0.581,
+          "totalMs": 8.328,
+          "parsedOk": true
+        },
+        "wrongMime": {
+          "url": "http://127.0.0.1:60539/badtype/typescript.wasm",
+          "contentType": "application/octet-stream",
+          "fetchMs": 3.437,
+          "compileMs": 3.741,
+          "streamingError": "TypeError [ERR_WEBASSEMBLY_RESPONSE]: WebAssembly response has unsupported MIME type 'application/octet-stream'",
+          "pathTaken": "arrayBuffer fallback",
+          "languageLoadMs": 2.14,
+          "totalMs": 9.318,
+          "parsedOk": true
+        }
+      },
+      "bandwidthExtrapolation": {
+        "totalRawBytes": 4001466,
+        "transferOnlySecondsAt5Mbps": 6.4,
+        "transferOnlySecondsAt10Mbps": 3.2,
+        "transferOnlySecondsAt20Mbps": 1.6,
+        "note": "transfer only; instantiate cost measured above is on top"
+      }
+    }
+  },
+  "verdicts": {
+    "d4": {
+      "formatFirstCost": {
+        "200": {
+          "totalMs": 17.894,
+          "formatMs": 11.38,
+          "parseMs": 1.567,
+          "tintMs": 4.947
+        },
+        "1000": {
+          "totalMs": 125.165,
+          "formatMs": 61.731,
+          "parseMs": 11.222,
+          "tintMs": 52.213
+        },
+        "5000": {
+          "totalMs": 556.787,
+          "formatMs": 273.237,
+          "parseMs": 48.054,
+          "tintMs": 235.495
+        },
+        "10000": {
+          "totalMs": 1079.731,
+          "formatMs": 490.814,
+          "parseMs": 80.588,
+          "tintMs": 508.329
+        }
+      },
+      "formatIsSuperlinear": {
+        "msPer1kAt1000Lines": 124.321,
+        "msPer1kAt50000Lines": 50.614,
+        "ratio": 0.41,
+        "note": "a ratio close to 1.0 means Prettier is linear in file size"
+      },
+      "rawVsFormatted": {
+        "files": 701,
+        "prettierFailures": 0,
+        "rawParseErrors": 4,
+        "formattedParseErrors": 3,
+        "nodeCountEqual": 176,
+        "nodeCountDifferent": 525,
+        "maxDepthEqual": 669,
+        "maxDepthDifferent": 32,
+        "functionsEqual": 701,
+        "functionsDifferent": 0,
+        "analyzeCompared": 696,
+        "analyzeIdentical": 173,
+        "analyzeDifferent": 523
+      }
+    },
+    "d7": {
+      "pagesServesWasmAsApplicationWasm": 3,
+      "codeTintSiteStatus": 404,
+      "arrayBufferLoadingRequired": false,
+      "arrayBufferEvidence": "web-tree-sitter.js:1493-1519 - Language.load() takes a Uint8Array branch that never fetches; the browser URL branch catches the compileStreaming failure and falls back to ArrayBuffer (lines 1508-1515). The CORE wasm has the same self-healing fallback (web-tree-sitter.js:1758-1784 instantiateAsync -> instantiateArrayBuffer).",
+      "coreWasmMimeSensitive": true,
+      "coreWasmEvidence": "web-tree-sitter.js:1729-1736 findWasmBinary() resolves new URL(\"web-tree-sitter.wasm\", import.meta.url); 1769-1784 instantiateAsync uses WebAssembly.instantiateStreaming (MIME-checked) and falls back to instantiateArrayBuffer on failure.",
+      "assetLayoutConstraint": "the core web-tree-sitter.wasm must be emitted next to the JS module, and every grammar .wasm must be reachable as a static file from the deployed site.",
+      "prettierBundleFull9": {
+        "raw": 2301360,
+        "gzip": 626867,
+        "brotli": 509372
+      },
+      "prettierBundleMinimalTs": {
+        "raw": 1209649,
+        "gzip": 306786,
+        "brotli": 246029
+      },
+      "offlinePayloadTotal": {
+        "raw": 6513514,
+        "gzip": 1170792,
+        "brotli": 899848
+      },
+      "workerRequired": true,
+      "workerEvidence": "the tint pipeline (query captures + grouping + painting, measured on the main thread) costs 52.2 ms for a 1000-line file and 508.3 ms for a 10000-line file; tree-sitter parse alone is 11.9 ms",
+      "workerEvidenceDetail": {
+        "tintMs1000": 52.2,
+        "tintMs10000": 508.3,
+        "parseMsWorker1000": 11.9,
+        "paintMs50000": 1120.6
+      }
+    }
+  }
+}

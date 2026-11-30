@@ -1,0 +1,219 @@
+{
+  "typescript": {
+    "source": "corpus/ts/TypeScript-5.9.2/src/services/services.ts",
+    "bytes": 159527,
+    "lines": 3625,
+    "ms": 406.85,
+    "segments": 18293,
+    "outlineNodes": 398,
+    "outlineMaxDepth": 2,
+    "roleCounts": {
+      "keyword": 1403,
+      "punctuation": 7957,
+      "import": 362,
+      "operator": 1136,
+      "comment": 317,
+      "variable": 2896,
+      "string": 122,
+      "definition": 423,
+      "type-reference": 944,
+      "parameter": 463,
+      "call": 903,
+      "property": 1074,
+      "number": 67,
+      "null": 184,
+      "boolean": 42
+    },
+    "invariants": {
+      "noOverlapOrInversion": true,
+      "problems": [],
+      "uncoveredBytes": 40854,
+      "uncoveredPct": 25.61,
+      "roundTripOk": true,
+      "rootHasError": false
+    }
+  },
+  "tsx": {
+    "source": "corpus/tsx/query-main/packages/react-query/src/useQuery.ts",
+    "bytes": 10691,
+    "lines": 298,
+    "ms": 8.72,
+    "segments": 210,
+    "outlineNodes": 6,
+    "outlineMaxDepth": 0,
+    "roleCounts": {
+      "string": 1,
+      "keyword": 25,
+      "punctuation": 82,
+      "import": 15,
+      "comment": 3,
+      "variable": 6,
+      "type-reference": 56,
+      "operator": 12,
+      "parameter": 8,
+      "definition": 1,
+      "call": 1
+    },
+    "invariants": {
+      "noOverlapOrInversion": true,
+      "problems": [],
+      "uncoveredBytes": 190,
+      "uncoveredPct": 1.78,
+      "roundTripOk": true,
+      "rootHasError": false
+    }
+  },
+  "javascript": {
+    "source": "corpus/tsx/query-main/packages/react-query/src/queryOptions.ts",
+    "bytes": 10515,
+    "lines": 254,
+    "ms": 17.84,
+    "segments": 408,
+    "outlineNodes": 3,
+    "outlineMaxDepth": 0,
+    "roleCounts": {
+      "keyword": 13,
+      "variable": 27,
+      "punctuation": 107,
+      "type-reference": 121,
+      "string": 5,
+      "comment": 10,
+      "operator": 96,
+      "property": 23,
+      "unknown": 2,
+      "null": 2,
+      "definition": 1,
+      "parameter": 1
+    },
+    "invariants": {
+      "noOverlapOrInversion": true,
+      "problems": [],
+      "uncoveredBytes": 379,
+      "uncoveredPct": 3.6,
+      "roundTripOk": true,
+      "rootHasError": true
+    }
+  },
+  "json": {
+    "source": "(fixture)",
+    "bytes": 126,
+    "lines": 10,
+    "ms": 1.13,
+    "segments": 40,
+    "outlineNodes": 6,
+    "outlineMaxDepth": 1,
+    "roleCounts": {
+      "punctuation": 28,
+      "property": 6,
+      "string": 6
+    },
+    "invariants": {
+      "noOverlapOrInversion": true,
+      "problems": [],
+      "uncoveredBytes": 34,
+      "uncoveredPct": 26.98,
+      "roundTripOk": true,
+      "rootHasError": false
+    }
+  },
+  "css": {
+    "source": "(fixture)",
+    "bytes": 106,
+    "lines": 9,
+    "ms": 5.62,
+    "segments": 28,
+    "outlineNodes": 6,
+    "outlineMaxDepth": 2,
+    "roleCounts": {
+      "punctuation": 18,
+      "type-reference": 2,
+      "property": 4,
+      "string": 2,
+      "keyword": 1,
+      "unknown": 1
+    },
+    "invariants": {
+      "noOverlapOrInversion": true,
+      "problems": [],
+      "uncoveredBytes": 32,
+      "uncoveredPct": 30.19,
+      "roundTripOk": true,
+      "rootHasError": false
+    }
+  },
+  "html": {
+    "source": "(fixture)",
+    "bytes": 208,
+    "lines": 12,
+    "ms": 2.47,
+    "segments": 59,
+    "outlineNodes": 9,
+    "outlineMaxDepth": 3,
+    "roleCounts": {
+      "punctuation": 32,
+      "variable": 1,
+      "keyword": 18,
+      "property": 2,
+      "operator": 2,
+      "string": 2,
+      "unknown": 2
+    },
+    "invariants": {
+      "noOverlapOrInversion": true,
+      "problems": [],
+      "uncoveredBytes": 48,
+      "uncoveredPct": 23.08,
+      "roundTripOk": true,
+      "rootHasError": false
+    }
+  },
+  "markdown": {
+    "source": "(fixture)",
+    "bytes": 121,
+    "lines": 13,
+    "ms": 29.33,
+    "segments": 24,
+    "outlineNodes": 3,
+    "outlineMaxDepth": 0,
+    "roleCounts": {
+      "keyword": 2,
+      "unknown": 5,
+      "punctuation": 10,
+      "string": 6,
+      "variable": 1
+    },
+    "invariants": {
+      "noOverlapOrInversion": true,
+      "problems": [],
+      "uncoveredBytes": 60,
+      "uncoveredPct": 49.59,
+      "roundTripOk": true,
+      "rootHasError": false
+    }
+  },
+  "yaml": {
+    "source": "(fixture)",
+    "bytes": 81,
+    "lines": 9,
+    "ms": 3.54,
+    "segments": 20,
+    "outlineNodes": 6,
+    "outlineMaxDepth": 1,
+    "roleCounts": {
+      "property": 6,
+      "punctuation": 8,
+      "string": 6
+    },
+    "invariants": {
+      "noOverlapOrInversion": true,
+      "problems": [],
+      "uncoveredBytes": 22,
+      "uncoveredPct": 27.16,
+      "roundTripOk": true,
+      "rootHasError": false
+    }
+  },
+  "__invariants": {
+    "allSegmentsTileAndRoundTrip": true
+  }
+}
