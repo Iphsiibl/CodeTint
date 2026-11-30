@@ -94,6 +94,12 @@
 (enum_assignment
   name: (property_identifier) @definition.property)
 
+; D5-F2b An enum member WITHOUT a value (`enum E { A }`) is not an
+;         `enum_assignment`: the grammar puts the name straight into the
+;         `enum_body`, so the rule above never fired for it.
+(enum_body
+  (property_identifier) @definition.property)
+
 ; D5-F3  TypeScript overload signatures (`function f(): void;`) parse as
 ;        `function_signature`, not `function_declaration`, so the authored
 ;        rule above never fired and the name fell back to `variable`.

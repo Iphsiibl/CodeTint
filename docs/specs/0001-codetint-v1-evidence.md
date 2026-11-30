@@ -28,6 +28,14 @@ node d6-thresholds.mjs          # D6 finding thresholds and false-positive rates
 node d8-v1-scope.mjs            # D8 the v1 scope: payload and the minimal Prettier plugin set
 ```
 
+The shipped implementation measures the same figures it depends on; those commands run from the repository root:
+
+```
+npm install
+npm test                         # D9 coverage and role agreement over real files
+npm run e2e                      # D9 the browser path, including the accessibility check
+```
+
 Outputs land in `prototypes/out/`. The run that produced the numbers in this report is dated 2026-11-30.
 
 ### Environment
@@ -360,8 +368,8 @@ The run compares three variants of the query stack: `baseline` (community querie
 | variant | agree | % | alt-agree | **hard** | hard % | oracle-only | ts-only | boundary mismatches |
 |---|---|---|---|---|---|---|---|---|
 | baseline | 82,522 | 95.64 % | 2,344 | **1,417** | 1.64 % | 7 | 890 | 0 |
-| patched-queries | 84,710 | 98.18 % | 1,411 | **162** | 0.19 % | 7 | 890 | 0 |
-| **patched-all** | **85,387** | **98.96 %** | 863 | **33** | **0.04 %** | 7 | 890 | 0 |
+| patched-queries | 84,781 | 98.26 % | 1,340 | **162** | 0.19 % | 7 | 890 | 0 |
+| **patched-all** | **85,458** | **99.04 %** | 792 | **33** | **0.04 %** | 7 | 890 | 0 |
 
 93 files, 86,283 matched tokens. Zero files with a tree-sitter error, zero with TypeScript parse diagnostics, **zero offset-unit mismatches** and zero paint mismatches — the offset model from D3 is independently confirmed by the seam's own assertion.
 
@@ -369,12 +377,12 @@ Per-role agreement, baseline → patched-all:
 
 | role | baseline P / R / F1 | patched-all P / R / F1 | oracle tokens |
 |---|---|---|---|
-| definition | 0.9325 / 0.6332 / 0.7543 | **0.9615 / 0.9611 / 0.9613** | 3,929 |
+| definition | 0.9325 / 0.6332 / 0.7543 | **0.9622 / 0.9791 / 0.9706** | 3,929 |
 | call | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 13,108 |
 | type-reference | 0.9392 / 0.9654 / 0.9521 | **0.9934 / 1.0 / 0.9967** | 7,628 |
 | import | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 3,087 |
 | export | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 20 |
-| property | 0.8958 / 0.9893 / 0.9403 | 0.9530 / 0.9893 / 0.9708 | 14,177 |
+| property | 0.8958 / 0.9893 / 0.9403 | 0.9576 / 0.9893 / 0.9732 | 14,177 |
 | variable | 0.9914 / 0.9509 / 0.9707 | **0.9999 / 0.9848 / 0.9923** | 38,735 |
 | parameter | 1.0 / 0.9993 / 0.9996 | 1.0 / 0.9996 / 0.9998 | 5,599 |
 | null | 1,152 false positives | **0 false positives** | — |
@@ -396,12 +404,13 @@ Per-role agreement, baseline → patched-all:
 | 2 | `parameter` → `variable` | The parameter of an `index_signature`. |
 | 1 | `definition` → `variable` | An ambient `internal_module` declaration. |
 
-**The 13 authored rules that fix them** (`prototypes/queries/authored/d5-authored-typescript.scm`, 7,124 bytes, each annotated with the disagreement count it removes):
+**The 14 authored rules that fix them** (`prototypes/queries/authored/d5-authored-typescript.scm`, each annotated with the disagreement count it removes):
 
 | # | rule | fixes |
 |---|---|---|
 | F1 | `(property_signature name: (property_identifier) @definition.property)` | 835 |
 | F2 | `(enum_assignment name: (property_identifier) @definition.property)` | 167 |
+| F2b | `(enum_body (property_identifier) @definition.property)` — an enum member **without** a value is not an `enum_assignment`; the grammar puts the name straight into the `enum_body`, so F2 never fired for it | 71 |
 | F3 | `(function_signature name: (identifier) @definition.function)` | 60 |
 | F4 | `(abstract_class_declaration name: (type_identifier) @definition.class)` | 2 |
 | F5 | `(internal_module name: (identifier) @definition.module)` | 1 |
@@ -421,9 +430,9 @@ Two further rules live in the **spec-ambiguity** files, because they resolve a g
 | S1 | `(type_parameter name: (type_identifier) @definition.type)` | 345 — is a type parameter a *definition* (it introduces a name) or a *type reference* (it uses one)? The product says definition. |
 | S2 | JSX capitalised element names → `@reference.class`, using `(#match? @reference.class "^[A-Z]")` | 254 — a capitalised JSX tag is a component reference; a lowercase one is an intrinsic element. Note `#match?` **is** honoured by this binding, unlike `#lua-match?`. |
 
-**The 33 remaining hard disagreements** (0.04 %) are: 17 `property`→`definition` on an assignment's left-hand side, 11 `variable`→`property` on a qualified namespace segment, 3 `variable`→`property`, 2 `parameter`→`variable`. The 863 remaining **soft** disagreements are cases where the oracle itself offers an alternative role: 576 shorthand properties, 134 object-literal keys, 71 enum members, 51 type parameters, 31 private properties.
+**The 33 remaining hard disagreements** (0.04 %) are: 17 `property`→`definition` on an assignment's left-hand side, 11 `variable`→`property` on a qualified namespace segment, 3 `variable`→`property`, 2 `parameter`→`variable`. The 792 remaining **soft** disagreements are cases where the oracle itself offers an alternative role: 576 shorthand properties, 134 object-literal keys, 51 type parameters, 31 private properties.
 
-**Conclusion.** The role model is **measurable and good**: 98.96 % token-level agreement with the TypeScript compiler API, F1 ≥ 0.96 on every role, and no boundary mismatches. The baseline was 95.64 %, and 13 authored rules plus 2 spec-ambiguity rules close 97 % of the gap.
+**Conclusion.** The role model is **measurable and good**: 99.04 % token-level agreement with the TypeScript compiler API, F1 ≥ 0.97 on every role, and no boundary mismatches. The baseline was 95.64 %, and 14 authored rules plus 2 spec-ambiguity rules close 97 % of the gap.
 
 **Recommendation — the spec must say.**
 
@@ -652,6 +661,40 @@ Two facts fall out of this that D4 did not isolate. First, **the `estree` printe
 
 ---
 
+## D9 — What the shipped implementation measures
+
+The numbers above come from the prototypes. The first slice of the product (issue #2 — analyse and tint a TypeScript snippet in the browser) is now built, and it re-measures the two figures that matter to it, with the same methods.
+
+### How it ran
+
+- **Coverage and roles**: `npm test` — `tests/corpusCoverage.test.ts` and `tests/oracle.test.ts` run the shipped `analyze()` over the same corpus slice the prototypes used (`prototypes/corpus/ts/TypeScript-5.9.2/src`, 40 files between 4 kB and 60 kB).
+- **Coverage on the published sample**: a throwaway measurement over the D2 sample snippet from `prototypes/d2j-byte-coverage.mjs`, deleted after it was taken.
+- **Contrast**: `tests/palette.test.ts` computes WCAG 2 contrast ratios for every role colour against its own palette surface; the automated accessibility check on the rendered page (axe, in the end-to-end suite) is the independent confirmation.
+- **Cost**: `e2e/probe.spec.ts` (a throwaway, deleted) recorded the frame timeline on the rendered page.
+
+### Raw numbers
+
+| measurement | result |
+|---|---|
+| Coverage on the D2 sample snippet | **80.24 %** — 425 units, 152 segments, 109 leaves. The implementation reproduces the published figure exactly. |
+| Coverage over 40 real corpus files | **75.41 %** of the bytes coloured |
+| Coverage over `checker.ts` (3,120,980 units) | **72.28 %** — 495,733 segments, 3,809 ms |
+| Role agreement over 40 real files | **98.95 % strict** (40,190 tokens), 389 alternate readings, **32 hard** (0.08 %), **0 boundary mismatches** |
+| Palette contrast | The first dark palette failed at **2.7:1** on the comment colour — found by axe on the rendered page, not by inspection. After the fix every role colour reaches **≥ 4.5:1** on its surface, and the high-contrast palette reaches **≥ 7:1** (AAA) on black. |
+| Rendering 10,000 lines | 139,999 segments. One React element per segment froze the page for **~60 s**. One escaped HTML string plus CSS custom properties brought the whole paste-to-output to **~6.2 s**, with the palette switch at **~1.2 s**. |
+| Palette switch during a 10,000-line analysis | **< 250 ms** — the analysis runs in a worker, so the main thread only re-colours |
+| Playwright `locator.fill()` with ~400 KB | **hangs** on the actionability check — on a plain textarea as much as on the editor. The same value through the native setter plus one `input` event: **174–190 ms**. A Playwright limit, not an application one. |
+
+### Conclusion
+
+The implementation and the prototypes agree: the same sample gives the same 80.24 %, and the role mapping clears the agreed bar on real files with no boundary mismatches. **One published figure needed qualifying: the coverage.** 80.24 % is the coverage of the prototype's sample snippet — a dense twenty-line file. Real source is mostly whitespace and indentation, which no leaf covers, so the same model covers 75.4 % of a 40-file real sample and 72.3 % of `checker.ts`. The difference is whitespace, not missing roles: every token is coloured and the segments still tile the text exactly. Both figures are now pinned by tests, so neither can move unnoticed.
+
+### Recommendation — the spec must say.
+
+The spec must name the sample behind each coverage figure, and must state that the byte coverage of real files is lower than the sample figure. The end-to-end test keeps the 80.24 % sample assertion; a corpus test guards the real-file figure at a floor of 73 %.
+
+---
+
 ## What changed in the spec
 
 | spec claim | evidence | new position |
@@ -666,11 +709,12 @@ Two facts fall out of this that D4 did not isolate. First, **the `estree` printe
 | "a few megabytes in total, loaded on demand" | D7: 6.51 MB raw / 1.17 MB gzip / 900 KB brotli for all nine languages | **Confirmed** with the actual figures. |
 | — | D7: tint alone 508 ms at 10,000 lines on the main thread | **Added:** a Web Worker is required. |
 | — | D3: offsets are already UTF-16; 24.9 % of `checker.ts` would render wrong under a byte-offset assumption | **Added:** UTF-16 is the internal currency, with a guard test. |
-| — | D5: 95.64 % baseline → 98.96 % with 13 authored rules + 2 ambiguity rules | **Added:** the role set is validated against the TypeScript compiler API, with the target ≥ 98 %. |
+| — | D5: 95.64 % baseline → 99.04 % with 14 authored rules + 2 ambiguity rules | **Added:** the role set is validated against the TypeScript compiler API, with the target ≥ 98 %. |
 | — | D4: `analyze()` is superlinear because of `source.slice(0, start).split("\n")` per outline site | **Added:** the outline needs a line index built once. |
 | — | D3: `lib/markdown.mjs` mixes UTF-16 counts with UTF-8 byte counts | **Added:** byte coverage is the published metric and the library must be fixed. |
 | — | D8: the v1 scope is 843 KB gzip against 1,213 KB for all eight, and the v1 Prettier subset is four plugins | **Added:** the payload and the plugin set are now stated for the scope that actually ships. |
 | — | D8: the `estree` printer is required by TypeScript and JavaScript too, and there is no `tsx` parser | **Added:** Prettier formats TSX with the `typescript` parser and `jsx: true`. |
+| — | D9: the implementation reproduces the published 80.24 % on the sample, but real files give 75.4 % and `checker.ts` 72.3 % | **Added:** every coverage figure names its sample, and both the sample figure and the real-file figure are pinned by tests. |
 
 ## Product decisions
 

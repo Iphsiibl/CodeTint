@@ -1,0 +1,13 @@
+# The measurement prototypes are a workspace of their own: their scripts are
+# written to be read, not to be formatted like the application.
+prototypes/
+
+# The specification and the evidence report are markdown with wide tables that
+# are laid out by hand.
+docs/
+
+# Generated output
+dist/
+test-results/
+playwright-report/
+node_modules/

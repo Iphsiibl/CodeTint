@@ -1,7 +1,7 @@
 # CodeTint
 
 An online code formatter and semantic highlighter. Paste code, get it formatted
-and colour-coded by what each part *is* — a definition, a call, a type reference,
+and colour-coded by what each part _is_ — a definition, a call, a type reference,
 an import — rather than by what it looks like.
 
 It runs entirely in the browser. No backend, no account, your code never leaves
@@ -10,7 +10,7 @@ the machine.
 ## Status
 
 The v1 design is settled and every technical claim in it is backed by a
-measurement.
+measurement. The application is being built against it, one issue at a time.
 
 - **[Spec: CodeTint v1](docs/specs/0001-codetint-v1.md)** — the design. Published
   as [issue #1](https://github.com/Iphsiibl/CodeTint/issues/1).
@@ -18,6 +18,35 @@ measurement.
   was measured, what the numbers were, and what changed as a result.
 - **[Prototypes](prototypes/)** — the runnable measurements behind the evidence
   report.
+
+### Built so far
+
+The [issue list](https://github.com/Iphsiibl/CodeTint/issues) is the build
+plan; each issue is one vertical slice of the product.
+
+- [#2](https://github.com/Iphsiibl/CodeTint/issues/2) — a pasted TypeScript
+  snippet is analysed and tinted by role, in the browser, in a worker. The role
+  mapping agrees with the TypeScript compiler API on **98.95 % of the tokens
+  strictly** over 40 real files, with no boundary mismatches; the prototypes
+  measured 99.04 % over 93. The three palettes ship with the Chinese/English
+  toggle, and every palette colour is measured against the WCAG 2 AA contrast
+  ratio before it ships.
+
+Still to come: the outline (#3), the findings (#4), formatting (#5), the other
+three languages (#6–#8), sharing and the palette choice in the share link (#9),
+the rest of the palette and locale work (#10), the degradation policy (#11),
+offline (#12) and the deployment (#13).
+
+## Running it
+
+```sh
+npm install
+npm run dev        # the app on http://localhost:5173
+npm test           # the unit tests
+npm run e2e        # the browser tests (needs `npm run e2e:install` once)
+npm run typecheck  # the types
+npm run format     # prettier
+```
 
 ## What v1 does
 
@@ -31,13 +60,21 @@ measurement.
 
 ## Repository layout
 
-| Path | What it is |
-| --- | --- |
-| `docs/specs/` | The spec and its evidence report |
-| `docs/agents/` | How this repo's agent skills are configured |
-| `prototypes/` | The measurements the spec is based on |
-| `GLOSSARY.md` | The domain vocabulary |
-| `AGENTS.md` | Where the agent skills find their configuration |
+| Path           | What it is                                       |
+| -------------- | ------------------------------------------------ |
+| `src/core/`    | The analysis: no DOM, no colours, no interface   |
+| `src/ui/`      | The page                                         |
+| `src/worker/`  | The analysis, off the main thread                |
+| `src/palette/` | The role-to-colour mapping, as data              |
+| `src/i18n/`    | Every string the interface shows                 |
+| `config/`      | The asset map, shared by the build and the tests |
+| `tests/`       | The unit tests                                   |
+| `e2e/`         | The browser tests                                |
+| `docs/specs/`  | The spec and its evidence report                 |
+| `docs/agents/` | How this repo's agent skills are configured      |
+| `prototypes/`  | The measurements the spec is based on            |
+| `GLOSSARY.md`  | The domain vocabulary                            |
+| `AGENTS.md`    | Where the agent skills find their configuration  |
 
 ## Licence
 

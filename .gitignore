@@ -1,6 +1,13 @@
 # Node
 node_modules/
 
+# Build output
+dist/
+
+# Test output
+test-results/
+playwright-report/
+
 # Prototype dependencies — installed with `npm install --ignore-scripts` so that
 # no native build step runs. See prototypes/README.md.
 prototypes/node_modules/
@@ -18,3 +25,6 @@ prototypes/vendor/
 
 # Empty stderr captures
 prototypes/out/*.err
+
+# The preview server's log
+preview.log
