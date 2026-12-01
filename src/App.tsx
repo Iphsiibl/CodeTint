@@ -3,6 +3,7 @@ import { reasonOf } from './core/errors'
 import { DEFAULT_FORMAT_OPTIONS, type FormatOptions } from './core/format'
 import { FORMAT_LANGUAGE_FOR, LANGUAGE_IDS, type LanguageId } from './core/grammarRegistry'
 import type { AnalysisResult, Diagnostic, OutlineNode } from './core/types'
+import { browserLanguages, initialLocale, readStoredLocale, storeLocale } from './i18n/locale'
 import {
   diagnosticExplanation,
   roleLabel,
@@ -23,6 +24,9 @@ type Status = 'empty' | 'analysing' | 'ready' | 'error'
 /** What the last format did. */
 type FormatState = 'idle' | 'running' | 'changed' | 'unchanged' | 'failed'
 
+/** How the source is shown. Plain text is the fallback that always works. */
+type View = 'tinted' | 'plain'
+
 /** How far above the place an entry names the output stops. */
 const SCROLL_MARGIN = 4
 
@@ -32,7 +36,12 @@ export default function App() {
   const [source, setSource] = useState('')
   const [language, setLanguage] = useState<LanguageId>('typescript')
   const [paletteId, setPaletteId] = useState(PALETTES[0]!.id)
-  const [locale, setLocale] = useState<Locale>('en')
+  // The interface opens in the language the reader's browser asks for, unless
+  // they have already chosen one here before.
+  const [locale, setLocale] = useState<Locale>(() =>
+    initialLocale(readStoredLocale(), browserLanguages()),
+  )
+  const [view, setView] = useState<View>('tinted')
   const [result, setResult] = useState<AnalysisResult | null>(null)
   const [status, setStatus] = useState<Status>('empty')
   const [error, setError] = useState<string | null>(null)
@@ -56,6 +65,19 @@ export default function App() {
   useEffect(() => {
     document.title = t(locale, 'app.title')
   }, [locale])
+
+  // The document's language is interface text too, and it tells a screen
+  // reader which voice to use.
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
+
+  // Choosing a language is a decision worth remembering: a reader who picked
+  // English on a Chinese browser should not have to pick it again tomorrow.
+  const chooseLocale = useCallback((next: Locale) => {
+    setLocale(next)
+    storeLocale(next)
+  }, [])
 
   const run = useCallback((text: string, lang: LanguageId) => {
     if (text.trim() === '') {
@@ -203,7 +225,7 @@ export default function App() {
             {t(locale, 'ui.language')}
             <select
               value={locale}
-              onChange={(event) => setLocale(event.target.value as Locale)}
+              onChange={(event) => chooseLocale(event.target.value as Locale)}
               data-testid="locale-select"
             >
               {LOCALES.map((id) => (
@@ -267,7 +289,7 @@ export default function App() {
         </section>
 
         <section className="panel">
-          <h2>{t(locale, 'output.label')}</h2>
+          <h2>{t(locale, view === 'tinted' ? 'output.label' : 'output.plain')}</h2>
           <div className="status" data-testid="status">
             {status === 'analysing' && t(locale, 'status.analysing')}
             {status === 'error' && t(locale, 'status.error')}
@@ -278,20 +300,54 @@ export default function App() {
           </div>
           {result && (
             <>
+              {/* The tinted view is the product, but it is never the only
+                  way to read the source: plain text is one button away. */}
+              <div className="view-bar" role="group" aria-label={t(locale, 'output.view')}>
+                <button
+                  type="button"
+                  className="view-button"
+                  data-testid="view-tinted"
+                  aria-pressed={view === 'tinted'}
+                  onClick={() => setView('tinted')}
+                >
+                  {t(locale, 'output.tinted')}
+                </button>
+                <button
+                  type="button"
+                  className="view-button"
+                  data-testid="view-plain"
+                  aria-pressed={view === 'plain'}
+                  onClick={() => setView('plain')}
+                >
+                  {t(locale, 'output.plain')}
+                </button>
+              </div>
               <div className="output-body">
                 <OutlinePanel
                   outline={result.outline}
                   locale={locale}
                   onSelect={(node) => scrollToOffset(node.start)}
                 />
-                <CodeView
-                  source={result.text}
-                  segments={result.segments}
-                  anchors={anchors}
-                  palette={palette}
-                  locale={locale}
-                  ref={codeViewRef}
-                />
+                {view === 'tinted' ? (
+                  <CodeView
+                    source={result.text}
+                    segments={result.segments}
+                    anchors={anchors}
+                    palette={palette}
+                    locale={locale}
+                    ref={codeViewRef}
+                  />
+                ) : (
+                  <pre
+                    className="plain-text"
+                    data-testid="plain-text"
+                    tabIndex={0}
+                    aria-label={t(locale, 'output.plainText')}
+                    ref={codeViewRef}
+                  >
+                    {result.text}
+                  </pre>
+                )}
               </div>
               <FindingsPanel
                 findings={findings.shown}
