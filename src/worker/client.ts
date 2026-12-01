@@ -6,10 +6,17 @@
  * over a newer one.
  */
 import type { FormatOptions, FormatResult } from '../core/format'
-import type { FormatLanguageId, LanguageId } from '../core/grammarRegistry'
+import type { FormatLanguageId } from '../core/grammarRegistry'
 import { CORE_WASM_PATH } from '../core/grammarRegistry'
 import type { AnalysisResult } from '../core/types'
-import type { AnalyzeRequest, FormatRequest, WorkerResponse } from './protocol'
+import type { LanguageDetection } from '../core/detectLanguage'
+import type { AnalyzeRequest, FormatRequest, RequestedLanguage, WorkerResponse } from './protocol'
+
+/** The analysis and what detection saw, when the reader asked for detection. */
+export type AnalysisReply = {
+  result: AnalysisResult
+  detection: LanguageDetection | null
+}
 
 type Pending = {
   resolve: (value: unknown) => void
@@ -34,7 +41,9 @@ function ensureWorker(): Worker {
     const entry = pending.get(response.requestId)
     if (!entry) return
     pending.delete(response.requestId)
-    if (response.type === 'result' || response.type === 'format-result') {
+    if (response.type === 'result') {
+      entry.resolve({ result: response.result, detection: response.detection })
+    } else if (response.type === 'format-result') {
       entry.resolve(response.result)
     } else {
       entry.reject(new Error(response.message))
@@ -48,8 +57,11 @@ function ensureWorker(): Worker {
   return created
 }
 
-/** Analyse a Source in the worker. */
-export function analyzeInWorker(source: string, language: LanguageId): Promise<AnalysisResult> {
+/** Analyse a Source in the worker. `'auto'` asks detection to choose. */
+export function analyzeInWorker(
+  source: string,
+  language: RequestedLanguage,
+): Promise<AnalysisReply> {
   const instance = ensureWorker()
   const requestId = nextRequestId++
   const request: AnalyzeRequest = {
@@ -60,9 +72,9 @@ export function analyzeInWorker(source: string, language: LanguageId): Promise<A
     assetBase: assetBase(),
     coreWasmUrl: new URL(CORE_WASM_PATH, assetBase()).href,
   }
-  return new Promise<AnalysisResult>((resolve, reject) => {
+  return new Promise<AnalysisReply>((resolve, reject) => {
     pending.set(requestId, {
-      resolve: (value) => resolve(value as AnalysisResult),
+      resolve: (value) => resolve(value as AnalysisReply),
       reject,
     })
     instance.postMessage(request)
@@ -78,7 +90,7 @@ export function analyzeInWorker(source: string, language: LanguageId): Promise<A
  */
 export function formatInWorker(
   source: string,
-  language: FormatLanguageId,
+  language: FormatLanguageId | null,
   options: FormatOptions,
 ): Promise<FormatResult> {
   const instance = ensureWorker()

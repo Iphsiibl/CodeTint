@@ -126,9 +126,25 @@ plan; each issue is one vertical slice of the product.
   The worker is registered in production builds only, so the dev server keeps
   serving every file fresh.
 
+- [#11](https://github.com/Iphsiibl/CodeTint/issues/11) — input that cannot be
+  analysed degrades instead of failing. Language detection scores the four
+  grammars over the source, with strings and comments masked, and returns a
+  winner, a confidence and the alternatives; below 0.1 the answer is "no
+  language matched". A source with no grammar — a log, a stack trace, a file
+  that is not code — is still tiled by a language-agnostic lexer that paints
+  comments, strings, numbers, words, operators and punctuation, and still
+  reports stats and coverage, while the outline and findings stay honestly
+  empty. Source past 10,000 lines or 1 MB stops formatting on purpose: the
+  analysis still runs, its findings list is capped at 500, and a diagnostic
+  says which budget was crossed. A parse error keeps the partial tree and says
+  so. The language select defaults to "Detect automatically" and
+  can always be overridden; an explicit choice wins and is never silently
+  re-detected. Diagnostics render as text in both locales, and the Format
+  action is disabled with the reason on screen.
+
 Still to come: sharing and
 the palette choice in the share link (#9), the rest of the palette and locale
-work (#10), the degradation policy (#11) and the deployment (#13).
+work (#10) and the deployment (#13).
 
 ## Running it
 

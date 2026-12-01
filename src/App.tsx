@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { LanguageDetection } from './core/detectLanguage'
 import { reasonOf } from './core/errors'
 import { DEFAULT_FORMAT_OPTIONS, type FormatOptions } from './core/format'
-import { FORMAT_LANGUAGE_FOR, LANGUAGE_IDS, type LanguageId } from './core/grammarRegistry'
+import { FORMAT_LANGUAGE_FOR, LANGUAGE_IDS } from './core/grammarRegistry'
 import type { AnalysisResult, Diagnostic, OutlineNode } from './core/types'
 import {
   diagnosticExplanation,
   roleLabel,
   t,
+  tWith,
   LOCALES,
   type Locale,
   type MessageKey,
@@ -17,6 +19,7 @@ import { FindingsPanel, capFindings, type SeverityFilter } from './ui/FindingsPa
 import { FormatOptionsPanel } from './ui/FormatOptionsPanel'
 import { OutlinePanel } from './ui/OutlinePanel'
 import { analyzeInWorker, formatInWorker } from './worker/client'
+import type { RequestedLanguage } from './worker/protocol'
 
 type Status = 'empty' | 'analysing' | 'ready' | 'error'
 
@@ -30,7 +33,10 @@ export default function App() {
   // The page starts empty on purpose: the grammar is pulled by the first
   // paste, not by the page load (evidence report, section D7).
   const [source, setSource] = useState('')
-  const [language, setLanguage] = useState<LanguageId>('typescript')
+  // Detection is the default, and an explicit choice is always kept: the
+  // select says which, and nothing re-detects behind the reader's back.
+  const [language, setLanguage] = useState<RequestedLanguage>('auto')
+  const [detection, setDetection] = useState<LanguageDetection | null>(null)
   const [paletteId, setPaletteId] = useState(PALETTES[0]!.id)
   const [locale, setLocale] = useState<Locale>('en')
   const [result, setResult] = useState<AnalysisResult | null>(null)
@@ -57,25 +63,28 @@ export default function App() {
     document.title = t(locale, 'app.title')
   }, [locale])
 
-  const run = useCallback((text: string, lang: LanguageId) => {
+  const run = useCallback((text: string, lang: RequestedLanguage) => {
     if (text.trim() === '') {
       setResult(null)
+      setDetection(null)
       setStatus('empty')
       return
     }
     const id = ++requestId.current
     setStatus('analysing')
     analyzeInWorker(text, lang).then(
-      (analysis) => {
+      (reply) => {
         // A newer request has already started; its result is the one that counts.
         if (id !== requestId.current) return
-        setResult(analysis)
+        setResult(reply.result)
+        setDetection(reply.detection)
         setError(null)
         setStatus('ready')
       },
       (reason: unknown) => {
         if (id !== requestId.current) return
         setResult(null)
+        setDetection(null)
         setError(reasonOf(reason))
         setStatus('error')
       },
@@ -86,6 +95,15 @@ export default function App() {
     const handle = setTimeout(() => run(source, language), 200)
     return () => clearTimeout(handle)
   }, [run, source, language])
+
+  // Formatting needs a known language and a source inside the budget. The
+  // language is the one the analysis actually used, so a fallback to the
+  // coarse tint disables formatting even when a grammar was chosen. The worker
+  // refuses both too; the interface says why before the click.
+  const chosen = result?.language ?? null
+  const formatLanguage =
+    chosen === null || chosen === 'unknown' ? null : FORMAT_LANGUAGE_FOR[chosen]
+  const oversized = result?.diagnostics.some((one) => one.code === 'input.tooLarge') ?? false
 
   /**
    * Format the source.
@@ -98,11 +116,11 @@ export default function App() {
    * had, so the analysis still runs on it.
    */
   const runFormat = useCallback(() => {
-    if (source.trim() === '') return
+    if (source.trim() === '' || formatLanguage === null || oversized) return
     const id = ++formatRequestId.current
     setFormatState('running')
     setFormatDiagnostics([])
-    formatInWorker(source, FORMAT_LANGUAGE_FOR[language], formatOptions).then(
+    formatInWorker(source, formatLanguage, formatOptions).then(
       (outcome) => {
         if (id !== formatRequestId.current) return
         setFormatDiagnostics(outcome.diagnostics)
@@ -123,7 +141,7 @@ export default function App() {
         setFormatDiagnostics([{ code: 'format.failed', detail: reasonOf(reason) }])
       },
     )
-  }, [source, language, formatOptions])
+  }, [source, formatLanguage, formatOptions, oversized])
 
   const stats = result?.stats
 
@@ -175,9 +193,13 @@ export default function App() {
             {t(locale, 'input.language')}
             <select
               value={language}
-              onChange={(event) => setLanguage(event.target.value as LanguageId)}
+              onChange={(event) => {
+                setLanguage(event.target.value as RequestedLanguage)
+                setDetection(null)
+              }}
               data-testid="language-select"
             >
+              <option value="auto">{t(locale, 'language.auto')}</option>
               {LANGUAGE_IDS.map((id) => (
                 <option key={id} value={id}>
                   {t(locale, `language.${id}` as MessageKey)}
@@ -239,7 +261,12 @@ export default function App() {
               className="format-button"
               data-testid="format-button"
               onClick={runFormat}
-              disabled={formatState === 'running' || source.trim() === ''}
+              disabled={
+                formatState === 'running' ||
+                source.trim() === '' ||
+                formatLanguage === null ||
+                oversized
+              }
             >
               {t(locale, 'format.label')}
             </button>
@@ -247,6 +274,15 @@ export default function App() {
               {formatState === 'running' && t(locale, 'format.running')}
               {formatState === 'changed' && t(locale, 'format.changed')}
               {formatState === 'unchanged' && t(locale, 'format.unchanged')}
+              {formatState === 'idle' &&
+                status === 'ready' &&
+                oversized &&
+                t(locale, 'format.skippedLarge')}
+              {formatState === 'idle' &&
+                status === 'ready' &&
+                !oversized &&
+                formatLanguage === null &&
+                t(locale, 'format.skippedUnknown')}
               {formatState === 'failed' &&
                 formatDiagnostics.map((diagnostic) => (
                   <span className="format-diagnostic" key={diagnostic.code}>
@@ -276,6 +312,29 @@ export default function App() {
             {status === 'ready' && result?.rootHasError && t(locale, 'status.parseError')}
             {error !== null && status === 'error' && <span className="error-detail">{error}</span>}
           </div>
+          {language === 'auto' && detection !== null && (
+            <p className="detection" data-testid="detection">
+              {detection.language === null
+                ? t(locale, 'detection.none')
+                : tWith(locale, 'detection.detected', {
+                    language: t(locale, `language.${detection.language}` as MessageKey),
+                    confidence: Math.round(detection.confidence * 100),
+                  })}
+            </p>
+          )}
+          {result !== null && result.diagnostics.length > 0 && (
+            <ul
+              className="diagnostics"
+              data-testid="diagnostics"
+              aria-label={t(locale, 'diagnostics.label')}
+            >
+              {result.diagnostics.map((diagnostic) => (
+                <li key={`${diagnostic.code}:${diagnostic.detail}`} data-code={diagnostic.code}>
+                  {diagnosticExplanation(locale, diagnostic)}
+                </li>
+              ))}
+            </ul>
+          )}
           {result && (
             <>
               <div className="output-body">
