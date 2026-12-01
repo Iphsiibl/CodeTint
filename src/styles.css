@@ -62,10 +62,30 @@ body {
   padding: 1.5rem 1.25rem 3rem;
 }
 
-.app-header h1 {
+.app-title {
   margin: 0;
-  font-size: 1.6rem;
-  letter-spacing: -0.01em;
+}
+
+.wordmark {
+  display: block;
+  height: 2rem;
+  width: auto;
+}
+
+.wordmark-code {
+  fill: var(--text);
+}
+
+.wordmark-fade {
+  stop-opacity: 0.32;
+}
+
+:root[data-variant='light'] .wordmark-fade {
+  stop-opacity: 0.55;
+}
+
+:root[data-variant='high-contrast'] .wordmark-fade {
+  stop-opacity: 0.5;
 }
 
 .tagline {

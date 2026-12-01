@@ -21,6 +21,7 @@ import { CodeView } from './ui/CodeView'
 import { FindingsPanel, capFindings, type SeverityFilter } from './ui/FindingsPanel'
 import { FormatOptionsPanel } from './ui/FormatOptionsPanel'
 import { OutlinePanel } from './ui/OutlinePanel'
+import { Wordmark } from './ui/Wordmark'
 import { analyzeInWorker, formatInWorker } from './worker/client'
 import type { AnalysisPhase, AnalysisTimings, RequestedLanguage } from './worker/protocol'
 
@@ -336,7 +337,9 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>{t(locale, 'app.title')}</h1>
+        <h1 className="app-title">
+          <Wordmark />
+        </h1>
         <p className="tagline">{t(locale, 'app.tagline')}</p>
         <div className="controls">
           <label>

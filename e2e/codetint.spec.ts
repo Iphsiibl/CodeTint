@@ -897,3 +897,36 @@ test.describe('the interface language', () => {
     await expect(page.locator('.tagline')).toHaveText('Paste code, see it coloured by what it is.')
   })
 })
+
+test.describe('the brand mark', () => {
+  test('draws the wordmark in the header and links the icons', async ({ page }) => {
+    await openApp(page)
+
+    const heading = page.getByRole('heading', { level: 1, name: 'CodeTint' })
+    await expect(heading).toBeVisible()
+    const mark = heading.locator('svg')
+    await expect(mark).toHaveAttribute('aria-label', 'CodeTint')
+    // The mark is outlined, not live text: eight paths, no <text>.
+    await expect(mark.locator('path')).toHaveCount(8)
+    await expect(mark.locator('text')).toHaveCount(0)
+
+    // The fade follows the palette rather than being baked into the file.
+    const fade = mark.locator('.wordmark-fade')
+    const stopOpacity = () => fade.evaluate((node) => getComputedStyle(node).stopOpacity)
+    expect(await stopOpacity()).toBe('0.32')
+    await page.getByTestId('palette-select').selectOption('light')
+    expect(await stopOpacity()).toBe('0.55')
+
+    // Every icon the head points at is part of the deployed site.
+    for (const href of [
+      await page.locator('link[rel="icon"][type="image/svg+xml"]').getAttribute('href'),
+      await page.locator('link[rel="icon"][href$=".ico"]').getAttribute('href'),
+      await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),
+      await page.locator('link[rel="manifest"]').getAttribute('href'),
+    ]) {
+      expect(href).not.toBeNull()
+      const response = await page.request.get(new URL(href as string, page.url()).href)
+      expect(response.status(), href as string).toBe(200)
+    }
+  })
+})
