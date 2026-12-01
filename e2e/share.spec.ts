@@ -91,7 +91,10 @@ test.describe('sharing by link', () => {
     // Bytes that compression cannot shrink: the encoded fragment must cross
     // the cap, so the only honest answer is to refuse.
     await paste(page, incompressible(60_000))
-    await expect(page.getByTestId('status')).toContainText('Ready')
+    // Garbage that no grammar reads still settles: it parses badly, so the
+    // status is the partial-tint message rather than "Ready". The size of the
+    // link is what this test is about, not whether the text made sense.
+    await expect(page.getByTestId('status')).toContainText(/Ready|did not parse cleanly/)
 
     await page.getByTestId('share-button').click()
 
