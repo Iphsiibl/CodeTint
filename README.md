@@ -142,9 +142,23 @@ plan; each issue is one vertical slice of the product.
   re-detected. Diagnostics render as text in both locales, and the Format
   action is disabled with the reason on screen.
 
-Still to come: sharing and
-the palette choice in the share link (#9), the rest of the palette and locale
-work (#10) and the deployment (#13).
+- [#9](https://github.com/Iphsiibl/CodeTint/issues/9) — the code leaves the page
+  in two ways. Copy puts the analysed source on the clipboard and says whether
+  it landed; where the clipboard API is missing or refused (it exists only in a
+  secure context), a hidden selection copies instead, and a total failure is
+  reported with the browser's own reason. Share link writes the source, the
+  selected palette and the language into the URL fragment as base64url,
+  deflated with the platform's own `CompressionStream` and marked `u` when
+  compression is unavailable. Nothing is sent to a server: a browser does not
+  put a fragment on the wire. Opening the link restores all three, then takes
+  the payload out of the address bar. A snippet whose fragment would exceed
+  32,768 characters is refused with the size it reached and the limit, and a
+  payload that cannot be read is a notice, not a blank page. Measured: an
+  80-character sample becomes a 183-character link, and a 4.4 KB file becomes
+  559 characters.
+
+Still to come: the rest of the palette and locale work (#10) and the deployment
+(#13).
 
 ## Running it
 
