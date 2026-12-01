@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { ASSETS, contentTypeFor } from './config/assets'
 import { serviceWorkerSource } from './config/serviceWorker'
+import { SITE_BASE } from './config/site'
 
 /**
  * This build's version, from the bytes of every runtime asset.
@@ -29,10 +30,12 @@ function codetintAssets(version: string): Plugin {
   return {
     name: 'codetint-assets',
     configureServer(server) {
-      server.middlewares.use('/codetint/', (req, res, next) => {
-        // The mount path is stripped before the handler runs, so what is left
-        // is the asset's own path: `/wasm/typescript.wasm`, say. The map is
-        // keyed by the whole path the site serves the asset at.
+      // The dev server mounts the app at the deployed base too, so the browser
+      // asks for the same URLs locally that it will ask for on Pages. The
+      // mount path is stripped before the handler runs, so what is left is the
+      // asset's own path: `/wasm/typescript.wasm`, say. The map is keyed by
+      // the whole path the site serves the asset at.
+      server.middlewares.use(`${SITE_BASE}codetint/`, (req, res, next) => {
         const own = decodeURIComponent((req.url ?? '').split('?')[0] ?? '').replace(/^\//, '')
         const requested = `codetint/${own}`
         const file = ASSETS[requested]
@@ -83,9 +86,12 @@ function codetintAssets(version: string): Plugin {
 const version = assetVersion()
 
 export default defineConfig({
-  // A relative base keeps the built site working from any sub-path, which is
-  // what GitHub Pages project sites need.
-  base: './',
+  // GitHub Pages serves this repository's site from /CodeTint/, so every URL
+  // the build writes is absolute under that base — the scripts, the
+  // stylesheets and the service worker's scope. The dev server uses the same
+  // base, so the browser asks for the same addresses locally as it does on
+  // Pages. See `config/site.ts`.
+  base: SITE_BASE,
   define: {
     __CODETINT_VERSION__: JSON.stringify(version),
   },

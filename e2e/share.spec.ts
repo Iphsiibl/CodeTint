@@ -103,7 +103,7 @@ test.describe('sharing by link', () => {
   })
 
   test('reports a link it cannot read instead of failing to open', async ({ page }) => {
-    await page.goto('/#s=u!!!not-base64url')
+    await page.goto('./#s=u!!!not-base64url')
 
     await expect(page.getByTestId('share-notice')).toContainText('could not be read')
     await expect(page.getByTestId('source-input')).toHaveValue('')
