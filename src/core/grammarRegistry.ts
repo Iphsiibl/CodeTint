@@ -51,6 +51,17 @@ export type GrammarSpec = {
 }
 
 /**
+ * The community query files the ECMA languages share.
+ *
+ * Both TypeScript and JavaScript build their tint stack on the ECMA
+ * highlights, and their locals stack on the ECMA locals. The two lists live
+ * here so that an edit to the shared base cannot leave one language behind.
+ */
+const ECMA_HIGHLIGHTS = ['codetint/queries/nvim/ecma__highlights.scm']
+
+const ECMA_LOCALS = ['codetint/queries/nvim/ecma__locals.scm']
+
+/**
  * The community query files TypeScript and TSX share.
  *
  * TSX is TypeScript with JSX, so its tint stack is these files with the JSX
@@ -58,25 +69,68 @@ export type GrammarSpec = {
  * means an edit to the TypeScript stack cannot leave the TSX one behind.
  */
 const ECMA_TYPESCRIPT_HIGHLIGHTS = [
-  'codetint/queries/nvim/ecma__highlights.scm',
+  ...ECMA_HIGHLIGHTS,
   'codetint/queries/nvim/typescript__highlights.scm',
 ]
 
-const ECMA_TYPESCRIPT_LOCALS = [
-  'codetint/queries/nvim/ecma__locals.scm',
-  'codetint/queries/nvim/typescript__locals.scm',
-]
+const ECMA_TYPESCRIPT_LOCALS = [...ECMA_LOCALS, 'codetint/queries/nvim/typescript__locals.scm']
+
+/**
+ * The JSX tag captures, allowed on no node at all.
+ *
+ * The community JSX rules call every tag a `tag` or a `tag.builtin`, and those
+ * are markup roles. In a source file a lower-case tag names an intrinsic
+ * element, not a keyword, so the captures are suppressed and the tag falls back
+ * to the community `@variable` capture. The capitalised ones — the ones that
+ * name a component — are repainted as class references by `jsx.scm`, which both
+ * the TSX and the JavaScript stack load.
+ */
+const JSX_TAG_RESTRICTIONS = { tag: [], 'tag.builtin': [] } as const
 
 /**
  * Restrict the community captures that misfire on real TypeScript.
  *
- * The ECMA set's capitalised-identifier heuristic is a JavaScript-only
- * approximation; TypeScript has a real `type_identifier`, so the capture is
- * kept for that node and the real `predefined_type`.
+ * The ECMA set's capitalised-identifier heuristic is an approximation that
+ * reads the SPELLING of a name. TypeScript has a real `type_identifier` to
+ * carry the signal instead, so the capture is kept for that node and for the
+ * real `predefined_type`.
  */
 const TYPESCRIPT_RESTRICTIONS = {
   type: ['type_identifier', 'predefined_type'],
   'type.builtin': ['predefined_type'],
+} as const
+
+/**
+ * Restrict the community captures that misfire on real JavaScript.
+ *
+ * The ECMA set's capitalised-identifier heuristic
+ * (`((identifier) @type (#lua-match? @type "^[A-Z]"))`) is the one capture
+ * that reads the SPELLING of a name rather than the tree around it. In
+ * TypeScript it is restricted away, because TypeScript has a real
+ * `type_identifier` node to carry the signal instead. JavaScript has no type
+ * syntax at all, so restricting the capture to node types that do not exist
+ * there leaves the signal to the rules that DO read the tree: a `new`
+ * expression is a constructor, and a class heritage is a class reference.
+ *
+ * `type.builtin` is restricted for the same reason TypeScript restricts it:
+ * it would paint every builtin global (`Object`, `Array`, `Promise`, ...)
+ * as a type wherever it is written, and the TypeScript compiler API calls
+ * those plain values.
+ *
+ * `local.definition.var` is restricted to `identifier` because the
+ * JavaScript community locals set also uses it for a member an assignment
+ * writes to (`this.foo = 1`). That is a member access, and the compiler API
+ * calls it a property; TypeScript paints the same construct the same way.
+ *
+ * `tag` and `tag.builtin` are restricted for the same reason TSX restricts
+ * them: the JSX rules call every tag a `tag` or a `tag.builtin`, and those are
+ * markup roles.
+ */
+const JAVASCRIPT_RESTRICTIONS = {
+  type: [],
+  'type.builtin': [],
+  'local.definition.var': ['identifier'],
+  ...JSX_TAG_RESTRICTIONS,
 } as const
 
 export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
@@ -105,7 +159,7 @@ export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
       'codetint/queries/nvim/jsx__highlights.scm',
       ...ECMA_TYPESCRIPT_LOCALS,
       'codetint/queries/authored/typescript.scm',
-      'codetint/queries/authored/tsx.scm',
+      'codetint/queries/authored/jsx.scm',
     ],
     // TSX shares TypeScript's declarations: a component is a function or a
     // class, and the outline captures those the same way.
@@ -113,13 +167,35 @@ export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
     findingQueries: ['codetint/queries/authored/typescript-findings.scm'],
     restrictions: {
       ...TYPESCRIPT_RESTRICTIONS,
-      // The JSX rules call every tag a `tag` or a `tag.builtin`, and those are
-      // markup roles: in TSX a lower-case tag names an intrinsic element, not
-      // a keyword, so the captures are allowed on no node at all. The
-      // capitalised ones are repainted as class references by `tsx.scm`.
-      tag: [],
-      'tag.builtin': [],
+      ...JSX_TAG_RESTRICTIONS,
     },
+  },
+  javascript: {
+    id: 'javascript',
+    label: 'JavaScript',
+    wasm: 'codetint/wasm/javascript.wasm',
+    // JavaScript has its own community set: the ECMA queries the TypeScript
+    // one shares, plus the JavaScript-specific ones.
+    //
+    // The JSX queries are in it, because a `.js` file can hold JSX: the
+    // JavaScript grammar has the JSX nodes, the community JavaScript query set
+    // says `; inherits: ecma,jsx`, and the TypeScript compiler reads a `.js`
+    // file with JSX enabled. Without them a JSX element in a `.js` file is
+    // left with gaps where its delimiters and its text are.
+    tintQueries: [
+      ...ECMA_HIGHLIGHTS,
+      'codetint/queries/nvim/javascript__highlights.scm',
+      'codetint/queries/nvim/jsx__highlights.scm',
+      ...ECMA_LOCALS,
+      'codetint/queries/nvim/javascript__locals.scm',
+      'codetint/queries/authored/javascript.scm',
+      // JSX is a syntax, not a language: the role rules are the same ones the
+      // TSX stack loads, so both name the same file rather than keeping a copy.
+      'codetint/queries/authored/jsx.scm',
+    ],
+    outlineQueries: ['codetint/queries/authored/javascript-outline.scm'],
+    findingQueries: ['codetint/queries/authored/javascript-findings.scm'],
+    restrictions: JAVASCRIPT_RESTRICTIONS,
   },
 }
 
@@ -158,4 +234,5 @@ export const FORMAT_SPECS: Record<FormatLanguageId, FormatSpec> = {
 export const FORMAT_LANGUAGE_FOR: Record<LanguageId, FormatLanguageId> = {
   typescript: 'typescript',
   tsx: 'tsx',
+  javascript: 'javascript',
 }

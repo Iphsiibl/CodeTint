@@ -1,0 +1,212 @@
+[
+  {
+    "text": "readFileSync",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the imported binding at its import site"
+  },
+  {
+    "text": "readFileSync",
+    "occurrence": 1,
+    "role": "call",
+    "why": "the same name at its call site"
+  },
+  {
+    "text": "join",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the imported binding at its import site"
+  },
+  {
+    "text": "join",
+    "occurrence": 1,
+    "role": "call",
+    "why": "the imported binding at its call site"
+  },
+  {
+    "text": "node:fs",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the module an import statement imports from"
+  },
+  {
+    "text": "node:path",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the module an import statement imports from"
+  },
+  {
+    "text": "DEFAULT_LIMIT",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "a constant binding is a variable"
+  },
+  {
+    "text": "DEFAULT_LIMIT",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "the default value of a parameter"
+  },
+  {
+    "text": "DEFAULT_LIMIT",
+    "occurrence": 3,
+    "role": "export",
+    "why": "the name an export clause passes on"
+  },
+  {
+    "text": "format",
+    "occurrence": 1,
+    "role": "definition",
+    "why": "the name of the exported function"
+  },
+  {
+    "text": "format",
+    "occurrence": 2,
+    "role": "call",
+    "why": "the same name at its call site"
+  },
+  {
+    "text": "load",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of the exported function"
+  },
+  {
+    "text": "text",
+    "occurrence": 0,
+    "role": "parameter",
+    "why": "a function parameter"
+  },
+  {
+    "text": "text",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "a local binding"
+  },
+  {
+    "text": "text",
+    "occurrence": 3,
+    "role": "variable",
+    "why": "a local binding in another function"
+  },
+  {
+    "text": "limit",
+    "occurrence": 0,
+    "role": "parameter",
+    "why": "a function parameter"
+  },
+  {
+    "text": "limit",
+    "occurrence": 3,
+    "role": "parameter",
+    "why": "a parameter with a default value"
+  },
+  {
+    "text": "count",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "a local binding"
+  },
+  {
+    "text": "length",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a member an object is read through"
+  },
+  {
+    "text": "RangeError",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "a constructor names a class"
+  },
+  {
+    "text": "trim",
+    "occurrence": 0,
+    "role": "call",
+    "why": "the method at its call site"
+  },
+  {
+    "text": "utf8",
+    "occurrence": 0,
+    "role": "string",
+    "why": "a string literal"
+  },
+  {
+    "text": "Cache",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of the exported class"
+  },
+  {
+    "text": "#entries",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "a class field introduces a named entity"
+  },
+  {
+    "text": "#entries",
+    "occurrence": 1,
+    "role": "property",
+    "why": "a private member an object is read through"
+  },
+  {
+    "text": "Map",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "a constructor names a class"
+  },
+  {
+    "text": "enabled",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "a class field introduces a named entity"
+  },
+  {
+    "text": "true",
+    "occurrence": 0,
+    "role": "boolean",
+    "why": "a boolean literal"
+  },
+  {
+    "text": "get",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of a method"
+  },
+  {
+    "text": "get",
+    "occurrence": 1,
+    "role": "call",
+    "why": "the same name at its call site"
+  },
+  {
+    "text": "key",
+    "occurrence": 0,
+    "role": "parameter",
+    "why": "a function parameter"
+  },
+  {
+    "text": "has",
+    "occurrence": 0,
+    "role": "call",
+    "why": "the method at its call site"
+  },
+  {
+    "text": "set",
+    "occurrence": 0,
+    "role": "call",
+    "why": "the method at its call site"
+  },
+  {
+    "text": "null",
+    "occurrence": 0,
+    "role": "null",
+    "why": "the null literal"
+  },
+  {
+    "text": "this",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "the receiver of a member access"
+  }
+]

@@ -13,6 +13,7 @@ import { analyze } from '../src/core/analyze'
 import type { OutlineNode } from '../src/core/types'
 import { OUTLINE_MODULE } from './fixtures/typescript-outline'
 import { getGrammar } from './helpers/grammar'
+import { findOutline } from './helpers/source'
 
 type ExpectedNode = {
   kind: string
@@ -37,15 +38,6 @@ function shape(nodes: readonly OutlineNode[]): ExpectedNode[] {
   }))
 }
 
-function find(nodes: readonly OutlineNode[], name: string): OutlineNode | undefined {
-  for (const node of nodes) {
-    if (node.name === name) return node
-    const found = find(node.children, name)
-    if (found) return found
-  }
-  return undefined
-}
-
 describe('the outline', () => {
   it('lists what the file defines, where, and how much of it there is', () => {
     const result = analyze(OUTLINE_MODULE, 'typescript', getGrammar())
@@ -55,7 +47,7 @@ describe('the outline', () => {
   it('nests entries by real containment', () => {
     const result = analyze(OUTLINE_MODULE, 'typescript', getGrammar())
 
-    const fileReader = find(result.outline, 'FileReader')
+    const fileReader = findOutline(result.outline, 'FileReader')
     expect(fileReader?.children.map((child) => child.name)).toEqual([
       'limit',
       'constructor',
@@ -67,7 +59,7 @@ describe('the outline', () => {
     expect(read?.children.map((child) => child.name)).toEqual(['inner'])
 
     // A function inside a function is inside it.
-    const helper = find(result.outline, 'helper')
+    const helper = findOutline(result.outline, 'helper')
     expect(helper?.children.map((child) => child.name)).toEqual(['nested'])
   })
 
@@ -103,7 +95,7 @@ describe('the outline', () => {
     const result = analyze(OUTLINE_MODULE, 'typescript', getGrammar())
     const lines = OUTLINE_MODULE.split('\n')
 
-    const summarize = find(result.outline, 'summarize')
+    const summarize = findOutline(result.outline, 'summarize')
     expect(summarize?.line).toBe(33)
     expect(lines[summarize!.line - 1]).toContain('summarize')
     expect(summarize?.lineCount).toBe(4)
@@ -115,11 +107,11 @@ describe('the outline', () => {
     const source = 'function first() {\n  return 1\n}\n\nfunction last() {\n  return 2\n}\n'
     const result = analyze(source, 'typescript', getGrammar())
 
-    const first = find(result.outline, 'first')
+    const first = findOutline(result.outline, 'first')
     expect(first?.line).toBe(1)
     expect(first?.lineCount).toBe(3)
 
-    const last = find(result.outline, 'last')
+    const last = findOutline(result.outline, 'last')
     expect(last?.line).toBe(5)
     expect(last?.lineCount).toBe(3)
   })

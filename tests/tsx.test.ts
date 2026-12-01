@@ -11,8 +11,9 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { analyze } from '../src/core/analyze'
-import type { OutlineNode, Segment, SemanticRole } from '../src/core/types'
+import type { OutlineNode, SemanticRole } from '../src/core/types'
 import { getGrammar } from './helpers/grammar'
+import { findOutline, occurrenceAt, roleAt } from './helpers/source'
 
 const SOURCE = readFileSync(join(__dirname, 'fixtures', 'tsx-module.tsx'), 'utf8')
 
@@ -90,15 +91,15 @@ describe('the outline of a TSX file', () => {
   it('lists the components, the type alias and the import', () => {
     const result = analyze(SOURCE, 'tsx', getGrammar('tsx'))
 
-    expect(find(result.outline, 'react')?.kind).toBe('import')
-    expect(find(result.outline, 'Props')?.kind).toBe('type')
-    expect(find(result.outline, 'Counter')?.kind).toBe('function')
-    expect(find(result.outline, 'Heading')?.kind).toBe('function')
+    expect(findOutline(result.outline, 'react')?.kind).toBe('import')
+    expect(findOutline(result.outline, 'Props')?.kind).toBe('type')
+    expect(findOutline(result.outline, 'Counter')?.kind).toBe('function')
+    expect(findOutline(result.outline, 'Heading')?.kind).toBe('function')
   })
 
   it('nests the members of a type alias inside it', () => {
     const result = analyze(SOURCE, 'tsx', getGrammar('tsx'))
-    const props = find(result.outline, 'Props')
+    const props = findOutline(result.outline, 'Props')
     expect(props?.children.map((child) => child.name)).toEqual(['label'])
     expect(props?.children[0]?.kind).toBe('property')
   })
@@ -132,43 +133,3 @@ describe('the findings of a TSX file', () => {
     ])
   })
 })
-
-/** The role of the nth whole-word occurrence of `text`. */
-function roleAt(
-  segments: readonly Segment[],
-  source: string,
-  text: string,
-  occurrence: number,
-): SemanticRole | undefined {
-  const start = occurrenceAt(source, text, occurrence)
-  return segments.find((one) => one.start <= start && start + text.length <= one.end)?.role
-}
-
-/**
- * The offset of the nth whole-word occurrence of `text`.
- *
- * A word boundary is a letter, a digit, `_` or `$` on either side; `-` is part
- * of a JSX attribute name, so it counts as one too.
- */
-function occurrenceAt(source: string, text: string, occurrence: number): number {
-  const pattern = new RegExp(`(?<![\\w$-])${escapeRegExp(text)}(?![\\w$-])`, 'g')
-  let seen = -1
-  for (const match of source.matchAll(pattern)) {
-    seen += 1
-    if (seen === occurrence) return match.index
-  }
-  throw new Error(`the source has no occurrence ${occurrence} of ${text}`)
-}
-
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-}
-
-function find(nodes: readonly OutlineNode[], name: string): OutlineNode | undefined {
-  for (const node of nodes) {
-    if (node.name === name) return node
-    const found = find(node.children, name)
-    if (found) return found
-  }
-  return undefined
-}

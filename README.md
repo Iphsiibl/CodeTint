@@ -57,18 +57,17 @@ plan; each issue is one vertical slice of the product.
 - [#5](https://github.com/Iphsiibl/CodeTint/issues/5) — the pasted code can be
   formatted with Prettier, on demand. The formatter is ready for the four
   languages of v1 — TypeScript, TSX, JavaScript and JSON — and the interface
-  offers the two that have a grammar today; JavaScript and JSON arrive with
-  their own tickets. It is Prettier's own
-  standalone build with the plugins it needs — estree, typescript and babel —
-  carried as the four files of the v1 bundle, 1.53 MB, and fetched the first
-  time a format is asked for, so the page still ships no formatter payload. A
-  part that fails to load is named in a diagnostic rather than swallowed. The
-  formatted text goes back into the source and the analysis runs again
-  against it, so every offset points at the text on screen. Code that is
-  already formatted is reported as needing no change, a file that does not
+  offers the three that have a grammar today; JSON arrives with its own ticket.
+  It is Prettier's own standalone build with the plugins it needs — estree,
+  typescript and babel — carried as the four files of the v1 bundle, 1.53 MB,
+  and fetched the first time a format is asked for, so the page still ships no
+  formatter payload. A part that fails to load is named in a diagnostic rather
+  than swallowed. The formatted text goes back into the source and the analysis
+  runs again against it, so every offset points at the text on screen. Code that
+  is already formatted is reported as needing no change, a file that does not
   parse produces a diagnostic instead of an exception, and the style —
-  semicolons, quotes, indent width, line width, trailing commas, tabs,
-  bracket spacing and arrow parentheses — is the reader's to choose.
+  semicolons, quotes, indent width, line width, trailing commas, tabs, bracket
+  spacing and arrow parentheses — is the reader's to choose.
 
 - [#6](https://github.com/Iphsiibl/CodeTint/issues/6) — TSX and JSX are
   analysed with the TSX grammar: there is no separate JSX grammar. A
@@ -80,7 +79,26 @@ plan; each issue is one vertical slice of the product.
   on **99.57 %** of the tokens over 40 real TSX files, with no hard
   disagreement.
 
-Still to come: the other two languages (#7–#8), sharing and
+- [#7](https://github.com/Iphsiibl/CodeTint/issues/7) — JavaScript is a language
+  of its own, with the JavaScript grammar, the JavaScript community query set
+  and CodeTint's own authored rules for it: the TypeScript rules name node
+  types the JavaScript grammar does not have, so they cannot be shared. A `.js`
+  file that holds JSX is coloured as markup by the same rules TSX uses, because
+  the JavaScript grammar parses JSX and the compiler API reads a `.js` file with
+  JSX enabled. The outline, the findings and the formatter work on a JavaScript
+  file exactly as they do on a TypeScript one. The role mapping agrees with the
+  TypeScript compiler API on **99.28 %** of the tokens over 54 real JavaScript
+  files — 31 791 tokens. Two of those tokens are a name the analyser leaves
+  uncoloured rather than mis-coloured: the `meta` of `import.meta`, which the
+  grammar makes a keyword and the compiler an identifier, exactly as in
+  TypeScript. What disagrees is one construct: the community set reads
+  `session.request = function () {}` as a definition where the compiler reads a
+  property, and the TypeScript stack reads it the same way.
+  The captures that misfire are restricted away, each for a measured reason —
+  the capitalised-identifier type heuristic, the builtin-type capture, the
+  member an assignment writes to, and the two JSX tag captures.
+
+Still to come: JSON (#8), sharing and
 the palette choice in the share link (#9), the rest of the palette and locale
 work (#10), the degradation policy (#11), offline (#12) and the deployment
 (#13).
@@ -123,6 +141,7 @@ typechecks and tests, and GitHub Actions runs them on every push.
 | `tests/`              | The unit tests                                       |
 | `e2e/`                | The browser tests                                    |
 | `docs/specs/`         | The spec and its evidence report                     |
+| `docs/plans/`         | The plan each ticket was implemented against         |
 | `docs/agents/`        | How this repo's agent skills are configured          |
 | `prototypes/`         | The measurements the spec is based on                |
 | `GLOSSARY.md`         | The domain vocabulary                                |

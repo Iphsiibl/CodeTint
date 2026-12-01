@@ -27,6 +27,20 @@ export type OracleToken = {
   label: OracleLabel
 }
 
+/**
+ * The file name and script kind each language is read with.
+ *
+ * The compiler reads the script kind from the file name, so the name is not
+ * decoration: it decides how the source is parsed. The two travel together,
+ * because a name without its kind, or a kind without its name, would parse
+ * the source as the wrong language.
+ */
+const SCRIPT: Record<LanguageId, { file: string; kind: ts.ScriptKind }> = {
+  typescript: { file: 'oracle.ts', kind: ts.ScriptKind.TS },
+  tsx: { file: 'oracle.tsx', kind: ts.ScriptKind.TSX },
+  javascript: { file: 'oracle.js', kind: ts.ScriptKind.JS },
+}
+
 function isDefinitionName(parent: ts.Node, id: ts.Identifier): boolean {
   switch (parent.kind) {
     case ts.SyntaxKind.FunctionDeclaration:
@@ -244,15 +258,18 @@ function classifyPrivateIdentifier(id: ts.PrivateIdentifier): OracleLabel {
  * Every identifier in the source, with the role the compiler API gives it.
  *
  * The language decides how the source is parsed: TSX must be parsed as TSX, or
- * the JSX in it is a syntax error. The file name carries the extension the
- * compiler reads the script kind from.
+ * the JSX in it is a syntax error. JavaScript must be parsed as JavaScript, or
+ * the compiler reads a `.ts` file's syntax (`as`, type annotations) as an
+ * expression. The file name carries the extension the compiler reads the
+ * script kind from.
  */
 export function oracleTokens(source: string, language: LanguageId = 'typescript'): OracleToken[] {
   const file = ts.createSourceFile(
-    language === 'tsx' ? 'oracle.tsx' : 'oracle.ts',
+    SCRIPT[language].file,
     source,
     ts.ScriptTarget.Latest,
     true,
+    SCRIPT[language].kind,
   )
   const tokens: OracleToken[] = []
 

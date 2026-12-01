@@ -12,7 +12,7 @@ const AUTHORED_DIR = join(__dirname, '..', 'src', 'core', 'queries', 'authored')
  * The outline and finding files use their own capture vocabulary, and are
  * checked by the tests that read the outline and the findings.
  */
-const AUTHORED_QUERIES = ['typescript.scm', 'tsx.scm']
+const AUTHORED_QUERIES = ['typescript.scm', 'jsx.scm', 'javascript.scm']
 
 describe.each(AUTHORED_QUERIES)('the authored query file %s', (file) => {
   const path = join(AUTHORED_DIR, file)

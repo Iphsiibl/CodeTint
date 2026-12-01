@@ -412,6 +412,60 @@ test.describe('TSX', () => {
   })
 })
 
+const JS_SNIPPET = `import { readFileSync } from 'node:fs'
+
+export class Cache {
+  #entries = new Map()
+
+  get(key) {
+    return this.#entries.get(key)
+  }
+}
+
+export function read(path) {
+  return readFileSync(path, 'utf8')
+}
+`
+
+const MESSY_JS = 'export const   answer=42\nfunction  twice(n){return n*2}\n'
+const FORMATTED_JS = 'export const answer = 42;\nfunction twice(n) {\n  return n * 2;\n}\n'
+
+test.describe('JavaScript', () => {
+  test('colours a JavaScript file by role', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('javascript')
+    await page.getByTestId('source-input').fill(JS_SNIPPET)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    // The import, the definition and the call are three different roles, so
+    // the reader can tell them apart.
+    const imported = page.locator('.segment[data-role="import"]', { hasText: 'readFileSync' })
+    await expect(imported.first()).toBeVisible()
+
+    const definition = page.locator('.segment[data-role="definition"]', { hasText: 'read' }).first()
+    await expect(definition).toBeVisible()
+
+    const call = page.locator('.segment[data-role="call"]', { hasText: 'readFileSync' }).first()
+    await expect(call).toBeVisible()
+
+    // The outline, the findings and the formatter all work on a JavaScript
+    // file too.
+    await expect(outlineEntry(page, 'Cache')).toBeVisible()
+    await expect(outlineEntry(page, 'read')).toBeVisible()
+  })
+
+  test('formats a pasted JavaScript file', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('javascript')
+    await page.getByTestId('source-input').fill(MESSY_JS)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await page.getByTestId('format-button').click()
+    await expect(page.getByTestId('format-status')).toContainText('Formatted')
+    await expect(page.getByTestId('source-input')).toHaveValue(FORMATTED_JS)
+  })
+})
+
 test.describe('accessibility', () => {
   test('has no violations', async ({ page }) => {
     await openApp(page)

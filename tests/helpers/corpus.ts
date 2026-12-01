@@ -1,9 +1,10 @@
 /**
  * Finding real source files to measure against.
  *
- * The corpus is the TypeScript compiler's own source and a React codebase,
- * checked into the prototypes. It is not part of the repository (it is large),
- * so every check that uses it skips when it is absent.
+ * The corpus is the TypeScript compiler's own source, a React codebase and
+ * two Node projects, checked into the prototypes. It is not part of the
+ * repository (it is large), so every check that uses it skips when it is
+ * absent.
  */
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -24,7 +25,7 @@ export const MAX_BYTES = 60_000
 /** Which files to take. */
 type FileChoice = {
   /** The extension the file must end with. */
-  extension?: '.ts' | '.tsx'
+  extension?: '.ts' | '.tsx' | '.js'
   /** How many files to take, when there is a limit. */
   limit?: number
   /** The bounds a file's size must be within, when there are any. */
@@ -81,6 +82,20 @@ export const TSX_CORPUS_ROOT = resolve('prototypes/corpus/tsx/query-main/package
 /** A representative sample of real TSX files. */
 export function findTsxFiles(root: string, limit: number): string[] {
   return walk(root, { extension: '.tsx', limit, bytes: { min: MIN_BYTES, max: MAX_BYTES } })
+}
+
+/**
+ * The root of the JavaScript corpus: real Node projects, in the prototypes.
+ *
+ * They are named after the project rather than the language, for the same
+ * reason the TSX corpus is: what matters is that they are real JavaScript
+ * with real modules, classes and mixins in them.
+ */
+export const JS_CORPUS_ROOT = resolve('prototypes/corpus/js')
+
+/** A representative sample of real JavaScript files. */
+export function findJavaScriptFiles(root: string, limit: number): string[] {
+  return walk(root, { extension: '.js', limit, bytes: { min: MIN_BYTES, max: MAX_BYTES } })
 }
 
 /**

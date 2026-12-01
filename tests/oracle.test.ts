@@ -4,7 +4,9 @@ import { getGrammar } from './helpers/grammar'
 import {
   CORPUS_ROOT,
   FILE_LIMIT,
+  JS_CORPUS_ROOT,
   TSX_CORPUS_ROOT,
+  findJavaScriptFiles,
   findTsxFiles,
   findTypeScriptFiles,
 } from './helpers/corpus'
@@ -14,6 +16,7 @@ import { oracleTokens } from './helpers/oracle'
 
 const tsFiles = findTypeScriptFiles(CORPUS_ROOT, FILE_LIMIT)
 const tsxFiles = findTsxFiles(TSX_CORPUS_ROOT, FILE_LIMIT)
+const jsFiles = findJavaScriptFiles(JS_CORPUS_ROOT, FILE_LIMIT)
 
 describe.skipIf(tsFiles.length === 0)(
   'the role mapping against the TypeScript compiler API',
@@ -34,6 +37,19 @@ describe.skipIf(tsxFiles.length === 0)('the role mapping against the compiler AP
     expectMeasurement('tsx', measure(tsxFiles, 'tsx'))
   }, 180_000)
 })
+
+describe.skipIf(jsFiles.length === 0)(
+  'the role mapping against the compiler API on JavaScript',
+  () => {
+    it('agrees with the compiler API on at least 98 % of the tokens', () => {
+      // The JavaScript stack is its own: the community queries it uses are the
+      // ECMA ones plus the JavaScript ones, and the authored rules are the
+      // JavaScript ones. They have to say the same thing as the compiler API
+      // reads the same JavaScript.
+      expectMeasurement('javascript', measure(jsFiles, 'javascript'))
+    }, 180_000)
+  },
+)
 
 describe('the role mapping on a hand-written fixture', () => {
   it('gives the expected role to each token', () => {

@@ -36,6 +36,17 @@ the role model against the TypeScript compiler API:
 | `query.tar.gz` | `TanStack/query` (main) | `corpus/tsx/query-main/` |
 | `vue.tar.gz` | `vuejs/core` (main) | `corpus/vue/` |
 | `svelte.tar.gz` | `sveltejs/svelte` (main) | `corpus/svelte/` |
+| `express.tar.gz` | `expressjs/express` (main) | `corpus/js/express/` |
+| `axios.tar.gz` | `axios/axios` (main) | `corpus/js/axios/` |
+
+The JavaScript corpora are real Node projects, so the JavaScript rules are
+measured against CommonJS modules with mixins and prototypes in them, not
+against toy files.
+
+The archives are the repositories' own GitHub tarballs
+(`https://github.com/<owner>/<repo>/archive/refs/heads/main.tar.gz`, and the
+release tag for the pinned TypeScript version); they are not committed, because
+they are large and freely re-downloadable.
 
 Extract each archive so that `corpus/ts/TypeScript-5.9.2/src/compiler/checker.ts`
 exists — several scripts assume that exact path.
@@ -64,12 +75,18 @@ node d8-v1-scope.mjs           # payload of the shipped scope + minimal Prettier
 | `d3-offsets.mjs` | are tree-sitter offsets bytes or UTF-16 units? | `out/d3-offsets.md` |
 | `d4-d7-costs.mjs` | what does formatting cost, and does it work in a browser? | `out/d4-d7-costs.md` |
 | `d5-oracle.mjs` | does the role model agree with the TypeScript compiler API? | `out/d5-oracle.json` |
+| `d5p7-js-oracle.mjs` | does the JavaScript stack agree with the compiler API on real `.js` files? | `out/d5p7-js-oracle.json` |
 | `d6-thresholds.mjs` | what should the smell thresholds be? | `out/d6-thresholds.md` |
 | `d8-v1-scope.mjs` | what does the shipped scope actually cost? | `out/d8-v1-scope.json` |
 
 The `d*-probe*.mjs` and `d5p*.mjs` and `dbg-*.mjs` scripts are one-off diagnostics
 that narrowed down a cause. They are kept because the evidence report's reasoning
-depends on them, but they are not part of the reproduction path.
+depends on them, but they are not part of the reproduction path. The JavaScript
+ones that are kept each back a decision that is written down in the query files:
+`dbg-js-stack.mjs` shows which TypeScript rules fail to compile against the
+JavaScript grammar (hence separate authored files), `dbg-js-jsx.mjs` shows the
+JSX queries compile against it (hence they are in the JavaScript stack), and
+`dbg-ts-comparison.mjs` shows where the two stacks agree on the same construct.
 
 ## Layout
 

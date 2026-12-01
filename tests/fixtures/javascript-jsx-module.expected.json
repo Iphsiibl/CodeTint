@@ -1,0 +1,152 @@
+[
+  {
+    "text": "render",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the imported binding at its import site"
+  },
+  {
+    "text": "./render.js",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the module an import statement imports from"
+  },
+  {
+    "text": "Card",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of an exported function"
+  },
+  {
+    "text": "title",
+    "occurrence": 0,
+    "role": "parameter",
+    "why": "a destructured parameter of a function"
+  },
+  {
+    "text": "count",
+    "occurrence": 0,
+    "role": "parameter",
+    "why": "a destructured parameter of a function"
+  },
+  {
+    "text": "article",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "an intrinsic element: a name in the file, not a component"
+  },
+  {
+    "text": "className",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the name of an attribute of an element"
+  },
+  {
+    "text": "h2",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "an intrinsic element: a name in the file, not a component"
+  },
+  {
+    "text": "title",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "the value read out of the props of an element"
+  },
+  {
+    "text": "h2",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "the same intrinsic element in its closing tag"
+  },
+  {
+    "text": "article",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "the same intrinsic element in its closing tag"
+  },
+  {
+    "text": "Badge",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "a capitalised tag names a component, which is a class reference"
+  },
+  {
+    "text": "count",
+    "occurrence": 1,
+    "role": "property",
+    "why": "the name of an attribute of a component"
+  },
+  {
+    "text": "count",
+    "occurrence": 2,
+    "role": "variable",
+    "why": "the value the attribute carries"
+  },
+  {
+    "text": "Panel",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of an exported function"
+  },
+  {
+    "text": "size",
+    "occurrence": 0,
+    "role": "parameter",
+    "why": "a parameter of a function"
+  },
+  {
+    "text": "Context",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "the object a component written with a dot is read from"
+  },
+  {
+    "text": "Provider",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "the component the member expression names"
+  },
+  {
+    "text": "value",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the name of an attribute of a component"
+  },
+  {
+    "text": "size",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "the value the attribute carries"
+  },
+  {
+    "text": "label",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "a constant binding"
+  },
+  {
+    "text": "span",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "an intrinsic element: a name in the file, not a component"
+  },
+  {
+    "text": "className",
+    "occurrence": 1,
+    "role": "property",
+    "why": "the name of an attribute of an element"
+  },
+  {
+    "text": "new",
+    "occurrence": 0,
+    "role": "unknown",
+    "why": "the text of an element: the community JSX rules leave it uncoloured on purpose"
+  },
+  {
+    "text": "span",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "the same intrinsic element in its closing tag"
+  }
+]

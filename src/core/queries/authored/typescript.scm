@@ -46,12 +46,11 @@
   (identifier) @import)
 
 ; ---------------------------------------------------------------- exports
+; The name an export passes on is an export. An `export_specifier` only ever
+; occurs inside an `export_clause`, so the clause is the anchor.
 (export_clause
   (export_specifier
     name: (identifier) @export))
-
-(export_specifier
-  name: (identifier) @export)
 
 (namespace_export
   (identifier) @export)

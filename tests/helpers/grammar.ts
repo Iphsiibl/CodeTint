@@ -26,7 +26,11 @@ export async function ensureGrammar(id: LanguageId = 'typescript'): Promise<void
 
 beforeAll(async () => {
   server = await startAssetServer()
-  await Promise.all([ensureGrammar('typescript'), ensureGrammar('tsx')])
+  await Promise.all([
+    ensureGrammar('typescript'),
+    ensureGrammar('tsx'),
+    ensureGrammar('javascript'),
+  ])
 })
 
 afterAll(async () => {

@@ -1,0 +1,118 @@
+{
+  "question": "D5 p7: does the JavaScript role mapping agree with the TypeScript compiler API?",
+  "variant": "heuristic-off-and-this",
+  "restrictions": {
+    "tag": [],
+    "tag.builtin": [],
+    "type": [],
+    "type.builtin": [],
+    "local.definition.var": [
+      "identifier"
+    ]
+  },
+  "queryFiles": [
+    "queries/nvim/ecma__highlights.scm",
+    "queries/nvim/javascript__highlights.scm",
+    "queries/nvim/jsx__highlights.scm",
+    "queries/nvim/ecma__locals.scm",
+    "queries/nvim/javascript__locals.scm",
+    "../src/core/queries/authored/javascript.scm",
+    "../src/core/queries/authored/jsx.scm"
+  ],
+  "measuredRoots": [
+    "corpus/js"
+  ],
+  "byteWindow": {
+    "min": 4000,
+    "max": 60000
+  },
+  "files": [
+    "corpus/js/axios/bin/contributors.js",
+    "corpus/js/axios/examples/server.js",
+    "corpus/js/axios/lib/adapters/fetch.js",
+    "corpus/js/axios/lib/adapters/http.js",
+    "corpus/js/axios/lib/adapters/xhr.js",
+    "corpus/js/axios/lib/core/Axios.js",
+    "corpus/js/axios/lib/core/AxiosHeaders.js",
+    "corpus/js/axios/lib/defaults/index.js",
+    "corpus/js/axios/lib/helpers/toFormData.js",
+    "corpus/js/axios/lib/utils.js",
+    "corpus/js/axios/test/helpers/server.js",
+    "corpus/js/axios/test/manual/promise.js",
+    "corpus/js/axios/test/module/test.js",
+    "corpus/js/axios/test/specs/core/mergeConfig.spec.js",
+    "corpus/js/axios/test/specs/defaults.spec.js",
+    "corpus/js/axios/test/specs/headers.spec.js",
+    "corpus/js/axios/test/specs/interceptors.spec.js",
+    "corpus/js/axios/test/specs/options.spec.js",
+    "corpus/js/axios/test/specs/requests.spec.js",
+    "corpus/js/axios/test/specs/transform.spec.js",
+    "corpus/js/axios/test/specs/xsrf.spec.js",
+    "corpus/js/axios/test/unit/adapters/fetch.js",
+    "corpus/js/axios/test/unit/core/AxiosHeaders.js",
+    "corpus/js/express/lib/application.js",
+    "corpus/js/express/lib/request.js",
+    "corpus/js/express/lib/response.js",
+    "corpus/js/express/lib/utils.js",
+    "corpus/js/express/test/Route.js",
+    "corpus/js/express/test/Router.js",
+    "corpus/js/express/test/app.param.js",
+    "corpus/js/express/test/app.render.js",
+    "corpus/js/express/test/app.route.js",
+    "corpus/js/express/test/app.router.js",
+    "corpus/js/express/test/app.use.js",
+    "corpus/js/express/test/config.js",
+    "corpus/js/express/test/express.json.js",
+    "corpus/js/express/test/express.raw.js",
+    "corpus/js/express/test/express.static.js",
+    "corpus/js/express/test/express.text.js",
+    "corpus/js/express/test/express.urlencoded.js",
+    "corpus/js/express/test/req.hostname.js",
+    "corpus/js/express/test/req.is.js",
+    "corpus/js/express/test/req.subdomains.js",
+    "corpus/js/express/test/res.cookie.js",
+    "corpus/js/express/test/res.download.js",
+    "corpus/js/express/test/res.format.js",
+    "corpus/js/express/test/res.json.js",
+    "corpus/js/express/test/res.jsonp.js",
+    "corpus/js/express/test/res.location.js",
+    "corpus/js/express/test/res.redirect.js",
+    "corpus/js/express/test/res.render.js",
+    "corpus/js/express/test/res.send.js",
+    "corpus/js/express/test/res.sendFile.js",
+    "corpus/js/express/test/res.status.js"
+  ],
+  "matched": 31791,
+  "agree": 31563,
+  "strictPct": 99.28,
+  "altAgree": 158,
+  "hard": 70,
+  "hardPct": 0.22,
+  "unmatched": 2,
+  "offsetMismatch": 0,
+  "boundary": 0,
+  "confusion": {
+    "variable|variable": 12798,
+    "call|call": 11217,
+    "parameter|parameter": 3430,
+    "property|property": 3309,
+    "type-reference|type-reference": 360,
+    "definition|definition": 326,
+    "property|definition": 126,
+    "import|import": 119,
+    "variable|property": 102,
+    "export|export": 4
+  },
+  "hardPatterns": {
+    "property->definition|property-access|property_identifier": {
+      "count": 70,
+      "examples": [
+        "http.js: ...   let streamsCount = 0;\n\n      session.[request] = function () {\n        const stream = ...",
+        "http.js: ...`;\n    }\n  }\n\n  options.beforeRedirects.[proxy] = function beforeRedirect(redirectOptio...",
+        "xhr.js: ...tate to emulate onloadend\n      request.[onreadystatechange] = function handleLoad() {\n        if (!...",
+        "xhr.js: ...d to a manual cancellation)\n    request.[onabort] = function handleAbort() {\n      if (!r...",
+        "xhr.js: ...ndle low level network errors\n  request.[onerror] = function handleError(event) {\n       ..."
+      ]
+    }
+  }
+}
