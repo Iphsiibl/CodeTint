@@ -55,6 +55,8 @@ export function nestedOutlineEntry(parent: Locator, name: string): Locator {
  * Open the page and wait for the editor to be ready.
  */
 export async function openApp(page: Page): Promise<void> {
-  await page.goto('/')
+  // Relative to the configured base: the suite drives the site at the same
+  // sub-path GitHub Pages serves it from.
+  await page.goto('./')
   await expect(page.getByTestId('source-input')).toBeVisible()
 }

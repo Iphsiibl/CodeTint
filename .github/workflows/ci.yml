@@ -1,7 +1,9 @@
-# The checks the repo can run, in the order that fails fastest.
+# The checks the repo can run, in the order that fails fastest, and — on the
+# default branch — the deployment of the build they pass.
 #
-# Every step here is a script in package.json, so the same command runs
-# locally before a commit (the husky pre-commit hook) and here on every push.
+# Most of the checks are scripts in package.json, so the same command runs
+# locally (the husky pre-commit hook formats, typechecks and tests) and here on
+# every push. The build and the browser suite need more than a commit does.
 name: CI
 
 on:
@@ -9,6 +11,17 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # So a deployment can be retried without an empty commit.
+  workflow_dispatch:
+
+# A newer push to the same branch makes the older run pointless. The deploy
+# job has its own group: a deployment already in flight is never cancelled.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   check:
@@ -27,8 +40,51 @@ jobs:
       # exactly what is wrong.
       - run: npm run format:check
       - run: npm run typecheck
+
+      # The build is a check of its own, and it leaves `dist/` for the tests
+      # that inspect the artefact (tests/deploy.test.ts).
+      - run: npm run build
       - run: npm run test
 
       # The browser suite needs the built site, so it builds it itself.
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+
+  deploy:
+    # A pull request runs the checks but never publishes; only a push to the
+    # default branch (or a manual dispatch) deploys.
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The artefact is Vite's output, built with the base path of the Pages
+      # project site (config/site.ts).
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

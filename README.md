@@ -153,13 +153,25 @@ plan; each issue is one vertical slice of the product.
   80-character sample becomes a 183-character link, and a 4.4 KB file becomes
   559 characters.
 
-Still to come: the degradation policy (#11) and the deployment (#13).
+- [#13](https://github.com/Iphsiibl/CodeTint/issues/13) — the site is built for
+  the address it is served from. Every push to `main` that passes the checks
+  deploys the build to GitHub Pages at
+  [https://iphsiibl.github.io/CodeTint/](https://iphsiibl.github.io/CodeTint/)
+  with the official Pages actions, and a pull request runs the same checks
+  without publishing. The base is the repository name, so every grammar wasm,
+  query file, Prettier part, the binding's own wasm, the JS and CSS bundles and
+  the service worker's precache list resolve from `/CodeTint/`. The browser
+  suite drives the built site at that sub-path locally, and a unit test inspects
+  the built `dist/` and the workflow's YAML. The live-site check needs the first
+  push to `main`; see [Deployment](#deployment).
+
+Still to come: the degradation policy (#11).
 
 ## Running it
 
 ```sh
 npm install
-npm run dev        # the app on http://localhost:5173
+npm run dev        # the app on http://localhost:5173/CodeTint/
 npm test           # the unit tests
 npm run e2e        # the browser tests (needs `npm run e2e:install` once)
 npm run e2e:fresh  # the browser tests, after freeing the port from a stale server
@@ -167,8 +179,29 @@ npm run typecheck  # the types
 npm run format     # prettier
 ```
 
+The dev and preview servers both mount the app at `/CodeTint/`, the path Pages
+serves, so a link that works locally is the link that works live.
+
 The same checks run automatically: a pre-commit hook formats the staged files,
 typechecks and tests, and GitHub Actions runs them on every push.
+
+## Deployment
+
+The site is published at https://iphsiibl.github.io/CodeTint/ by
+`.github/workflows/ci.yml`. A push to `main` runs the checks and, when they
+pass, uploads Vite's `dist/` with `actions/upload-pages-artifact` and publishes
+it with `actions/deploy-pages`; `workflow_dispatch` re-runs the deployment, and
+a pull request runs the checks only. The build uses `base: '/CodeTint/'`
+(`config/site.ts`), and the service worker's scope is that same path.
+
+One-time setup in the repository: **Settings → Pages → Build and deployment →
+Source** must be **GitHub Actions**.
+
+The live check — opening the URL, one paste-to-analysis cycle and every asset
+resolving — can only be made after the integration branch is pushed to `main`
+and the workflow runs. This ticket does not push or deploy; what it proves
+locally is the built artefact and the same cycle over the same sub-path. See
+[the plan](docs/plans/0013-deploy.md).
 
 ## What v1 does
 
@@ -186,23 +219,23 @@ typechecks and tests, and GitHub Actions runs them on every push.
 
 ## Repository layout
 
-| Path                  | What it is                                           |
-| --------------------- | ---------------------------------------------------- |
-| `src/core/`           | The analysis: no DOM, no colours, no interface       |
-| `src/ui/`             | The page                                             |
-| `src/worker/`         | The analysis and the formatting, off the main thread |
-| `src/palette/`        | The role-to-colour mapping, as data                  |
-| `src/i18n/`           | Every string the interface shows                     |
-| `config/`             | The asset map, shared by the build and the tests     |
-| `tests/`              | The unit tests                                       |
-| `e2e/`                | The browser tests                                    |
-| `docs/specs/`         | The spec and its evidence report                     |
-| `docs/plans/`         | The plan each ticket was implemented against         |
-| `docs/agents/`        | How this repo's agent skills are configured          |
-| `prototypes/`         | The measurements the spec is based on                |
-| `GLOSSARY.md`         | The domain vocabulary                                |
-| `AGENTS.md`           | Where the agent skills find their configuration      |
-| `CODING_STANDARDS.md` | The rules a review enforces                          |
+| Path                  | What it is                                                          |
+| --------------------- | ------------------------------------------------------------------- |
+| `src/core/`           | The analysis: no DOM, no colours, no interface                      |
+| `src/ui/`             | The page                                                            |
+| `src/worker/`         | The analysis and the formatting, off the main thread                |
+| `src/palette/`        | The role-to-colour mapping, as data                                 |
+| `src/i18n/`           | Every string the interface shows                                    |
+| `config/`             | The asset map and the deployed base path, shared by build and tests |
+| `tests/`              | The unit tests                                                      |
+| `e2e/`                | The browser tests                                                   |
+| `docs/specs/`         | The spec and its evidence report                                    |
+| `docs/plans/`         | The plan each ticket was implemented against                        |
+| `docs/agents/`        | How this repo's agent skills are configured                         |
+| `prototypes/`         | The measurements the spec is based on                               |
+| `GLOSSARY.md`         | The domain vocabulary                                               |
+| `AGENTS.md`           | Where the agent skills find their configuration                     |
+| `CODING_STANDARDS.md` | The rules a review enforces                                         |
 
 ## Licence
 
