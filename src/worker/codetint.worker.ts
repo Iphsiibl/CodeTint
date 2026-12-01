@@ -7,24 +7,24 @@
  * freeze the page, so both happen here.
  *
  * The worker owns the runtime assets: it fetches the wasm and the query files
- * the first time a language is analysed, and the four files of the Prettier
- * bundle the first time the source is formatted, and keeps them for later
+ * the first time a language is analysed, and the parts of the formatter's
+ * bundle the first time the language is formatted, and keeps them for later
  * requests.
  */
 import { analyze } from '../core/analyze'
 import { evaluateBudget } from '../core/budget'
 import { reasonOf } from '../core/errors'
-import { formatSource, type FormatBundle, type FormatResult } from '../core/format'
+import { formatSource, type FormatterBundle, type FormatResult } from '../core/format'
 import {
   createLoader,
-  loadPrettierBundle,
+  loadFormatterBundle,
   type AssetReader,
   type LoadedGrammar,
   type Loader,
 } from '../core/loader'
 import type { AnalysisLanguage, Diagnostic } from '../core/types'
 import { detectLanguage } from '../languages/detect'
-import type { LanguageDetection } from '../languages/language'
+import type { LanguageDetection, LanguageId } from '../languages/language'
 import { browserCacheStorage, createCachedAssetReader, createCachedImporter } from './assetCache'
 import type {
   AnalysisPhase,
@@ -56,7 +56,7 @@ const readAsset: AssetReader | undefined = import.meta.env.PROD
   : undefined
 
 /** The formatter's importer, cache-first when there is a cache reader. */
-const importPrettier = readAsset === undefined ? undefined : createCachedImporter(readAsset)
+const importBundle = readAsset === undefined ? undefined : createCachedImporter(readAsset)
 
 /** The grammar loader for this worker's lifetime. */
 let loader: Loader | null = null
@@ -70,23 +70,25 @@ function getLoader(assetBase: string, coreWasmUrl: string): Loader {
   return loader
 }
 
-/** The Prettier bundle, once it has been fetched whole. */
-let bundle: FormatBundle | null = null
+/** The formatter's bundle for each language, once it has been fetched whole. */
+const bundles = new Map<LanguageId, FormatterBundle>()
 
 /**
- * The bundle, fetched if it is not here yet.
+ * The bundle for a language, fetched if it is not here yet.
  *
  * An incomplete bundle is not kept: a part that failed to arrive may arrive
  * on the next try, and a failure that sticks for the whole session would turn
  * one bad request into a formatter that never works again.
  */
-async function getBundle(assetBase: string): Promise<FormatBundle> {
-  if (bundle !== null) return bundle
-  const loaded = await loadPrettierBundle(
+async function getBundle(assetBase: string, language: LanguageId): Promise<FormatterBundle> {
+  const existing = bundles.get(language)
+  if (existing !== undefined) return existing
+  const loaded = await loadFormatterBundle(
     assetBase,
-    importPrettier === undefined ? {} : { importer: importPrettier },
+    language,
+    importBundle === undefined ? {} : { importer: importBundle },
   )
-  if (loaded.format !== null && loaded.missing.length === 0) bundle = loaded
+  if (loaded.formatter !== null && loaded.missing.length === 0) bundles.set(language, loaded)
   return loaded
 }
 
@@ -148,7 +150,7 @@ async function handleFormat(request: FormatRequest): Promise<FormatResponse> {
     request.source,
     request.language,
     request.options,
-    await getBundle(request.assetBase),
+    await getBundle(request.assetBase, request.language),
   )
   return { type: 'format-result', requestId: request.requestId, result }
 }

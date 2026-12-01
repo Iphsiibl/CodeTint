@@ -7,23 +7,19 @@
  * analysis run again: the offsets always refer to the text on screen (spec,
  * "The core seam").
  *
- * `formatSource(source, language, options, bundle)` takes the text, the
- * language it is written in, the style to apply and the Prettier bundle, and
- * returns the formatted text, whether the formatting changed anything, and
- * what went wrong.
+ * The seam talks to a Formatter and never names one. A Format is applied by
+ * whichever Formatter the Language names, and a Language may name none at
+ * all (ADR 0004). The formatter is an input, not something the seam looks
+ * up: `loadFormatterBundle` fetches it and hands it over, exactly as
+ * `loadGrammar` hands the grammar to `analyze`.
  *
- * It never throws. A file that does not parse, or a bundle that is missing a
- * part, produces a diagnostic, and the text that was given comes back
- * unchanged so that the analysis can still run on it (spec, "A formatting
- * failure is a diagnostic, not an exception").
- *
- * The bundle is an input, not something the seam looks up: `loadPrettierBundle`
- * fetches it and hands it over, exactly as `loadGrammar` hands the grammar to
- * `analyze`.
+ * It never throws. A file that does not parse, a bundle that is missing a
+ * part, or a Language that names no formatter, produces a diagnostic, and the
+ * text that was given comes back unchanged so that the analysis can still
+ * run on it (spec, "A formatting failure is a diagnostic, not an exception").
  */
 import { FORMAT_SPECS } from '../languages/registry'
-import type { FormatLanguageId } from '../languages/registry'
-import type { PrettierPartId } from '../languages/prettier'
+import type { LanguageId } from '../languages/language'
 import { reasonOf } from './errors'
 import type { Diagnostic } from './types'
 
@@ -36,9 +32,9 @@ export type ArrowParens = 'always' | 'avoid'
 /**
  * The style the formatter applies.
  *
- * Every option here is Prettier's own, and every one of them changes the
- * result. The defaults are Prettier's defaults, so a file that is already
- * formatted in the usual way is reported as needing no change.
+ * Every option here is the formatter's own, and every one of them changes
+ * the result. The defaults are the formatter's defaults, so a file that is
+ * already formatted in the usual way is reported as needing no change.
  */
 export type FormatOptions = {
   /** Whether statements end with a semicolon. */
@@ -71,46 +67,54 @@ export const DEFAULT_FORMAT_OPTIONS: FormatOptions = {
 }
 
 /**
- * The options the formatter is called with.
+ * The tool that applies a Format.
  *
- * The seam's own options, plus the two things Prettier needs and the reader
- * never sees: the file name the parser is inferred from, and the plugins that
- * carry the parsers and the printers.
+ * The seam calls this and never names one: which formatter a Language gets
+ * is the Language's business, and the seam only knows that some formatter
+ * applies the Format.
  */
-export type PrettierFormatOptions = FormatOptions & {
-  filepath: string
-  plugins: unknown[]
+export type Formatter = {
+  /**
+   * Apply the Format to the Source.
+   *
+   * The options carry the style the reader asked for, and the name of the
+   * file the Source is in: a formatter that infers its parser from the name
+   * needs it, and the seam is the one that knows the Language.
+   */
+  format(source: string, options: FormatterOptions): Promise<string>
 }
 
 /**
- * The part of the bundle that formats.
+ * The options a formatter is called with.
  *
- * This is Prettier's standalone build, described by what the seam needs of
- * it, so that the core does not depend on Prettier's own types.
+ * The seam's own options, plus the name of the file the Source is in. The
+ * name carries no path and no folder: `source.tsx` is a TSX file wherever it
+ * sits.
  */
-export type PrettierStandalone = {
-  format(source: string, options: PrettierFormatOptions): Promise<string>
+export type FormatterOptions = FormatOptions & {
+  /** The name of the file the Source is in, without a path. */
+  fileName: string
 }
 
-/** A part of the bundle that did not load, and why it did not. */
-export type MissingPrettierPart = {
-  part: PrettierPartId
+/** A part of a formatter's bundle that did not load, and why it did not. */
+export type MissingFormatterPart = {
+  /** The part's name, as the bundle calls it. */
+  part: string
+  /** Why it did not load. */
   reason: string
 }
 
 /**
- * The Prettier bundle the formatter needs.
+ * The formatter a Language's bundle produced.
  *
- * A bundle that is missing a part is not used: the formatter reports which
- * part is missing rather than formatting the file with half a formatter.
+ * A bundle that is missing a part is not used: the seam reports which part
+ * is missing rather than formatting the file with half a formatter.
  */
-export type FormatBundle = {
-  /** The standalone formatter, when it loaded. */
-  format: PrettierStandalone | null
-  /** The plugins that loaded. */
-  plugins: unknown[]
+export type FormatterBundle = {
+  /** The formatter, when the Language names one and its parts loaded. */
+  formatter: Formatter | null
   /** The parts that did not load, and why. */
-  missing: MissingPrettierPart[]
+  missing: MissingFormatterPart[]
 }
 
 /**
@@ -131,24 +135,36 @@ export type FormatResult = {
 /**
  * Format a Source.
  *
- * The bundle is an input: load it with `loadPrettierBundle` and hand it over.
- * The seam is total: it returns a result for every input, and it throws for
- * none.
+ * The bundle is an input: load it with `loadFormatterBundle` and hand it
+ * over. The seam is total: it returns a result for every input, and it
+ * throws for none.
  */
 export async function formatSource(
   source: string,
-  language: FormatLanguageId,
+  language: LanguageId,
   options: FormatOptions,
-  bundle: FormatBundle,
+  bundle: FormatterBundle,
 ): Promise<FormatResult> {
-  if (bundle.format === null || bundle.missing.length > 0) {
+  const spec = FORMAT_SPECS[language]
+  if (spec === undefined) {
+    // The Language names no formatter. That is a state, not an error: the
+    // text comes back untouched and the reader is told why (spec: "a
+    // language with no formatter is a first-class state, not an error").
+    return {
+      text: source,
+      changed: false,
+      diagnostics: [{ code: 'format.noFormatter', detail: `no formatter for ${language}` }],
+    }
+  }
+
+  if (bundle.formatter === null || bundle.missing.length > 0) {
     // The bundle is one thing: half of it is not a formatter, and using what
     // did load would format the file differently from the whole bundle. A
     // part that is missing is named, and the text comes back untouched (spec:
     // "with any one of them missing it reports the failure explicitly rather
     // than failing silently").
     const missing = bundle.missing.map((entry) => `${entry.part}: ${entry.reason}`)
-    if (bundle.format === null) missing.push('standalone: the formatter did not load')
+    if (bundle.formatter === null) missing.push('the formatter did not load')
     return {
       text: source,
       changed: false,
@@ -157,11 +173,7 @@ export async function formatSource(
   }
 
   try {
-    const text = await bundle.format.format(source, {
-      ...options,
-      filepath: FORMAT_SPECS[language].filepath,
-      plugins: bundle.plugins,
-    })
+    const text = await bundle.formatter.format(source, { ...options, fileName: spec.fileName })
     return { text, changed: text !== source, diagnostics: [] }
   } catch (error) {
     // The formatter could not format the text, usually because it does not

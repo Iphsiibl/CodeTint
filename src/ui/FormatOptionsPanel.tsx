@@ -10,10 +10,10 @@ export type FormatOptionsPanelProps = {
 /**
  * The style options the formatter applies.
  *
- * Every option here is one of Prettier's own, and every one of them changes
- * the result, so the panel shows them all: semicolons, the quote style, the
- * width of an indent, the width of a line, trailing commas, tabs against
- * spaces, the space inside brackets and the brackets around an arrow
+ * Every option here is one of the formatter's own, and every one of them
+ * changes the result, so the panel shows them all: semicolons, the quote
+ * style, the width of an indent, the width of a line, trailing commas, tabs
+ * against spaces, the space inside brackets and the brackets around an arrow
  * function's argument.
  */
 export function FormatOptionsPanel({ options, onChange, locale }: FormatOptionsPanelProps) {

@@ -3,7 +3,8 @@
  *
  * The loader is deliberately asynchronous and cached. `analyze()` is
  * synchronous; the caller loads the grammar first. The formatter is
- * asynchronous in the same way, and the bundle it needs is loaded once.
+ * asynchronous in the same way, and the bundle it needs is loaded once per
+ * language.
  *
  * The wasm is fetched by the loader and handed to the binding as a
  * `Uint8Array`. That skips the binding's own network fetch and its MIME-type
@@ -11,12 +12,12 @@
  * grammar load (evidence report, section D7).
  */
 import { Language, Parser, Query } from 'web-tree-sitter'
-import { GRAMMARS } from '../languages/registry'
+import { GRAMMARS, formatterFor } from '../languages/registry'
+import { FORMATTER_LOADERS } from '../languages/formatters'
+import type { ModuleImporter } from '../languages/formatters'
 import type { LanguageId } from '../languages/language'
-import { PRETTIER_ASSETS, PRETTIER_PART_IDS } from '../languages/prettier'
-import type { FormatBundle, MissingPrettierPart, PrettierStandalone } from './format'
-import { reasonOf } from './errors'
 import { auditPredicates, rewriteQuery, type PredicateAudit } from './queryRewrite'
+import type { FormatterBundle } from './format'
 
 type ParserInitOptions = Parameters<typeof Parser.init>[0]
 
@@ -198,22 +199,13 @@ export function createLoader(options: LoadOptions): Loader {
 }
 
 /**
- * The browser bundle of Prettier.
+ * The bundle a language's formatter is made of.
  *
- * Prettier's standalone build cannot format anything on its own: it needs the
- * plugins that carry the parsers and the printers, and it says so when one is
- * missing ("Couldn't resolve parser "typescript". Plugins must be explicitly
- * added to the standalone bundle."). The bundle is therefore four files, and
- * they are fetched on demand and kept, exactly like the grammars: the first
- * page load carries no formatter payload (evidence report, section D4).
+ * The bundle is fetched per language, so a language pulls only the parts it
+ * formats with: reading a stylesheet does not drag in the TypeScript printer.
+ * A language that names no formatter at all pulls nothing.
  */
-export type PrettierImporter = (url: string) => Promise<unknown>
-
-async function importModule(url: string): Promise<unknown> {
-  return await import(/* @vite-ignore */ url)
-}
-
-export type PrettierBundleOptions = {
+export type FormatterBundleOptions = {
   /**
    * How a part's URL becomes a module.
    *
@@ -221,51 +213,33 @@ export type PrettierBundleOptions = {
    * imports it from a blob, so the formatter works offline. The default
    * imports the URL directly, which is what a Node test wants.
    */
-  importer?: PrettierImporter
+  importer?: ModuleImporter
+}
+
+/** Import a module from a URL. */
+async function importModule(url: string): Promise<unknown> {
+  return await import(/* @vite-ignore */ url)
 }
 
 /**
- * Load the browser bundle of Prettier.
+ * Load the bundle of the formatter a language names.
  *
- * Every part is loaded on its own, and a part that fails is recorded rather
- * than thrown: a bundle that is missing one part is not a formatter, and the
- * reader is told which part is missing instead of being given a file that was
- * formatted by half of Prettier.
+ * The language decides which formatter it gets, and the formatter decides
+ * what its bundle is made of: this loader only fetches what it is told to.
+ * A language that names no formatter has no bundle, and nothing is fetched
+ * for it at all.
  */
-export async function loadPrettierBundle(
+export async function loadFormatterBundle(
   assetBase: string,
-  options: PrettierBundleOptions = {},
-): Promise<FormatBundle> {
-  const importer = options.importer ?? importModule
-  const missing: MissingPrettierPart[] = []
-  const plugins: unknown[] = []
-  let format: PrettierStandalone | null = null
-
-  for (const part of PRETTIER_PART_IDS) {
-    const url = new URL(PRETTIER_ASSETS[part], assetBase).href
-    try {
-      const module = (await importer(url)) as { default?: unknown; format?: unknown }
-      if (part === 'standalone') {
-        const candidate = (module.default ?? module) as { format?: unknown }
-        if (typeof candidate.format !== 'function') {
-          throw new Error('the standalone bundle does not export a formatter')
-        }
-        format = { format: candidate.format as PrettierStandalone['format'] }
-      } else {
-        // Each plugin is the default export of its own file: the parsers, the
-        // printers and the language list the parser is inferred from. A module
-        // that carries neither is not a plugin, and would leave Prettier with
-        // half of what it needs.
-        const plugin = (module.default ?? module) as { parsers?: unknown; printers?: unknown }
-        if (!plugin.parsers && !plugin.printers) {
-          throw new Error('the module carries no parsers and no printers')
-        }
-        plugins.push(plugin)
-      }
-    } catch (error) {
-      missing.push({ part, reason: reasonOf(error) })
-    }
+  language: LanguageId,
+  options: FormatterBundleOptions = {},
+): Promise<FormatterBundle> {
+  const formatter = formatterFor(language)
+  if (formatter === null) {
+    // A language that names no formatter pulls nothing: there is nothing to
+    // fetch and nothing to format with.
+    return { formatter: null, missing: [] }
   }
-
-  return { format, plugins, missing }
+  const importer = options.importer ?? importModule
+  return await FORMATTER_LOADERS[formatter](assetBase, language, importer)
 }

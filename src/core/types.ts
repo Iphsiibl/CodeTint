@@ -235,6 +235,7 @@ export type Finding = {
  */
 export const DIAGNOSTIC_CODES = [
   'format.failed',
+  'format.noFormatter',
   'format.partMissing',
   'input.tooLarge',
   'language.unknown',

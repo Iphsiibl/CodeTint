@@ -7,8 +7,7 @@
  */
 import type { FormatOptions, FormatResult } from '../core/format'
 import type { AnalysisResult } from '../core/types'
-import type { LanguageDetection } from '../languages/language'
-import type { FormatLanguageId } from '../languages/registry'
+import type { LanguageDetection, LanguageId } from '../languages/language'
 import { CORE_WASM_PATH } from '../languages/registry'
 import type { AnalysisPhase, AnalysisTimings } from './protocol'
 import type { AnalyzeRequest, FormatRequest, RequestedLanguage, WorkerResponse } from './protocol'
@@ -103,7 +102,7 @@ export function analyzeInWorker(
  */
 export function formatInWorker(
   source: string,
-  language: FormatLanguageId | null,
+  language: LanguageId | null,
   options: FormatOptions,
 ): Promise<FormatResult> {
   const instance = ensureWorker()

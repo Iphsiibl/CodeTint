@@ -13,7 +13,7 @@ import {
   type MessageKey,
 } from './i18n/messages'
 import type { LanguageDetection } from './languages/language'
-import { FORMAT_LANGUAGE_FOR, LANGUAGE_IDS } from './languages/registry'
+import { formatterFor, LANGUAGE_IDS } from './languages/registry'
 import { getPalette, PALETTES, type PaletteId } from './palette/palettes'
 import { copyText } from './share/clipboard'
 import { decodeShareFragment, encodeShareLink } from './share/link'
@@ -198,12 +198,26 @@ export default function App() {
 
   // Formatting needs a known language and a source inside the budget. The
   // language is the one the analysis actually used, so a fallback to the
-  // coarse tint disables formatting even when a grammar was chosen. The worker
-  // refuses both too; the interface says why before the click.
+  // coarse tint disables formatting even when a grammar was chosen. A
+  // language that names no formatter disables it too, and says so: the
+  // worker refuses both; the interface says why before the click.
   const chosen = result?.language ?? null
-  const formatLanguage =
-    chosen === null || chosen === 'unknown' ? null : FORMAT_LANGUAGE_FOR[chosen]
+  const formatLanguage = chosen === null || chosen === 'unknown' ? null : chosen
+  const formatter = formatLanguage === null ? null : formatterFor(formatLanguage)
   const oversized = result?.budget.over ?? false
+
+  /**
+   * Why the Format control is disabled, when it is.
+   *
+   * The reason is on screen rather than in a tooltip, the way the degradation
+   * policy already reports why it degraded.
+   */
+  const formatReason =
+    formatLanguage === null
+      ? ('format.skippedUnknown' as const)
+      : formatter === null
+        ? ('format.skippedNoFormatter' as const)
+        : null
 
   /**
    * Format the source.
@@ -216,7 +230,7 @@ export default function App() {
    * had, so the analysis still runs on it.
    */
   const runFormat = useCallback(() => {
-    if (source.trim() === '' || formatLanguage === null || oversized) return
+    if (source.trim() === '' || formatter === null || oversized) return
     const id = ++formatRequestId.current
     setFormatState('running')
     setFormatDiagnostics([])
@@ -241,7 +255,7 @@ export default function App() {
         setFormatDiagnostics([{ code: 'format.failed', detail: reasonOf(reason) }])
       },
     )
-  }, [source, formatLanguage, formatOptions, oversized])
+  }, [source, formatLanguage, formatter, formatOptions, oversized])
 
   /** Put the analysed source on the clipboard, and say what happened. */
   const runCopy = useCallback(async () => {
@@ -414,10 +428,7 @@ export default function App() {
               data-testid="format-button"
               onClick={runFormat}
               disabled={
-                formatState === 'running' ||
-                source.trim() === '' ||
-                formatLanguage === null ||
-                oversized
+                formatState === 'running' || source.trim() === '' || formatter === null || oversized
               }
             >
               {t(locale, 'format.label')}
@@ -433,8 +444,8 @@ export default function App() {
               {formatState === 'idle' &&
                 status === 'ready' &&
                 !oversized &&
-                formatLanguage === null &&
-                t(locale, 'format.skippedUnknown')}
+                formatReason !== null &&
+                t(locale, formatReason)}
               {formatState === 'failed' &&
                 formatDiagnostics.map((diagnostic) => (
                   <span className="format-diagnostic" key={diagnostic.code}>

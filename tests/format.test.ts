@@ -16,24 +16,28 @@ import * as standalone from 'prettier/standalone'
 import babelPlugin from 'prettier/plugins/babel'
 import estreePlugin from 'prettier/plugins/estree'
 import typescriptPlugin from 'prettier/plugins/typescript'
-import { DEFAULT_FORMAT_OPTIONS, formatSource, type FormatBundle } from '../src/core/format'
-import type { FormatLanguageId } from '../src/languages/registry'
+import { DEFAULT_FORMAT_OPTIONS, formatSource, type FormatterBundle } from '../src/core/format'
+import type { LanguageId } from '../src/languages/language'
+import { NO_FORMATTER } from './helpers/formatter'
 
 /**
  * The browser bundle of Prettier, assembled from the four files it is made
  * of. The seam takes the bundle as an input, so the test hands it one.
  */
-const bundle: FormatBundle = {
-  format: {
+const bundle: FormatterBundle = {
+  formatter: {
     format: (source, options) =>
-      standalone.format(source, options as unknown as Parameters<typeof standalone.format>[1]),
+      standalone.format(source, {
+        ...options,
+        filepath: options.fileName,
+        plugins: [estreePlugin, babelPlugin, typescriptPlugin],
+      } as unknown as Parameters<typeof standalone.format>[1]),
   },
-  plugins: [estreePlugin, babelPlugin, typescriptPlugin],
   missing: [],
 }
 
 type Sample = {
-  language: FormatLanguageId
+  language: LanguageId
   /** The file name the oracle infers the parser from. */
   filepath: string
   source: string
@@ -139,9 +143,8 @@ describe('the formatting seam', () => {
   })
 
   it('names the part of the bundle that is missing', async () => {
-    const broken: FormatBundle = {
-      format: null,
-      plugins: [],
+    const broken: FormatterBundle = {
+      formatter: null,
       missing: [{ part: 'typescript', reason: 'the file was not found' }],
     }
     const source = 'const x = 1\n'
@@ -154,14 +157,28 @@ describe('the formatting seam', () => {
     expect(result.text).toBe(source)
   })
 
+  it('says a language that names no formatter has none, and formats nothing', async () => {
+    // A language with no formatter is a state, not an error: the text comes
+    // back untouched and the reader is told why.
+    const source = 'const x = 1\n'
+    const result = await formatSource(source, NO_FORMATTER, DEFAULT_FORMAT_OPTIONS, {
+      formatter: null,
+      missing: [],
+    })
+
+    expect(result.diagnostics).toHaveLength(1)
+    expect(result.diagnostics[0]?.code).toBe('format.noFormatter')
+    expect(result.changed).toBe(false)
+    expect(result.text).toBe(source)
+  })
+
   it('never throws, whatever the formatter does', async () => {
-    const failing: FormatBundle = {
-      format: {
+    const failing: FormatterBundle = {
+      formatter: {
         format: async () => {
           throw new Error('the formatter gave up')
         },
       },
-      plugins: [],
       missing: [],
     }
     const result = await formatSource(

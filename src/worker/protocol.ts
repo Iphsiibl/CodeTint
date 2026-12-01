@@ -1,7 +1,6 @@
 import type { FormatOptions, FormatResult } from '../core/format'
 import type { AnalysisResult } from '../core/types'
-import type { RequestedLanguage } from '../languages/language'
-import type { FormatLanguageId } from '../languages/registry'
+import type { LanguageId, RequestedLanguage } from '../languages/language'
 
 export type { RequestedLanguage } from '../languages/language'
 
@@ -49,8 +48,13 @@ export type FormatRequest = {
   type: 'format'
   requestId: number
   source: string
-  /** Null when no grammar matched, in which case formatting is refused. */
-  language: FormatLanguageId | null
+  /**
+   * The language to format the Source as.
+   *
+   * Null when no grammar matched, in which case formatting is refused. A
+   * language that names no formatter is refused too, with the reason.
+   */
+  language: LanguageId | null
   options: FormatOptions
   /** The absolute base URL the runtime assets are served from. */
   assetBase: string

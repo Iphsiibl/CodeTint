@@ -8,6 +8,7 @@
  * language is chosen is the right trade.
  */
 
+import type { FormatterId } from './formatters'
 import type { LanguageId } from './language'
 
 export type { LanguageId }
@@ -232,38 +233,36 @@ export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
 export const LANGUAGE_IDS = Object.keys(GRAMMARS) as LanguageId[]
 
 /**
- * The languages the formatter can format.
+ * What a language needs to be formatted.
  *
- * The formatter knows the four languages of v1. The analysis knows the
- * languages that have a grammar, and each of those names the one it is
- * formatted with; a language without a grammar is never formatted, because
- * there is nothing to format it as.
+ * The formatter is the one the language names, and the file name is the name
+ * of the file the source is in. A formatter that infers its parser from the
+ * name — as Prettier does — needs it: the name carries no path and no
+ * folder, so `source.tsx` is a TSX file wherever it sits.
  */
-export type FormatLanguageId = 'typescript' | 'tsx' | 'javascript' | 'json'
-
 export type FormatSpec = {
-  /**
-   * The file name Prettier infers the parser from.
-   *
-   * Prettier reads the extension of the file name and picks the parser that
-   * goes with it. The name carries no path and no folder: `source.tsx` is a
-   * TSX file wherever it sits, and a TSX file is parsed differently from a TS
-   * one, so the extension is the whole of the decision.
-   */
-  filepath: string
+  /** The formatter this language names. */
+  formatter: FormatterId
+  /** The name of the file the source is in, without a path. */
+  fileName: string
 }
 
-export const FORMAT_SPECS: Record<FormatLanguageId, FormatSpec> = {
-  typescript: { filepath: 'source.ts' },
-  tsx: { filepath: 'source.tsx' },
-  javascript: { filepath: 'source.js' },
-  json: { filepath: 'source.json' },
+/**
+ * The formatter each language names.
+ *
+ * The map is optional: a language that is not in it names no formatter, and
+ * that is a state the tool reports on screen rather than an error (ADR
+ * 0004). A language without a formatter is never formatted, because there is
+ * nothing to format it with.
+ */
+export const FORMAT_SPECS: Partial<Record<LanguageId, FormatSpec>> = {
+  typescript: { formatter: 'prettier', fileName: 'source.ts' },
+  tsx: { formatter: 'prettier', fileName: 'source.tsx' },
+  javascript: { formatter: 'prettier', fileName: 'source.js' },
+  json: { formatter: 'prettier', fileName: 'source.json' },
 }
 
-/** Which of the formatter's languages each language with a grammar is formatted as. */
-export const FORMAT_LANGUAGE_FOR: Record<LanguageId, FormatLanguageId> = {
-  typescript: 'typescript',
-  tsx: 'tsx',
-  javascript: 'javascript',
-  json: 'json',
+/** The formatter a language names, or null when it names none. */
+export function formatterFor(language: LanguageId): FormatterId | null {
+  return FORMAT_SPECS[language]?.formatter ?? null
 }

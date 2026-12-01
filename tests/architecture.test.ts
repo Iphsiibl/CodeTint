@@ -56,6 +56,19 @@ describe('the analysis core', () => {
     }
   })
 
+  it('names no formatter in the core', () => {
+    // The seam talks to a Formatter and never names one (ADR 0004): which
+    // formatter a language gets is the language's business, and the core
+    // only knows that some formatter applies the Format. A comment may
+    // explain that; code may not.
+    const formatterName = /(['"`])prettier\1/i
+    for (const file of coreFiles) {
+      const source = readFileSync(file, 'utf8')
+      const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '')
+      expect(code, relative(repoRoot, file)).not.toMatch(formatterName)
+    }
+  })
+
   it('does not touch the browser', () => {
     for (const file of coreFiles) {
       const source = readFileSync(file, 'utf8')

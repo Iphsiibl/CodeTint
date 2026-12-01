@@ -19,8 +19,8 @@ import { describe, expect, it } from 'vitest'
 import { ASSETS, contentTypeFor } from '../config/assets'
 import { analyze } from '../src/core/analyze'
 import { DEFAULT_FORMAT_OPTIONS, formatSource } from '../src/core/format'
-import { PRETTIER_ASSETS, PRETTIER_PART_IDS } from '../src/languages/prettier'
-import { createLoader, loadPrettierBundle } from '../src/core/loader'
+import { PRETTIER_ASSETS, PRETTIER_PARTS_FOR } from '../src/languages/prettier'
+import { createLoader, loadFormatterBundle } from '../src/core/loader'
 import type { AssetReader } from '../src/core/loader'
 import {
   ASSET_CACHE_NAME,
@@ -138,15 +138,18 @@ describe('the asset cache', () => {
   it('formats with the network gone, from the parts the first visit cached', async () => {
     const storage = new MemoryCacheStorage()
     const network = diskNetwork()
+    // The bundle is fetched per language, so only the parts this language
+    // formats with are cached.
+    const parts = PRETTIER_PARTS_FOR['typescript'] ?? []
 
     const firstVisit = createCachedAssetReader({ storage, fetch: network.fetch })
-    const warm = await loadPrettierBundle(BASE_URL, {
+    const warm = await loadFormatterBundle(BASE_URL, 'typescript', {
       importer: createCachedImporter(firstVisit, { loadModule: nodeModule }),
     })
     expect(warm.missing).toEqual([])
-    expect(network.calls).toHaveLength(PRETTIER_PART_IDS.length)
+    expect(network.calls).toHaveLength(parts.length)
     expect(network.calls).toEqual(
-      PRETTIER_PART_IDS.map((part) => new URL(PRETTIER_ASSETS[part], BASE_URL).href),
+      parts.map((part) => new URL(PRETTIER_ASSETS[part], BASE_URL).href),
     )
 
     // A later visit: a new reader, and a network that answers nothing.
@@ -154,7 +157,7 @@ describe('the asset cache', () => {
       throw new Error(`the network is gone: ${url}`)
     }
     const laterVisit = createCachedAssetReader({ storage, fetch: gone })
-    const offline = await loadPrettierBundle(BASE_URL, {
+    const offline = await loadFormatterBundle(BASE_URL, 'typescript', {
       importer: createCachedImporter(laterVisit, { loadModule: nodeModule }),
     })
 
@@ -166,7 +169,7 @@ describe('the asset cache', () => {
     )
     expect(formatted.text).toBe('const x = 1;\n')
     expect(formatted.diagnostics).toEqual([])
-    expect(network.calls).toHaveLength(PRETTIER_PART_IDS.length)
+    expect(network.calls).toHaveLength(parts.length)
   })
 })
 

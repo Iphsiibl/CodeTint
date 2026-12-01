@@ -15,7 +15,8 @@
  * The browser bundle of Prettier is four files as well, and for the same
  * reason: the standalone formatter and the three plugins that carry the
  * parsers and the printers are fetched when the reader asks for a format, not
- * with the page.
+ * with the page. They are fetched per language too, so a language pulls only
+ * the parts it formats with.
  *
  * The build (`vite.config.ts`) and the tests (`tests/helpers/assets.ts`) both
  * read this map, so they can never disagree about what the site ships.
