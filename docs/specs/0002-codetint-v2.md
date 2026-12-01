@@ -56,22 +56,74 @@ Deployed at `https://iphsiibl.github.io/CodeTint/`, as v1 was.
     style matches the project's without leaving the tab.
 67. As a Python developer, I want the formatter to be Black-compatible, so that
     the result is what my editor's "format on save" would produce.
-68. As a front-end developer, I want to paste CSS and see its selectors,
+68. As a Python developer, I want the outline of a module to show its classes,
+    methods and functions, so that I can see the file's shape.
+69. As a Python developer, I want the outline to show a module-level constant,
+    so that I can find the values a module depends on.
+70. As a Python developer, I want the outline to show a property and an import,
+    so that the module's surface is visible.
+71. As a Python developer, I want deeply nested Python flagged, so that I find
+    the hard-to-read control flow.
+72. As a Python developer, I want over-long Python functions and parameter
+    lists flagged, so that I know what to break up.
+73. As a Python developer, I want the rules that have no meaning in Python —
+    `var`, empty `catch`, loose equality — to stay silent, so that the
+    findings I get are real.
+74. As a front-end developer, I want to paste CSS and see its selectors,
     properties and values told apart, so that I can find the rule I need.
-69. As a front-end developer, I want the outline of a stylesheet to show its
+75. As a front-end developer, I want the outline of a stylesheet to show its
     rules and their nesting, so that I can see the shape of a sheet.
-70. As a web developer, I want to paste HTML and see its elements, so that the
+76. As a front-end developer, I want to see a CSS at-rule and a keyframes
+    block in the outline, so that the sheet's structure is complete.
+77. As a front-end developer, I want one click to format my CSS, so that my
+    stylesheet matches the repository's style.
+78. As a web developer, I want to paste HTML and see its elements, so that the
     structure of a page is visible.
-71. As a data engineer, I want to paste YAML and see its keys and values told
+79. As a web developer, I want the outline of a document to show its elements
+    nested, so that I can see what the page contains.
+80. As a web developer, I want one click to format my HTML, so that the
+    document matches the project's style.
+81. As a data engineer, I want to paste YAML and see its keys and values told
     apart, so that I can read a configuration file.
-72. As a data engineer, I want YAML formatted with Prettier, so that my
+82. As a data engineer, I want the outline of a YAML document to show its
+    keys, so that I can see what the configuration holds.
+83. As a data engineer, I want YAML formatted with Prettier, so that my
     configuration matches the repository's style.
-73. As a developer, I want the language list to show what each language costs
+84. As a data engineer, I want YAML's detection not to steal JSON, so that
+    pasting one never mis-reads the other.
+85. As a developer, I want a TODO in a stylesheet, a document or a config file
+    flagged, so that I see the leftovers wherever they are.
+86. As a developer, I want the over-long line flagged in every language, so
+    that the rule is the same wherever I paste.
+87. As a developer, I want a Python definition and a TypeScript definition to
+    be the same colour, so that the seventeen roles mean one thing in every
+    file.
+88. As a developer, I want no new colour for the new languages, so that the
+    palette I have learned still applies.
+89. As a developer, I want the language list to show what each language costs
     to load, so that I know what I am paying for.
-74. As a developer, I want a language whose formatter is not Prettier to still
+90. As a developer, I want a language whose formatter is not Prettier to still
     work, so that no language is second-class.
-75. As a developer, I want to know that a language I paste is detected as what
+91. As a developer, I want a language with no formatter to say so plainly, so
+    that a disabled button is never a mystery.
+92. As a developer, I want to know that a language I paste is detected as what
     it is, so that I can trust the colours.
+93. As a developer, I want to override the detected language by hand, so that
+    I can continue when detection guesses wrong.
+94. As a developer, I want the new languages to work offline after the first
+    load, so that I can use them on a plane.
+95. As a developer, I want a share link to carry any of the new languages, so
+    that I can send a colleague exactly what I saw.
+96. As a screen-reader user, I want the new languages' outlines and findings
+    in the plain-text fallback, so that I do not depend on visuals.
+97. As a developer, I want a very large paste of any new language to degrade
+    the same way the others do, so that the result is never silently wrong.
+98. As a developer, I want the new languages' findings capped at the same
+    budget, so that a big file does not flood the panel.
+99. As a maintainer, I want a language to be added by data and not by touching
+    the analysis core, so that the next language is cheap.
+100. As a maintainer, I want each language's shipped bytes measured by a test,
+    so that a language cannot quietly grow past its budget.
 
 ## Implementation Decisions
 
@@ -83,8 +135,8 @@ Deployed at `https://iphsiibl.github.io/CodeTint/`, as v1 was.
   need no new architecture, and Markdown waits for the reason given above.
 - **Each language brings its own grammar, its own community query set, its own
   authored rules and its own formatter.** Nothing about a language lives in the
-  analysis core, and the core's rule that no language may be named in
-  `src/core/` is enforced by `tests/architecture.test.ts`.
+  analysis core, and the core's rule that no language may be named there is
+  enforced by the architecture test.
 - **Three of the four new grammars come from npm; one is vendored.** Python's
   is `tree-sitter-python@0.25.0`, CSS's is `tree-sitter-css` and HTML's is
   `tree-sitter-html` — each ships its wasm in the package, at the package
@@ -117,8 +169,8 @@ Deployed at `https://iphsiibl.github.io/CodeTint/`, as v1 was.
   `highlights.scm` **does not compile** against tree-sitter-python 0.25.0 — it
   names a node the grammar does not have (`Bad node name 'except'`), and the
   loader's rewrites do not touch it. Helix's Python set compiles clean and uses
-  **no `#lua-match?` at all**, so the rewrite table in
-  `src/core/queryRewrite.ts` needs no new entry for Python. (nvim's Python
+  **no `#lua-match?` at all**, so the product's query rewrite table needs no
+  new entry for Python. (nvim's Python
   *locals* file does compile, so the two sets may be mixed; see the evidence
   report.) nvim's set would need six new Lua patterns, because its nine
   `#lua-match?` predicates use six distinct patterns and **none** of them is in
@@ -247,11 +299,29 @@ Deployed at `https://iphsiibl.github.io/CodeTint/`, as v1 was.
   gzip.** That is the largest measured language (Python, 571,264) plus five
   per cent, and the five per cent is where the authored rules v2 has still to
   write live: 28,736 bytes of gzip is thirteen times the largest authored
-  query file the product ships today (`authored/typescript.scm`, 2,186). No
-  single language may exceed the ceiling without a decision of its own.
+  query file the product ships today (2,186). No single language may exceed
+  the ceiling without a decision of its own.
 
 ## Testing Decisions
 
+- **A good test asserts external behaviour only.** A test states what a reader
+  of the page would observe — the roles of the segments, the shape of the
+  outline, which findings fire and where, the formatted text — and never
+  reaches into the parser, the internals of the role tables, or the component
+  tree. A test that would break if the implementation were rewritten while the
+  output stayed identical is a bad test. This is v1's standing rule and it
+  does not move.
+- **There are three seams, and v2 adds none.** The **read** seam is the pure
+  `analyze()` function: one call, no DOM, no I/O, testable in plain Node. The
+  **format** seam is a second pure step, because formatting is an explicit
+  action separate from the analysis. The **page** seam is the browser
+  end-to-end suite, the only test that runs a browser. Every new language is
+  tested through the same three doors as the four v1 languages, so no language
+  gets a test that reaches deeper than another language's.
+- **Prior art is v1's own suite.** The v1 seam tests, the v1 outline test, the
+  v1 oracle test against the TypeScript compiler API, the v1 architecture
+  test and the v1 browser end-to-end suite are the templates. The new
+  languages' tests are written in their shape, not a new one.
 - **The seam tests stay the way they are: one pure function, tested through
   `analyze()`, with fixtures per language.** Each new language gets the same
   fixture suite v1 built — a realistic, slightly messy source file, an expected
