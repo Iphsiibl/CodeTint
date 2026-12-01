@@ -466,6 +466,65 @@ test.describe('JavaScript', () => {
   })
 })
 
+const JSON_SNIPPET = `{
+  "name": "codetint",
+  "version": 1,
+  "private": true,
+  "license": null,
+  "keywords": ["json"],
+  "dependencies": {
+    "prettier": "^3.10.1"
+  }
+}
+`
+
+const MESSY_JSON = '{"name":"codetint","items":[1,2,3]}'
+const FORMATTED_JSON = '{ "name": "codetint", "items": [1, 2, 3] }\n'
+
+test.describe('JSON', () => {
+  test('colours a key and its value differently', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('json')
+    await page.getByTestId('source-input').fill(JSON_SNIPPET)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    // A key is a property; its value is whatever the value is. The two never
+    // share a role, so the reader can see where a member's name ends.
+    const key = page.locator('.segment[data-role="property"]', { hasText: '"version"' })
+    await expect(key.first()).toBeVisible()
+
+    const stringValue = page.locator('.segment[data-role="string"]', { hasText: '"codetint"' })
+    await expect(stringValue.first()).toBeVisible()
+    await expect(
+      page.locator('.segment[data-role="number"]', { hasText: '1' }).first(),
+    ).toBeVisible()
+    await expect(
+      page.locator('.segment[data-role="boolean"]', { hasText: 'true' }).first(),
+    ).toBeVisible()
+    await expect(
+      page.locator('.segment[data-role="null"]', { hasText: 'null' }).first(),
+    ).toBeVisible()
+
+    // The outline follows the key structure: a member of the nested object
+    // sits under the key that holds it.
+    await expect(outlineEntry(page, 'name')).toBeVisible()
+    const dependencies = outlineEntry(page, 'dependencies')
+    await expect(dependencies).toBeVisible()
+    await expect(nestedOutlineEntry(dependencies, 'prettier')).toBeVisible()
+  })
+
+  test('formats a pasted JSON file', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('json')
+    await page.getByTestId('source-input').fill(MESSY_JSON)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await page.getByTestId('format-button').click()
+    await expect(page.getByTestId('format-status')).toContainText('Formatted')
+    await expect(page.getByTestId('source-input')).toHaveValue(FORMATTED_JSON)
+  })
+})
+
 test.describe('offline', () => {
   test('opens with the network gone and still tints a language used before', async ({
     page,

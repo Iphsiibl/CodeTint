@@ -57,7 +57,7 @@ plan; each issue is one vertical slice of the product.
 - [#5](https://github.com/Iphsiibl/CodeTint/issues/5) — the pasted code can be
   formatted with Prettier, on demand. The formatter is ready for the four
   languages of v1 — TypeScript, TSX, JavaScript and JSON — and the interface
-  offers the three that have a grammar today; JSON arrives with its own ticket.
+  offered the three that had a grammar when it shipped; JSON followed in #8.
   It is Prettier's own standalone build with the plugins it needs — estree,
   typescript and babel — carried as the four files of the v1 bundle, 1.53 MB,
   and fetched the first time a format is asked for, so the page still ships no
@@ -98,6 +98,23 @@ plan; each issue is one vertical slice of the product.
   the capitalised-identifier type heuristic, the builtin-type capture, the
   member an assignment writes to, and the two JSX tag captures.
 
+- [#8](https://github.com/Iphsiibl/CodeTint/issues/8) — JSON is analysed with the
+  JSON grammar, a 5,596-byte grammar that loads in 0.76 ms and parses a document
+  in 0.29 ms. Object keys form the outline: every member is an entry named by
+  its key, and a member whose value is an object or an array holds the entries
+  inside it, so the outline nests the way the document does. A key and its
+  value are never the same role — a key reads as a property, a value as a
+  string, a number, a boolean or null. The community JSON set stops at a string
+  that sits directly in a pair or in an array, so a string in a nested array had
+  no role; CodeTint's authored rules capture every string, and the key capture
+  outranks the string one. The community set's conceal rule would paint a
+  string's quotes as punctuation; it is suppressed, so a quote carries the role
+  of the string it delimits. JSON formats through Prettier's babel plugin with
+  the estree printer — the bundle #5 already ships, no new part. The fixture
+  suite pins 27 roles and the whole outline over a document with nested objects
+  and an array of objects; every leaf has a role, and no token is left
+  unclassified.
+
 - [#12](https://github.com/Iphsiibl/CodeTint/issues/12) — the page keeps working
   when the network is gone. The grammars, the binding's wasm, their query files
   and the four Prettier parts are put into the Cache API directly, in one cache
@@ -109,7 +126,7 @@ plan; each issue is one vertical slice of the product.
   The worker is registered in production builds only, so the dev server keeps
   serving every file fresh.
 
-Still to come: JSON (#8), sharing and
+Still to come: sharing and
 the palette choice in the share link (#9), the rest of the palette and locale
 work (#10), the degradation policy (#11) and the deployment (#13).
 
