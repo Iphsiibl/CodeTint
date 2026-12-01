@@ -68,6 +68,8 @@ To deploy from your own fork, set **Settings → Pages → Build and deployment 
 | ---------------------------------------------------------- | ----------------------------------------------- |
 | [Spec](docs/specs/0001-codetint-v1.md)                     | v1 scope, technical decisions and acceptance    |
 | [Evidence report](docs/specs/0001-codetint-v1-evidence.md) | How each decision was measured, and the numbers |
+| [v2 spec](docs/specs/0002-codetint-v2.md)                  | The next chapter: Python, CSS, HTML and YAML    |
+| [v2 evidence](docs/specs/0002-codetint-v2-evidence.md)     | The new measurements v2 rests on                |
 | [Plans](docs/plans/)                                       | The plan each ticket was implemented against    |
 | [Prototypes](prototypes/)                                  | The runnable measurements behind the evidence   |
 | [GLOSSARY.md](GLOSSARY.md)                                 | The domain vocabulary                           |

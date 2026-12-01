@@ -64,15 +64,17 @@ npm run format
 
 ## 文档
 
-| 文档                                                | 内容                              |
-| --------------------------------------------------- | --------------------------------- |
-| [设计文档](docs/specs/0001-codetint-v1.md)          | v1 的产品范围、技术决策与验收标准 |
-| [证据报告](docs/specs/0001-codetint-v1-evidence.md) | 每个决策怎么测的、数字是多少      |
-| [实现计划](docs/plans/)                             | 每张票对应的落地计划              |
-| [原型](prototypes/)                                 | 支撑证据报告的可运行测量          |
-| [GLOSSARY.md](GLOSSARY.md)                          | 领域词汇                          |
-| [CODING_STANDARDS.md](CODING_STANDARDS.md)          | 评审执行的五条规则                |
-| [AGENTS.md](AGENTS.md)                              | 本仓库的 agent 技能配置           |
+| 文档                                                   | 内容                              |
+| ------------------------------------------------------ | --------------------------------- |
+| [设计文档](docs/specs/0001-codetint-v1.md)             | v1 的产品范围、技术决策与验收标准 |
+| [证据报告](docs/specs/0001-codetint-v1-evidence.md)    | 每个决策怎么测的、数字是多少      |
+| [v2 设计文档](docs/specs/0002-codetint-v2.md)          | 下一章：Python、CSS、HTML、YAML   |
+| [v2 证据报告](docs/specs/0002-codetint-v2-evidence.md) | v2 的新增测量                     |
+| [实现计划](docs/plans/)                                | 每张票对应的落地计划              |
+| [原型](prototypes/)                                    | 支撑证据报告的可运行测量          |
+| [GLOSSARY.md](GLOSSARY.md)                             | 领域词汇                          |
+| [CODING_STANDARDS.md](CODING_STANDARDS.md)             | 评审执行的五条规则                |
+| [AGENTS.md](AGENTS.md)                                 | 本仓库的 agent 技能配置           |
 
 ## 许可证
 
