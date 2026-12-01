@@ -87,11 +87,18 @@ Detection is a pure function, so the fixture suite pins the scores directly:
 
 | Source | Winner | Confidence | Runner-up |
 | --- | --- | --- | --- |
-| TypeScript fixture | `typescript` | 0.900 | `javascript` 0.688 |
+| TypeScript fixture | `typescript` | 1.000 | `javascript` 0.688 |
 | JavaScript fixture | `javascript` | 0.750 | `typescript` 0 |
-| TSX fixture | `tsx` | 1.000 | `javascript` 0.750 |
+| TSX fixture | `tsx` | 1.000 | `typescript` 1.000 |
 | JSON fixture | `json` | 1.000 | everything else 0 |
 | Log / stack trace | none | 0 | everything else 0 |
+
+A short snippet with a type annotation is TypeScript even when it carries
+nothing else: one `: string` is syntax the JavaScript grammar does not accept,
+so it outweighs the JavaScript keywords the same snippet also contains. TSX is
+preferred over TypeScript when the two tie, because a source that shows JSX is
+TSX by definition. Both rules landed at integration, after the browser suite
+showed a typed snippet being read as JavaScript and reported as a parse failure.
 
 The fallback is pinned by `tests/degradation.test.ts`: the log fixture tiles
 exactly, paints keywords, strings, comments, numbers, `null`, operators and

@@ -34,8 +34,14 @@ export type LanguageDetection = {
 /** Below this, the evidence is too thin to name a language. */
 const MIN_CONFIDENCE = 0.1
 
-/** The candidate order, which is also the order ties are broken in. */
-const CANDIDATES: LanguageId[] = ['typescript', 'tsx', 'javascript', 'json']
+/**
+ * The candidate order, which is also the order ties are broken in.
+ *
+ * TSX comes first on purpose: a Source that shows JSX is TSX by definition,
+ * and the two candidates can tie at full confidence once TypeScript's type
+ * evidence is decisive.
+ */
+const CANDIDATES: LanguageId[] = ['tsx', 'typescript', 'javascript', 'json']
 
 /**
  * Score the candidates and return the best match.
@@ -111,12 +117,18 @@ function scoreTypeScript(text: string): number {
   if (/\b(?:public|private|protected)\s+[A-Za-z_$]/.test(text)) score += 2
   if (/\bas\s+(?:const|[A-Z][A-Za-z0-9_$]*)/.test(text)) score += 2
 
+  // A `: string`-style annotation is syntax the JavaScript grammar does not
+  // accept at all, so the first one is decisive evidence on its own: a short
+  // snippet can carry nothing else that separates the two languages. A named
+  // annotation is weaker evidence, because a ternary or an object literal can
+  // look like one.
   const primitive = count(
     /:\s*(?:string|number|boolean|any|unknown|never|void|object|symbol|bigint)\b/g,
     text,
   )
   const named = count(/:\s*[A-Z][A-Za-z0-9_$]*(?:<[^<>]*>)?(?:\[\])?/g, text)
-  score += Math.min(8, primitive + named)
+  if (primitive > 0) score += Math.min(16, 12 + (primitive - 1) * 2)
+  score += Math.min(4, named)
 
   if (/<\s*[A-Z][A-Za-z0-9_$]*(?:\s*,[^<>]*)?>/.test(text)) score += 1
   if (/\?:\s*[A-Za-z_$]/.test(text)) score += 1
