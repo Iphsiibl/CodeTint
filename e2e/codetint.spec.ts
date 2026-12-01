@@ -466,6 +466,42 @@ test.describe('JavaScript', () => {
   })
 })
 
+test.describe('offline', () => {
+  test('opens with the network gone and still tints a language used before', async ({
+    page,
+    context,
+  }) => {
+    await openApp(page)
+    await page.getByTestId('source-input').fill(SNIPPET)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+    await expect(
+      page.locator('.segment[data-role="definition"]', { hasText: 'readSource' }).first(),
+    ).toBeVisible()
+
+    // The worker that serves the shell is active and in charge of this page.
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready
+    })
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
+
+    await context.setOffline(true)
+    await page.reload()
+
+    // The page itself came back from the worker's cache.
+    await expect(page.getByTestId('source-input')).toBeVisible()
+
+    // The language was used before, so its grammar, wasm and queries are in
+    // the Cache API: the analysis runs with the network gone.
+    await page.getByTestId('source-input').fill(SNIPPET)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+    await expect(
+      page.locator('.segment[data-role="definition"]', { hasText: 'readSource' }).first(),
+    ).toBeVisible()
+
+    await context.setOffline(false)
+  })
+})
+
 test.describe('accessibility', () => {
   test('has no violations', async ({ page }) => {
     await openApp(page)

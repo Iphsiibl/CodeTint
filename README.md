@@ -98,10 +98,20 @@ plan; each issue is one vertical slice of the product.
   the capitalised-identifier type heuristic, the builtin-type capture, the
   member an assignment writes to, and the two JSX tag captures.
 
+- [#12](https://github.com/Iphsiibl/CodeTint/issues/12) — the page keeps working
+  when the network is gone. The grammars, the binding's wasm, their query files
+  and the four Prettier parts are put into the Cache API directly, in one cache
+  named after a hash of their bytes, so a language used once is never downloaded
+  again. A service worker precaches the app shell and serves asset requests
+  cache-first; every URL it caches is resolved against its own registration
+  scope, so the app still works from a sub-path. Reloading offline opens the
+  page and a previously used language still analyses and colours correctly.
+  The worker is registered in production builds only, so the dev server keeps
+  serving every file fresh.
+
 Still to come: JSON (#8), sharing and
 the palette choice in the share link (#9), the rest of the palette and locale
-work (#10), the degradation policy (#11), offline (#12) and the deployment
-(#13).
+work (#10), the degradation policy (#11) and the deployment (#13).
 
 ## Running it
 
