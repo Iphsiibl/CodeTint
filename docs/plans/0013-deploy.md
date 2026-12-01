@@ -76,8 +76,8 @@
 3. `.github/workflows/ci.yml` — extended rather than duplicated. The `check` job
    keeps every existing step and gains `npm run build` before `npm test`, so the
    deployment test inspects a real build and "the build passes in CI" is a step
-   of its own. A `deploy` job runs only when the event is not a pull request,
-   needs `check`, and uses `actions/configure-pages@v5`,
+   of its own. A `deploy` job runs only from `main` when the event is not a pull
+   request, needs `check`, and uses `actions/configure-pages@v5`,
    `actions/upload-pages-artifact@v3` with `path: dist`, and
    `actions/deploy-pages@v4`. It carries `pages: write` and `id-token: write`,
    the `github-pages` environment (URL from the deployment step's `page_url`), a

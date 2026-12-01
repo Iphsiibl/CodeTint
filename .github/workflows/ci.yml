@@ -51,9 +51,9 @@ jobs:
       - run: npm run e2e
 
   deploy:
-    # A pull request runs the checks but never publishes; only a push to the
-    # default branch (or a manual dispatch) deploys.
-    if: github.event_name != 'pull_request'
+    # Only the default branch publishes: a pull request runs the checks, and a
+    # manual dispatch from a feature branch must not overwrite the live site.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: check
     runs-on: ubuntu-latest
     permissions:

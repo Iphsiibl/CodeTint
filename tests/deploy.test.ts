@@ -150,10 +150,11 @@ describe('the deployment workflow', () => {
     expect(deploy, 'the publishing job').toBeDefined()
     if (!deploy) return
 
-    // The deployment waits for the checks, and a pull request never publishes
-    // a build that has not been merged.
+    // The deployment waits for the checks, and only main publishes: a pull
+    // request, or a dispatch from another branch, must not rewrite the site.
     expect([deploy.needs].flat()).toContain('check')
     expect(deploy.if ?? '').toMatch(/pull_request/)
+    expect(deploy.if ?? '').toMatch(/refs\/heads\/main/)
 
     expect(deploy.permissions).toEqual({
       contents: 'read',
