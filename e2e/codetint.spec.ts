@@ -525,6 +525,77 @@ test.describe('JSON', () => {
   })
 })
 
+test.describe('degradation', () => {
+  const LOG = `2026-01-01T09:00:00Z ERROR connect failed
+Error: read ECONNREFUSED 127.0.0.1:5432
+    at Socket.<anonymous> (/app/db.js:42:11)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+`
+
+  test('tints a log or stack trace coarsely and says why', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('source-input').fill(LOG)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    // Detection found no grammar, and the interface says so in words.
+    await expect(page.getByTestId('detection')).toContainText('No language matched')
+    const reason = page.locator('[data-testid="diagnostics"] [data-code="language.unknown"]')
+    await expect(reason).toBeVisible()
+    await expect(reason).toContainText('coarse tint')
+
+    // The coarse tint still covers the text: numbers and punctuation are
+    // visible, and the statistics were measured.
+    await expect(page.locator('.segment[data-role="number"]').first()).toBeVisible()
+    await expect(page.locator('.segment[data-role="punctuation"]').first()).toBeVisible()
+    const coverage = Number((await page.getByTestId('coverage').innerText()).replace('%', ''))
+    expect(coverage).toBeGreaterThan(0)
+
+    // The outline and the findings are honest: nothing was guessed at.
+    await expect(page.getByTestId('outline').locator('.outline-empty')).toBeVisible()
+    await expect(page.locator('[data-testid="finding-entry"]')).toHaveCount(0)
+
+    // Formatting is refused for a language that was not recognised.
+    await expect(page.getByTestId('format-button')).toBeDisabled()
+    await expect(page.getByTestId('format-status')).toContainText('no grammar matched')
+  })
+
+  test('lets the reader override the detected language', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('source-input').fill(LOG)
+    await expect(page.locator('[data-code="language.unknown"]')).toBeVisible()
+
+    await page.getByTestId('language-select').selectOption('typescript')
+    await expect(page.getByTestId('status')).toContainText('did not parse')
+
+    // The explicit choice wins, and is never silently re-detected: detection
+    // is no longer consulted, and the analysis runs with the TS grammar.
+    await expect(page.getByTestId('detection')).toHaveCount(0)
+    await expect(page.locator('[data-code="language.unknown"]')).toHaveCount(0)
+    await expect(
+      page.locator('[data-testid="diagnostics"] [data-code="parse.failed"]'),
+    ).toBeVisible()
+    await expect(page.getByTestId('language-select')).toHaveValue('typescript')
+  })
+
+  test('skips formatting on a large input and says why', async ({ page }) => {
+    await openApp(page)
+    await paste(page, bigSource(10_050))
+    await expect(page.getByTestId('status')).toContainText('Ready', { timeout: 60_000 })
+
+    const reason = page.locator('[data-testid="diagnostics"] [data-code="input.tooLarge"]')
+    await expect(reason).toBeVisible()
+    await expect(reason).toContainText('size budget')
+
+    // The analysis itself still ran, on a coarse budget.
+    await expect(page.getByTestId('coverage')).toBeVisible()
+    await expect(page.locator('.segment').first()).toBeVisible()
+
+    // Formatting is refused, before the click, with the reason on screen.
+    await expect(page.getByTestId('format-button')).toBeDisabled()
+    await expect(page.getByTestId('format-status')).toContainText('over the size budget')
+  })
+})
+
 test.describe('offline', () => {
   test('opens with the network gone and still tints a language used before', async ({
     page,

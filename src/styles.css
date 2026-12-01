@@ -641,6 +641,21 @@ textarea {
   color: var(--text-muted);
 }
 
+.detection {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.diagnostics {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 .error-detail {
   display: block;
   margin-top: 0.25rem;
