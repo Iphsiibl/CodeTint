@@ -14,7 +14,8 @@
 import { analyze } from '../core/analyze'
 import { reasonOf } from '../core/errors'
 import { formatSource, type FormatBundle } from '../core/format'
-import { loadGrammar, loadPrettierBundle } from '../core/loader'
+import { createLoader, loadPrettierBundle, type AssetReader, type Loader } from '../core/loader'
+import { browserCacheStorage, createCachedAssetReader, createCachedImporter } from './assetCache'
 import type {
   AnalyzeRequest,
   AnalyzeResponse,
@@ -30,6 +31,33 @@ type WorkerScope = {
 
 const scope = self as unknown as WorkerScope
 
+/**
+ * The reader the runtime assets come through.
+ *
+ * A production build reads through the Cache API, so a language used once is
+ * served from disk on every later visit and still works offline. The dev
+ * server reads from the network: editing a query file must take effect on the
+ * next reload, and a cache would hide the edit.
+ */
+const readAsset: AssetReader | undefined = import.meta.env.PROD
+  ? createCachedAssetReader({ storage: browserCacheStorage() })
+  : undefined
+
+/** The formatter's importer, cache-first when there is a cache reader. */
+const importPrettier = readAsset === undefined ? undefined : createCachedImporter(readAsset)
+
+/** The grammar loader for this worker's lifetime. */
+let loader: Loader | null = null
+
+function getLoader(assetBase: string, coreWasmUrl: string): Loader {
+  loader ??= createLoader({
+    assetBase,
+    coreWasmUrl,
+    ...(readAsset === undefined ? {} : { readAsset }),
+  })
+  return loader
+}
+
 /** The Prettier bundle, once it has been fetched whole. */
 let bundle: FormatBundle | null = null
 
@@ -42,16 +70,18 @@ let bundle: FormatBundle | null = null
  */
 async function getBundle(assetBase: string): Promise<FormatBundle> {
   if (bundle !== null) return bundle
-  const loaded = await loadPrettierBundle(assetBase)
+  const loaded = await loadPrettierBundle(
+    assetBase,
+    importPrettier === undefined ? {} : { importer: importPrettier },
+  )
   if (loaded.format !== null && loaded.missing.length === 0) bundle = loaded
   return loaded
 }
 
 async function handleAnalyze(request: AnalyzeRequest): Promise<AnalyzeResponse> {
-  const grammar = await loadGrammar(request.language, {
-    assetBase: request.assetBase,
-    coreWasmUrl: request.coreWasmUrl,
-  })
+  const grammar = await getLoader(request.assetBase, request.coreWasmUrl).loadGrammar(
+    request.language,
+  )
   const result = analyze(request.source, request.language, grammar)
   return { type: 'result', requestId: request.requestId, result }
 }

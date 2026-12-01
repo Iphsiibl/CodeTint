@@ -6,11 +6,12 @@
  * languages with a grammar are loaded, because a test file may use either.
  */
 import { afterAll, beforeAll } from 'vitest'
-import { loadGrammar, type LoadedGrammar } from '../../src/core/loader'
+import { createLoader, type LoadedGrammar } from '../../src/core/loader'
 import type { LanguageId } from '../../src/core/types'
 import { startAssetServer, type AssetServer } from './assets'
 
 let server: AssetServer
+let loader: ReturnType<typeof createLoader>
 const grammars = new Map<LanguageId, LoadedGrammar>()
 
 /** The loaded grammar. The analysis seam takes it as an input. */
@@ -21,11 +22,12 @@ export function getGrammar(id: LanguageId = 'typescript'): LoadedGrammar {
 }
 
 export async function ensureGrammar(id: LanguageId = 'typescript'): Promise<void> {
-  grammars.set(id, await loadGrammar(id, { assetBase: server.baseUrl }))
+  grammars.set(id, await loader.loadGrammar(id))
 }
 
 beforeAll(async () => {
   server = await startAssetServer()
+  loader = createLoader({ assetBase: server.baseUrl })
   await Promise.all([
     ensureGrammar('typescript'),
     ensureGrammar('tsx'),
