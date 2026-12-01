@@ -92,29 +92,39 @@ export const LIGHT_PALETTE: Palette = {
  *
  * Every colour here clears the WCAG 2 AAA ratio of 7:1 against a black
  * surface, where the other two palettes clear the AA ratio of 4.5:1.
+ *
+ * The high-contrast set is chosen for separation rather than convention. Two
+ * constraints fight the familiar syntax hues: the AAA floor keeps every
+ * colour brighter than a mid tone (relative luminance 0.3), and a red-green
+ * deficiency collapses most of the warm hues onto one another. Sixteen
+ * distinct roles above that floor therefore cannot keep the conventional
+ * blue/green/red families; what they can do is stay at least a CIEDE2000
+ * distance of 10 apart in normal vision and under protan, deutan and tritan
+ * simulation alike. `tests/palette.test.ts` measures that distance, and the
+ * role names — never the hue — carry the meaning.
  */
 export const HIGH_CONTRAST_PALETTE: Palette = {
   id: 'high-contrast',
   variant: 'high-contrast',
   surface: '#000000',
   colors: {
-    definition: '#5cc8ff',
-    call: '#ffd75f',
-    'type-reference': '#ffab70',
-    import: '#7ef29b',
-    export: '#5ffbc7',
-    keyword: '#ff6b8a',
-    operator: '#f0f6fc',
-    punctuation: '#f0f6fc',
-    property: '#ff9ff0',
-    variable: '#ffffff',
-    parameter: '#d2a8ff',
-    string: '#c8ff4d',
-    number: '#ff8c42',
-    boolean: '#ff7a7a',
-    null: '#8fa1b3',
-    comment: '#b8c4d0',
-    unknown: '#9aa7b4',
+    definition: '#b4b4fa',
+    call: '#fafa00',
+    'type-reference': '#d2c800',
+    import: '#87c39b',
+    export: '#82a06e',
+    keyword: '#a082fa',
+    operator: '#d2c8c8',
+    punctuation: '#d2c8c8',
+    property: '#fad2fa',
+    variable: '#fafafa',
+    parameter: '#aa8cbe',
+    string: '#c8fa96',
+    number: '#aa9600',
+    boolean: '#d2aac8',
+    null: '#aabe6e',
+    comment: '#64a096',
+    unknown: '#a0fac8',
   },
 }
 

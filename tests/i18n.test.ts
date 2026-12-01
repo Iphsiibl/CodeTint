@@ -6,6 +6,7 @@ import {
   OUTLINE_KINDS,
   SEMANTIC_ROLES,
 } from '../src/core/types'
+import { initialLocale, localeFromLanguages } from '../src/i18n/locale'
 import {
   LOCALES,
   MESSAGES,
@@ -106,5 +107,32 @@ describe('the message catalogue', () => {
   it('returns the catalogue entry for a key', () => {
     expect(t('en', 'app.title')).toBe(MESSAGES.en['app.title'])
     expect(t('zh', 'app.title')).toBe(MESSAGES.zh['app.title'])
+  })
+})
+
+describe('the locale the interface opens in', () => {
+  it('follows the browser language, Chinese first by prefix', () => {
+    expect(localeFromLanguages(['zh-CN', 'en-US'])).toBe('zh')
+    expect(localeFromLanguages(['zh-Hant-TW'])).toBe('zh')
+    expect(localeFromLanguages(['ZH'])).toBe('zh')
+    expect(localeFromLanguages(['en-GB', 'zh-CN'])).toBe('en')
+    expect(localeFromLanguages(['fr-FR', 'en-US'])).toBe('en')
+  })
+
+  it('falls back to English when the browser names no language', () => {
+    expect(localeFromLanguages([])).toBe('en')
+    expect(localeFromLanguages(undefined)).toBe('en')
+    expect(localeFromLanguages([''])).toBe('en')
+  })
+
+  it('prefers a stored choice over the browser language', () => {
+    expect(initialLocale('zh', ['en-US'])).toBe('zh')
+    expect(initialLocale('en', ['zh-CN'])).toBe('en')
+  })
+
+  it('ignores a stored value that names no locale', () => {
+    expect(initialLocale('klingon', ['zh-CN'])).toBe('zh')
+    expect(initialLocale(null, ['en-US'])).toBe('en')
+    expect(initialLocale(undefined, [])).toBe('en')
   })
 })
