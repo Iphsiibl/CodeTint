@@ -48,6 +48,16 @@ export type SemanticRole = (typeof SEMANTIC_ROLES)[number]
 export type LanguageId = 'typescript' | 'tsx' | 'javascript' | 'json'
 
 /**
+ * The language a result says it was analysed as.
+ *
+ * `unknown` is the honest answer when no grammar matched the input or when the
+ * grammar that should have read it was not available. The result is still a
+ * full result: the coarse lexical tint below tiles the Source, the outline and
+ * the findings are empty rather than invented, and a diagnostic says why.
+ */
+export type AnalysisLanguage = LanguageId | 'unknown'
+
+/**
  * A flag on a Segment.
  *
  * `gap` marks a segment that exists only so that the segments tile the
@@ -220,7 +230,13 @@ export type Finding = {
  * itself: a file that did not parse, a formatter that is missing a part. The
  * reader is told about it, and the processing carries on.
  */
-export const DIAGNOSTIC_CODES = ['format.failed', 'format.partMissing'] as const
+export const DIAGNOSTIC_CODES = [
+  'format.failed',
+  'format.partMissing',
+  'input.tooLarge',
+  'language.unknown',
+  'parse.failed',
+] as const
 
 export type DiagnosticCode = (typeof DIAGNOSTIC_CODES)[number]
 
@@ -242,7 +258,7 @@ export type Diagnostic = {
  */
 export type AnalysisResult = {
   /** The language the Source was analysed as. */
-  language: LanguageId
+  language: AnalysisLanguage
   /**
    * The text that was analysed.
    *
@@ -257,6 +273,13 @@ export type AnalysisResult = {
   outline: OutlineNode[]
   /** The problems the Source shows: the smells, and the markers. */
   findings: Finding[]
+  /**
+   * The non-fatal problems the processing itself had.
+   *
+   * A parse error, an input past the size budget, or a fallback to the coarse
+   * tint: each is reported here, and the result above still stands.
+   */
+  diagnostics: Diagnostic[]
   /** What the analysis measured: coverage, leaf counts, role counts. */
   stats: AnalysisStats
   /** True when the syntax tree contains an error node. */

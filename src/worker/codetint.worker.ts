@@ -12,9 +12,19 @@
  * requests.
  */
 import { analyze } from '../core/analyze'
+import { DEFAULT_SIZE_BUDGET, isOverBudget, utf8Size } from '../core/budget'
+import { detectLanguage, type LanguageDetection } from '../core/detectLanguage'
 import { reasonOf } from '../core/errors'
-import { formatSource, type FormatBundle } from '../core/format'
-import { createLoader, loadPrettierBundle, type AssetReader, type Loader } from '../core/loader'
+import { formatSource, type FormatBundle, type FormatResult } from '../core/format'
+import { buildLineIndex } from '../core/lineIndex'
+import {
+  createLoader,
+  loadPrettierBundle,
+  type AssetReader,
+  type LoadedGrammar,
+  type Loader,
+} from '../core/loader'
+import type { AnalysisLanguage, Diagnostic } from '../core/types'
 import { browserCacheStorage, createCachedAssetReader, createCachedImporter } from './assetCache'
 import type {
   AnalyzeRequest,
@@ -79,20 +89,55 @@ async function getBundle(assetBase: string): Promise<FormatBundle> {
 }
 
 async function handleAnalyze(request: AnalyzeRequest): Promise<AnalyzeResponse> {
-  const grammar = await getLoader(request.assetBase, request.coreWasmUrl).loadGrammar(
-    request.language,
-  )
-  const result = analyze(request.source, request.language, grammar)
-  return { type: 'result', requestId: request.requestId, result }
+  let language: AnalysisLanguage
+  let detection: LanguageDetection | null = null
+  if (request.language === 'auto') {
+    detection = detectLanguage(request.source)
+    language = detection.language ?? 'unknown'
+  } else {
+    language = request.language
+  }
+
+  let grammar: LoadedGrammar | null = null
+  if (language !== 'unknown') {
+    // A grammar that cannot be loaded is a runtime failure, not a reason to
+    // fail the analysis: the coarse tint still has something to say.
+    grammar = await getLoader(request.assetBase, request.coreWasmUrl)
+      .loadGrammar(language)
+      .catch(() => null)
+  }
+
+  const result = analyze(request.source, language, grammar)
+  return { type: 'result', requestId: request.requestId, result, detection }
 }
 
 async function handleFormat(request: FormatRequest): Promise<FormatResponse> {
+  if (request.language === null) {
+    return refused(request, 'language.unknown', 'no candidate grammar was available')
+  }
+
+  const lines = buildLineIndex(request.source).lineCount()
+  const bytes = utf8Size(request.source)
+  if (isOverBudget(bytes, lines, DEFAULT_SIZE_BUDGET)) {
+    return refused(request, 'input.tooLarge', `${lines} lines, ${bytes} bytes`)
+  }
+
   const result = await formatSource(
     request.source,
     request.language,
     request.options,
     await getBundle(request.assetBase),
   )
+  return { type: 'format-result', requestId: request.requestId, result }
+}
+
+/** A formatting refusal: the text is unchanged and a diagnostic says why. */
+function refused(request: FormatRequest, code: Diagnostic['code'], detail: string): FormatResponse {
+  const result: FormatResult = {
+    text: request.source,
+    changed: false,
+    diagnostics: [{ code, detail }],
+  }
   return { type: 'format-result', requestId: request.requestId, result }
 }
 
