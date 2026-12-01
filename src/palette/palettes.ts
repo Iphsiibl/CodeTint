@@ -20,10 +20,10 @@ import type { SemanticRole } from '../core/types'
 /**
  * Which variant of a palette this is.
  *
- * Not the glossary's `Theme` - the Theme is the whole interface colour scheme,
- * paired with a Palette. This is the palette's own variant: a dark palette is
- * drawn on a dark surface, a light palette on a light one, the high-contrast
- * palette on black.
+ * The glossary's `Theme` is the interface chrome, and it always follows the
+ * active palette's variant. This is that variant: a dark palette is drawn on a
+ * dark surface, a light palette on a light one, the high-contrast palette on
+ * black.
  */
 export type PaletteVariant = 'dark' | 'light' | 'high-contrast'
 

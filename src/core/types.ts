@@ -260,11 +260,10 @@ export type CoarseVocabulary = {
 /**
  * The output of one analysis.
  *
- * The glossary's `AnalysisResult` is the complete output of one analysis:
- * formatted text, segments, outline, findings and diagnostics. This is that
- * result, delivered as the tickets land. The tint and the outline (#3) ship
- * here; the findings (#4) and the formatted text (#5) add their members to
- * this same type, and the diagnostics (#11) add theirs.
+ * The glossary's `AnalysisResult` is the complete output of one analysis: the
+ * analysed text, its segments, outline, findings, diagnostics and
+ * measurements. It carries no formatted text: a Format produces a new Source,
+ * which is analysed in its own right.
  */
 export type AnalysisResult = {
   /** The language the Source was analysed as. */
