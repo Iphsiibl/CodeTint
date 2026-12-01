@@ -194,6 +194,49 @@ textarea {
 }
 
 /*
+ * The share bar sits under the format bar. Copying the code and making a link
+ * are about the whole snippet, the way formatting is, so they share the bar's
+ * look rather than the controls of any one panel.
+ */
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/*
+ * The link is long and is meant to be taken as a whole: one line, its own
+ * scroll, selected on focus so a reader can copy it by hand if they want to.
+ */
+.share-link {
+  margin-top: 0.5rem;
+}
+
+.share-url {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+  font-size: 0.75rem;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+}
+
+.share-notice {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.share-notice-error {
+  color: var(--error);
+}
+
+/*
  * The options are folded away until they are wanted: the reader is here to
  * read code, not to configure a formatter.
  */

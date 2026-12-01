@@ -7,11 +7,14 @@ import {
   diagnosticExplanation,
   roleLabel,
   t,
+  tWith,
   LOCALES,
   type Locale,
   type MessageKey,
 } from './i18n/messages'
 import { getPalette, PALETTES } from './palette/palettes'
+import { copyText } from './share/clipboard'
+import { decodeShareFragment, encodeShareLink } from './share/link'
 import { CodeView } from './ui/CodeView'
 import { FindingsPanel, capFindings, type SeverityFilter } from './ui/FindingsPanel'
 import { FormatOptionsPanel } from './ui/FormatOptionsPanel'
@@ -23,8 +26,32 @@ type Status = 'empty' | 'analysing' | 'ready' | 'error'
 /** What the last format did. */
 type FormatState = 'idle' | 'running' | 'changed' | 'unchanged' | 'failed'
 
+/** What the last copy did, and why it failed when it did. */
+type CopyState = { kind: 'idle' } | { kind: 'copied' } | { kind: 'failed'; detail: string }
+
+/** What the last share did. */
+type ShareState =
+  | { kind: 'idle' }
+  | { kind: 'building' }
+  | { kind: 'ready'; url: string; copied: boolean; detail: string }
+  | { kind: 'too-large'; length: number; limit: number }
+
+/** What opening the page found in its fragment. */
+type ShareNotice =
+  { kind: 'restored' } | { kind: 'malformed' | 'too-large' | 'unsupported'; detail: string }
+
 /** How far above the place an entry names the output stops. */
 const SCROLL_MARGIN = 4
+
+/**
+ * Take the fragment out of the address bar.
+ *
+ * `replaceState` rather than assigning `location.hash`: the page the code was
+ * shared with should not also add a history entry that holds the code.
+ */
+function stripFragment(): void {
+  window.history.replaceState(null, '', window.location.pathname + window.location.search)
+}
 
 export default function App() {
   // The page starts empty on purpose: the grammar is pulled by the first
@@ -40,9 +67,13 @@ export default function App() {
   const [formatOptions, setFormatOptions] = useState<FormatOptions>(DEFAULT_FORMAT_OPTIONS)
   const [formatState, setFormatState] = useState<FormatState>('idle')
   const [formatDiagnostics, setFormatDiagnostics] = useState<Diagnostic[]>([])
+  const [copyState, setCopyState] = useState<CopyState>({ kind: 'idle' })
+  const [shareState, setShareState] = useState<ShareState>({ kind: 'idle' })
+  const [shareNotice, setShareNotice] = useState<ShareNotice | null>(null)
   const requestId = useRef(0)
   const formatRequestId = useRef(0)
   const codeViewRef = useRef<HTMLPreElement>(null)
+  const restoredFragment = useRef(false)
 
   const palette = useMemo(() => getPalette(paletteId), [paletteId])
 
@@ -56,6 +87,48 @@ export default function App() {
   useEffect(() => {
     document.title = t(locale, 'app.title')
   }, [locale])
+
+  /**
+   * Read the share payload the page was opened with.
+   *
+   * The fragment is the only place the payload lives, so the page reads it
+   * once and then takes it out of the address bar: a reload is a fresh start,
+   * and the code is not left in the history for the next reader of this tab.
+   * A payload that cannot be read is a notice, never a page that fails to open.
+   */
+  useEffect(() => {
+    if (restoredFragment.current) return
+    restoredFragment.current = true
+
+    const fragment = window.location.hash
+    if (fragment === '' || fragment === '#') return
+
+    void decodeShareFragment(fragment).then((outcome) => {
+      if (outcome.ok) {
+        const sharedLanguage = LANGUAGE_IDS.find((id) => id === outcome.input.language)
+        setSource(outcome.input.source)
+        if (sharedLanguage !== undefined) setLanguage(sharedLanguage)
+        if (PALETTES.some((entry) => entry.id === outcome.input.paletteId)) {
+          setPaletteId(outcome.input.paletteId)
+        }
+        setShareNotice({ kind: 'restored' })
+        stripFragment()
+        return
+      }
+      // A fragment that is not ours is left alone; one that claims to be a
+      // share payload but cannot be read is reported and removed.
+      if (outcome.reason === 'absent') return
+      setShareNotice({ kind: outcome.reason, detail: outcome.detail })
+      stripFragment()
+    })
+  }, [])
+
+  // Copy and share describe the text they saw. Once the source, the language
+  // or the palette changes, the old verdict and the old link are stale.
+  useEffect(() => {
+    setCopyState({ kind: 'idle' })
+    setShareState({ kind: 'idle' })
+  }, [source, language, paletteId])
 
   const run = useCallback((text: string, lang: LanguageId) => {
     if (text.trim() === '') {
@@ -124,6 +197,36 @@ export default function App() {
       },
     )
   }, [source, language, formatOptions])
+
+  /** Put the analysed source on the clipboard, and say what happened. */
+  const runCopy = useCallback(async () => {
+    const outcome = await copyText(source)
+    setCopyState(outcome.ok ? { kind: 'copied' } : { kind: 'failed', detail: outcome.detail })
+  }, [source])
+
+  /**
+   * Build the share link and offer it to the clipboard.
+   *
+   * The link is shown even when copying it fails: the reader can still select
+   * it. A snippet too large for a link is refused before anything is copied,
+   * so the interface never hands out a URL that will not open.
+   */
+  const runShare = useCallback(async () => {
+    if (source.trim() === '') return
+    setShareState({ kind: 'building' })
+    const outcome = await encodeShareLink({ source, paletteId, language }, window.location.href)
+    if (!outcome.ok) {
+      setShareState({ kind: 'too-large', length: outcome.length, limit: outcome.limit })
+      return
+    }
+    const copied = await copyText(outcome.link.url)
+    setShareState({
+      kind: 'ready',
+      url: outcome.link.url,
+      copied: copied.ok,
+      detail: copied.ok ? '' : copied.detail,
+    })
+  }, [source, paletteId, language])
 
   const stats = result?.stats
 
@@ -255,6 +358,77 @@ export default function App() {
                 ))}
             </span>
           </div>
+
+          <div className="share-bar">
+            <button
+              type="button"
+              className="format-button"
+              data-testid="copy-button"
+              onClick={runCopy}
+              disabled={source.trim() === ''}
+            >
+              {t(locale, 'share.copy')}
+            </button>
+            <button
+              type="button"
+              className="format-button"
+              data-testid="share-button"
+              onClick={runShare}
+              disabled={source.trim() === '' || shareState.kind === 'building'}
+            >
+              {t(locale, 'share.link')}
+            </button>
+            <span className="format-status" data-testid="copy-status" role="status">
+              {copyState.kind === 'copied' && t(locale, 'share.copied')}
+              {copyState.kind === 'failed' &&
+                tWith(locale, 'share.copyFailed', { detail: copyState.detail })}
+            </span>
+            <span className="format-status" data-testid="share-status" role="status">
+              {shareState.kind === 'building' && t(locale, 'share.building')}
+              {shareState.kind === 'ready' &&
+                (shareState.copied
+                  ? t(locale, 'share.linkCopied')
+                  : tWith(locale, 'share.linkReady', { detail: shareState.detail }))}
+              {shareState.kind === 'too-large' &&
+                tWith(locale, 'share.tooLarge', {
+                  length: shareState.length,
+                  limit: shareState.limit,
+                })}
+            </span>
+          </div>
+
+          {shareState.kind === 'ready' && (
+            <div className="share-link">
+              <label className="visually-hidden" htmlFor="share-url-input">
+                {t(locale, 'share.url')}
+              </label>
+              <input
+                id="share-url-input"
+                className="share-url"
+                data-testid="share-url"
+                type="text"
+                readOnly
+                value={shareState.url}
+                onFocus={(event) => event.currentTarget.select()}
+              />
+            </div>
+          )}
+
+          {shareNotice !== null && (
+            <p
+              className={
+                shareNotice.kind === 'restored' ? 'share-notice' : 'share-notice share-notice-error'
+              }
+              data-testid="share-notice"
+              role="status"
+            >
+              {shareNotice.kind === 'restored'
+                ? t(locale, 'share.notice.restored')
+                : tWith(locale, `share.notice.${shareNotice.kind}` as MessageKey, {
+                    detail: shareNotice.detail,
+                  })}
+            </p>
+          )}
 
           <details className="format-options">
             <summary data-testid="format-options-summary">{t(locale, 'format.options')}</summary>
