@@ -8,7 +8,7 @@
 import { createServer, type Server } from 'node:http'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { ASSETS } from '../../config/assets'
+import { ASSETS, contentTypeFor } from '../../config/assets'
 
 export type AssetServer = {
   /** The base URL the assets are served from, with a trailing slash. */
@@ -27,10 +27,7 @@ export async function startAssetServer(): Promise<AssetServer> {
       response.end('not found')
       return
     }
-    response.setHeader(
-      'Content-Type',
-      requested.endsWith('.wasm') ? 'application/wasm' : 'text/plain; charset=utf-8',
-    )
+    response.setHeader('Content-Type', contentTypeFor(requested))
     response.end(readFileSync(resolve(file)))
   })
 

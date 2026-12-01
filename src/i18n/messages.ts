@@ -6,6 +6,7 @@
  * string is, not of where it appears.
  */
 import type {
+  Diagnostic,
   FindingFacts,
   FindingRule,
   FindingSeverity,
@@ -23,6 +24,26 @@ export const MESSAGES = {
     'input.label': 'Source code',
     'input.placeholder': 'Paste TypeScript here…',
     'input.language': 'Language',
+    'format.label': 'Format',
+    'format.running': 'Formatting…',
+    'format.changed': 'Formatted.',
+    'format.unchanged': 'Already formatted; there is nothing to change.',
+    'format.options': 'Format options',
+    'format.option.semi': 'Semicolons',
+    'format.option.quote': 'Quotes',
+    'format.quote.single': 'Single',
+    'format.quote.double': 'Double',
+    'format.option.tabWidth': 'Indent width',
+    'format.option.printWidth': 'Print width',
+    'format.option.trailingComma': 'Trailing commas',
+    'format.trailingComma.none': 'None',
+    'format.trailingComma.es5': 'ES5 only',
+    'format.trailingComma.all': 'Everywhere',
+    'format.option.useTabs': 'Indent with tabs',
+    'format.option.bracketSpacing': 'Space inside brackets',
+    'format.option.arrowParens': 'Arrow parentheses',
+    'format.arrowParens.always': 'Always',
+    'format.arrowParens.avoid': 'Avoid',
     'output.label': 'Tinted output',
     'output.legend': 'Roles',
     'output.palette': 'Palette',
@@ -88,6 +109,8 @@ export const MESSAGES = {
     'status.empty': 'Paste some code to begin.',
     'status.error': 'Could not analyse the input.',
     'status.parseError': 'The input did not parse cleanly; the tint is partial.',
+    'diagnostic.format.failed': 'The formatting failed: {detail}',
+    'diagnostic.format.partMissing': 'The formatter is incomplete: {detail}',
     'role.definition': 'Definition',
     'role.call': 'Call',
     'role.type-reference': 'Type reference',
@@ -118,6 +141,26 @@ export const MESSAGES = {
     'input.label': '源代码',
     'input.placeholder': '在这里粘贴 TypeScript…',
     'input.language': '语言',
+    'format.label': '格式化',
+    'format.running': '正在格式化…',
+    'format.changed': '已格式化。',
+    'format.unchanged': '代码已经是格式化后的样子，无需更改。',
+    'format.options': '格式化选项',
+    'format.option.semi': '分号',
+    'format.option.quote': '引号',
+    'format.quote.single': '单引号',
+    'format.quote.double': '双引号',
+    'format.option.tabWidth': '缩进宽度',
+    'format.option.printWidth': '行宽',
+    'format.option.trailingComma': '尾随逗号',
+    'format.trailingComma.none': '不写',
+    'format.trailingComma.es5': '仅 ES5',
+    'format.trailingComma.all': '全部',
+    'format.option.useTabs': '使用制表符缩进',
+    'format.option.bracketSpacing': '括号内留空格',
+    'format.option.arrowParens': '箭头函数括号',
+    'format.arrowParens.always': '总是',
+    'format.arrowParens.avoid': '省略',
     'output.label': '着色结果',
     'output.legend': '角色',
     'output.palette': '配色',
@@ -176,6 +219,8 @@ export const MESSAGES = {
     'status.empty': '粘贴代码开始。',
     'status.error': '无法分析输入内容。',
     'status.parseError': '输入未能完整解析，着色结果不完整。',
+    'diagnostic.format.failed': '格式化失败：{detail}',
+    'diagnostic.format.partMissing': '格式化器缺少组件：{detail}',
     'role.definition': '定义',
     'role.call': '调用',
     'role.type-reference': '类型引用',
@@ -246,6 +291,16 @@ export function findingRuleLabel(locale: Locale, rule: FindingRule): string {
 /** The catalogue name of a severity. */
 export function findingSeverityLabel(locale: Locale, severity: FindingSeverity): string {
   return t(locale, `findings.severity.${severity}` as MessageKey)
+}
+
+/**
+ * The sentence that reports a diagnostic.
+ *
+ * The detail fills the placeholder, so the sentence says what went wrong in
+ * the language the reader is reading in, and the tool's own words stay whole.
+ */
+export function diagnosticExplanation(locale: Locale, diagnostic: Diagnostic): string {
+  return tWith(locale, `diagnostic.${diagnostic.code}` as MessageKey, { detail: diagnostic.detail })
 }
 
 /**

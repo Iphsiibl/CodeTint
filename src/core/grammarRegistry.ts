@@ -68,3 +68,37 @@ export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
 }
 
 export const LANGUAGE_IDS = Object.keys(GRAMMARS) as LanguageId[]
+
+/**
+ * The languages the formatter can format.
+ *
+ * The formatter knows the four languages of v1. The analysis knows the
+ * languages that have a grammar, and each of those names the one it is
+ * formatted with; a language without a grammar is never formatted, because
+ * there is nothing to format it as.
+ */
+export type FormatLanguageId = 'typescript' | 'tsx' | 'javascript' | 'json'
+
+export type FormatSpec = {
+  /**
+   * The file name Prettier infers the parser from.
+   *
+   * Prettier reads the extension of the file name and picks the parser that
+   * goes with it. The name carries no path and no folder: `source.tsx` is a
+   * TSX file wherever it sits, and a TSX file is parsed differently from a TS
+   * one, so the extension is the whole of the decision.
+   */
+  filepath: string
+}
+
+export const FORMAT_SPECS: Record<FormatLanguageId, FormatSpec> = {
+  typescript: { filepath: 'source.ts' },
+  tsx: { filepath: 'source.tsx' },
+  javascript: { filepath: 'source.js' },
+  json: { filepath: 'source.json' },
+}
+
+/** Which of the formatter's languages each language with a grammar is formatted as. */
+export const FORMAT_LANGUAGE_FOR: Record<LanguageId, FormatLanguageId> = {
+  typescript: 'typescript',
+}

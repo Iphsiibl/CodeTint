@@ -72,6 +72,17 @@ function findingAtTheEnd(): string {
   ].join('\n')
 }
 
+/**
+ * The code the formatter test pastes in, and what it should come out as.
+ *
+ * The expected text is written out here rather than produced by Prettier
+ * inside the test: a test that asks the tool what it should say proves
+ * nothing.
+ */
+const MESSY_SOURCE = 'const   answer=42\nfunction  twice(n){return n*2}\n'
+const FORMATTED_SOURCE = 'const answer = 42;\nfunction twice(n) {\n  return n * 2;\n}\n'
+const FORMATTED_WITHOUT_SEMICOLONS = 'const answer = 42\nfunction twice(n) {\n  return n * 2\n}\n'
+
 test.describe('the tinted output', () => {
   test.beforeEach(async ({ page }) => {
     await openApp(page)
@@ -279,6 +290,72 @@ test.describe('the findings', () => {
     expect(anchorBox, 'the finding has an anchor in the output').not.toBeNull()
     expect(anchorBox?.y).toBeGreaterThanOrEqual(viewBox?.y ?? 0)
     expect(anchorBox?.y).toBeLessThan((viewBox?.y ?? 0) + (viewBox?.height ?? 0))
+  })
+})
+
+test.describe('the formatter', () => {
+  test.beforeEach(async ({ page }) => {
+    await openApp(page)
+  })
+
+  test('formats the pasted code, and analyses the formatted text', async ({ page }) => {
+    await page.getByTestId('source-input').fill(MESSY_SOURCE)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await page.getByTestId('format-button').click()
+    await expect(page.getByTestId('format-status')).toContainText('Formatted')
+
+    // The source is the formatted text now.
+    await expect(page.getByTestId('source-input')).toHaveValue(FORMATTED_SOURCE)
+
+    // And the output shows it, character for character.
+    await expect(async () => {
+      const shown = await page.getByTestId('code-view').evaluate((node) => node.textContent)
+      expect(shown).toBe(FORMATTED_SOURCE)
+    }).toPass()
+
+    // The offsets point at the text on screen: the outline names the
+    // declaration site, and the declaration starts where the formatted text
+    // says it does.
+    const shown = await page.getByTestId('code-view').evaluate((node) => node.textContent)
+    const start = Number(await outlineEntry(page, 'twice').getAttribute('data-start'))
+    expect(shown.slice(start, start + 'function'.length)).toBe('function')
+  })
+
+  test('says so when there is nothing to change', async ({ page }) => {
+    await page.getByTestId('source-input').fill(FORMATTED_SOURCE)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await page.getByTestId('format-button').click()
+    await expect(page.getByTestId('format-status')).toContainText('Already formatted')
+  })
+
+  test('reports a file it cannot format, and keeps analysing it', async ({ page }) => {
+    await page.getByTestId('source-input').fill('const broken = {')
+    await expect(page.getByTestId('status')).toContainText('did not parse')
+
+    await page.getByTestId('format-button').click()
+    await expect(page.getByTestId('format-status')).toContainText('The formatting failed')
+
+    // The analysis still ran, on the text that was pasted.
+    const shown = await page.getByTestId('code-view').evaluate((node) => node.textContent)
+    expect(shown).toContain('const broken')
+  })
+
+  test('applies the options the reader chooses', async ({ page }) => {
+    await page.getByTestId('source-input').fill(MESSY_SOURCE)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await page.getByTestId('format-options-summary').click()
+    await page.getByTestId('format-option-semi').uncheck()
+
+    await page.getByTestId('format-button').click()
+    await expect(page.getByTestId('format-status')).toContainText('Formatted')
+
+    await expect(async () => {
+      const shown = await page.getByTestId('code-view').evaluate((node) => node.textContent)
+      expect(shown).toBe(FORMATTED_WITHOUT_SEMICOLONS)
+    }).toPass()
   })
 })
 

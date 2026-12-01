@@ -1,17 +1,18 @@
 /**
- * The main thread's side of the analysis worker.
+ * The main thread's side of the worker.
  *
  * One worker is created lazily and reused. Every request carries an id, and
  * the reply is matched to it, so a slow request cannot deliver its result
  * over a newer one.
  */
-import type { LanguageId } from '../core/grammarRegistry'
+import type { FormatOptions, FormatResult } from '../core/format'
+import type { FormatLanguageId, LanguageId } from '../core/grammarRegistry'
 import { CORE_WASM_PATH } from '../core/grammarRegistry'
 import type { AnalysisResult } from '../core/types'
-import type { AnalyzeRequest, AnalyzeResponse } from './protocol'
+import type { AnalyzeRequest, FormatRequest, WorkerResponse } from './protocol'
 
 type Pending = {
-  resolve: (result: AnalysisResult) => void
+  resolve: (value: unknown) => void
   reject: (error: Error) => void
 }
 
@@ -25,16 +26,19 @@ function assetBase(): string {
 
 function ensureWorker(): Worker {
   if (worker) return worker
-  const created = new Worker(new URL('./analyze.worker.ts', import.meta.url), {
+  const created = new Worker(new URL('./codetint.worker.ts', import.meta.url), {
     type: 'module',
   })
   created.addEventListener('message', (event: MessageEvent) => {
-    const response = event.data as AnalyzeResponse
+    const response = event.data as WorkerResponse
     const entry = pending.get(response.requestId)
     if (!entry) return
     pending.delete(response.requestId)
-    if (response.type === 'result') entry.resolve(response.result)
-    else entry.reject(new Error(response.message))
+    if (response.type === 'result' || response.type === 'format-result') {
+      entry.resolve(response.result)
+    } else {
+      entry.reject(new Error(response.message))
+    }
   })
   created.addEventListener('error', (event) => {
     for (const [, entry] of pending) entry.reject(new Error(event.message || 'worker failed'))
@@ -57,7 +61,41 @@ export function analyzeInWorker(source: string, language: LanguageId): Promise<A
     coreWasmUrl: new URL(CORE_WASM_PATH, assetBase()).href,
   }
   return new Promise<AnalysisResult>((resolve, reject) => {
-    pending.set(requestId, { resolve, reject })
+    pending.set(requestId, {
+      resolve: (value) => resolve(value as AnalysisResult),
+      reject,
+    })
+    instance.postMessage(request)
+  })
+}
+
+/**
+ * Format a Source in the worker.
+ *
+ * The result carries the formatted text, whether the formatting changed
+ * anything, and what went wrong: a failure is a diagnostic, not an exception,
+ * so the reply always arrives.
+ */
+export function formatInWorker(
+  source: string,
+  language: FormatLanguageId,
+  options: FormatOptions,
+): Promise<FormatResult> {
+  const instance = ensureWorker()
+  const requestId = nextRequestId++
+  const request: FormatRequest = {
+    type: 'format',
+    requestId,
+    source,
+    language,
+    options,
+    assetBase: assetBase(),
+  }
+  return new Promise<FormatResult>((resolve, reject) => {
+    pending.set(requestId, {
+      resolve: (value) => resolve(value as FormatResult),
+      reject,
+    })
     instance.postMessage(request)
   })
 }

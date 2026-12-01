@@ -145,6 +145,97 @@ textarea {
   tab-size: 2;
 }
 
+/*
+ * The format bar sits under the source: the button that formats it, and what
+ * the last format did. A failure is shown here rather than thrown away.
+ */
+.format-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.format-button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+
+.format-button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.format-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.format-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.format-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.format-diagnostic {
+  color: var(--error);
+}
+
+/*
+ * The options are folded away until they are wanted: the reader is here to
+ * read code, not to configure a formatter.
+ */
+.format-options {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.format-options summary {
+  cursor: pointer;
+}
+
+.format-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.format-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* A switch reads as one line: the box and what it switches. */
+.format-option-toggle {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.format-option input[type='number'] {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+}
+
 .code-view {
   margin: 0;
   min-height: 24rem;

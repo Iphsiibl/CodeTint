@@ -12,13 +12,24 @@
  * `prototypes/queries/nvim/` (see `prototypes/README.md` for provenance and
  * licensing). CodeTint's own rules live in `src/core/queries/authored/`.
  *
+ * The browser bundle of Prettier is four files as well, and for the same
+ * reason: the standalone formatter and the three plugins that carry the
+ * parsers and the printers are fetched when the reader asks for a format, not
+ * with the page.
+ *
  * The build (`vite.config.ts`) and the tests (`tests/helpers/assets.ts`) both
  * read this map, so they can never disagree about what the site ships.
  */
+import { PRETTIER_ASSETS } from '../src/core/format'
+
 export const ASSETS: Record<string, string> = {
   'codetint/wasm/web-tree-sitter.wasm': 'node_modules/web-tree-sitter/web-tree-sitter.wasm',
   'codetint/wasm/typescript.wasm':
     'node_modules/tree-sitter-typescript/tree-sitter-typescript.wasm',
+  [PRETTIER_ASSETS.standalone]: 'node_modules/prettier/standalone.mjs',
+  [PRETTIER_ASSETS.estree]: 'node_modules/prettier/plugins/estree.mjs',
+  [PRETTIER_ASSETS.typescript]: 'node_modules/prettier/plugins/typescript.mjs',
+  [PRETTIER_ASSETS.babel]: 'node_modules/prettier/plugins/babel.mjs',
   'codetint/queries/nvim/ecma__highlights.scm': 'prototypes/queries/nvim/ecma__highlights.scm',
   'codetint/queries/nvim/typescript__highlights.scm':
     'prototypes/queries/nvim/typescript__highlights.scm',
@@ -29,4 +40,17 @@ export const ASSETS: Record<string, string> = {
     'src/core/queries/authored/typescript-outline.scm',
   'codetint/queries/authored/typescript-findings.scm':
     'src/core/queries/authored/typescript-findings.scm',
+}
+
+/**
+ * The MIME type an asset is served with.
+ *
+ * The wasm has to be `application/wasm` for the browser to accept it as
+ * WebAssembly, and the files of the Prettier bundle have to be a JavaScript
+ * type for the browser to accept them as modules. Everything else is text.
+ */
+export function contentTypeFor(path: string): string {
+  if (path.endsWith('.wasm')) return 'application/wasm'
+  if (path.endsWith('.mjs') || path.endsWith('.js')) return 'text/javascript; charset=utf-8'
+  return 'text/plain; charset=utf-8'
 }

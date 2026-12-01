@@ -210,17 +210,43 @@ export type Finding = {
 }
 
 /**
+ * The problems the processing itself can have.
+ *
+ * The glossary's `Diagnostic` is a non-fatal problem with the processing
+ * itself: a file that did not parse, a formatter that is missing a part. The
+ * reader is told about it, and the processing carries on.
+ */
+export const DIAGNOSTIC_CODES = ['format.failed', 'format.partMissing'] as const
+
+export type DiagnosticCode = (typeof DIAGNOSTIC_CODES)[number]
+
+export type Diagnostic = {
+  /** What kind of problem this is. */
+  code: DiagnosticCode
+  /** What went wrong, in the tool's own words. */
+  detail: string
+}
+
+/**
  * The output of one analysis.
  *
  * The glossary's `AnalysisResult` is the complete output of one analysis:
  * formatted text, segments, outline, findings and diagnostics. This is that
  * result, delivered as the tickets land. The tint and the outline (#3) ship
- * here; the findings (#4), the formatted text (#5) and the diagnostics (#11)
- * add their members to this same type.
+ * here; the findings (#4) and the formatted text (#5) add their members to
+ * this same type, and the diagnostics (#11) add theirs.
  */
 export type AnalysisResult = {
   /** The language the Source was analysed as. */
   language: LanguageId
+  /**
+   * The text that was analysed.
+   *
+   * The offsets in the segments, the outline and the findings are offsets
+   * into this text, so it travels with them: the interface shows this text,
+   * and every place it points at is a place in it.
+   */
+  text: string
   /** The tinted Source. Segments tile it exactly: no gaps, no overlap. */
   segments: Segment[]
   /** The skeleton of the Source: what it defines, and what that contains. */

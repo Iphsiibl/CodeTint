@@ -2,26 +2,24 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
-import { ASSETS } from './config/assets'
+import { ASSETS, contentTypeFor } from './config/assets'
 
 function codetintAssets(): Plugin {
   return {
     name: 'codetint-assets',
     configureServer(server) {
       server.middlewares.use('/codetint/', (req, res, next) => {
-        const requested = decodeURIComponent((req.url ?? '').split('?')[0] ?? '').replace(
-          /^\/codetint\//,
-          '',
-        )
+        // The mount path is stripped before the handler runs, so what is left
+        // is the asset's own path: `/wasm/typescript.wasm`, say. The map is
+        // keyed by the whole path the site serves the asset at.
+        const own = decodeURIComponent((req.url ?? '').split('?')[0] ?? '').replace(/^\//, '')
+        const requested = `codetint/${own}`
         const file = ASSETS[requested]
         if (!file) {
           next()
           return
         }
-        res.setHeader(
-          'Content-Type',
-          requested.endsWith('.wasm') ? 'application/wasm' : 'text/plain; charset=utf-8',
-        )
+        res.setHeader('Content-Type', contentTypeFor(requested))
         res.setHeader('Cache-Control', 'no-cache')
         res.end(readFileSync(resolve(file)))
       })

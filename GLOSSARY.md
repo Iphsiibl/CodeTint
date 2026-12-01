@@ -4,15 +4,16 @@ CodeTint's domain vocabulary. Terms are resolved here; use them verbatim in spec
 
 ## Source & pipeline
 
-| Term                   | Meaning                                                                                                        |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Source**             | The raw text the user pastes into the input area. Unformatted.                                                 |
-| **Language**           | The programming language or data format a Source is written in, uniquely identified by a `LanguageId`.         |
-| **Language detection** | Inferring the `LanguageId` of a Source. Detection is always overridable by the user.                           |
-| **Pipeline**           | The fixed processing order: Source → Parse → Annotate → AnalysisResult. Format is a separate, optional step.   |
-| **Format**             | Re-laying-out whitespace and indentation with Prettier. A separate step, never a precondition of the pipeline. |
-| **Parse**              | Turning Source into a syntax tree with tree-sitter, for tinting and structure extraction.                      |
-| **Annotate**           | Layering semantic roles, structure outline and findings onto the syntax tree.                                  |
+| Term                   | Meaning                                                                                                                                       |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source**             | The raw text the user pastes into the input area. Unformatted.                                                                                |
+| **Language**           | The programming language or data format a Source is written in, uniquely identified by a `LanguageId`.                                        |
+| **Language detection** | Inferring the `LanguageId` of a Source. Detection is always overridable by the user.                                                          |
+| **Pipeline**           | The fixed processing order: Source → Parse → Annotate → AnalysisResult. Format is a separate, optional step.                                  |
+| **Format**             | Re-laying-out whitespace and indentation with Prettier. A separate step, never a precondition of the pipeline.                                |
+| **Format options**     | The style a Format applies: semicolons, quote style, indent width, print width, trailing commas, tabs, bracket spacing and arrow parentheses. |
+| **Parse**              | Turning Source into a syntax tree with tree-sitter, for tinting and structure extraction.                                                     |
+| **Annotate**           | Layering semantic roles, structure outline and findings onto the syntax tree.                                                                 |
 
 ## Result
 

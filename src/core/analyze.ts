@@ -65,6 +65,7 @@ export function analyze(
 
   return {
     language,
+    text: source,
     segments,
     outline: buildOutline(tree.rootNode, grammar.outlineQuery, lines),
     findings: buildFindings(tree.rootNode, grammar.findingQuery, lines),

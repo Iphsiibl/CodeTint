@@ -1,14 +1,27 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { LANGUAGE_IDS, type LanguageId } from './core/grammarRegistry'
-import type { AnalysisResult, OutlineNode } from './core/types'
-import { roleLabel, t, LOCALES, type Locale, type MessageKey } from './i18n/messages'
+import { reasonOf } from './core/errors'
+import { DEFAULT_FORMAT_OPTIONS, type FormatOptions } from './core/format'
+import { FORMAT_LANGUAGE_FOR, LANGUAGE_IDS, type LanguageId } from './core/grammarRegistry'
+import type { AnalysisResult, Diagnostic, OutlineNode } from './core/types'
+import {
+  diagnosticExplanation,
+  roleLabel,
+  t,
+  LOCALES,
+  type Locale,
+  type MessageKey,
+} from './i18n/messages'
 import { getPalette, PALETTES } from './palette/palettes'
 import { CodeView } from './ui/CodeView'
-import { capFindings, FindingsPanel, type SeverityFilter } from './ui/FindingsPanel'
+import { FindingsPanel, capFindings, type SeverityFilter } from './ui/FindingsPanel'
+import { FormatOptionsPanel } from './ui/FormatOptionsPanel'
 import { OutlinePanel } from './ui/OutlinePanel'
-import { analyzeInWorker } from './worker/client'
+import { analyzeInWorker, formatInWorker } from './worker/client'
 
 type Status = 'empty' | 'analysing' | 'ready' | 'error'
+
+/** What the last format did. */
+type FormatState = 'idle' | 'running' | 'changed' | 'unchanged' | 'failed'
 
 /** How far above the place an entry names the output stops. */
 const SCROLL_MARGIN = 4
@@ -24,7 +37,11 @@ export default function App() {
   const [status, setStatus] = useState<Status>('empty')
   const [error, setError] = useState<string | null>(null)
   const [severity, setSeverity] = useState<SeverityFilter>('all')
+  const [formatOptions, setFormatOptions] = useState<FormatOptions>(DEFAULT_FORMAT_OPTIONS)
+  const [formatState, setFormatState] = useState<FormatState>('idle')
+  const [formatDiagnostics, setFormatDiagnostics] = useState<Diagnostic[]>([])
   const requestId = useRef(0)
+  const formatRequestId = useRef(0)
   const codeViewRef = useRef<HTMLPreElement>(null)
 
   const palette = useMemo(() => getPalette(paletteId), [paletteId])
@@ -59,7 +76,7 @@ export default function App() {
       (reason: unknown) => {
         if (id !== requestId.current) return
         setResult(null)
-        setError(reason instanceof Error ? reason.message : String(reason))
+        setError(reasonOf(reason))
         setStatus('error')
       },
     )
@@ -69,6 +86,44 @@ export default function App() {
     const handle = setTimeout(() => run(source, language), 200)
     return () => clearTimeout(handle)
   }, [run, source, language])
+
+  /**
+   * Format the source.
+   *
+   * The formatted text goes back into the source, and the analysis runs again
+   * against it: the offsets then refer to the text on screen, which is the
+   * whole point of formatting being a separate step (spec, "The core seam").
+   *
+   * A failure is a diagnostic, not an exception. The source keeps the text it
+   * had, so the analysis still runs on it.
+   */
+  const runFormat = useCallback(() => {
+    if (source.trim() === '') return
+    const id = ++formatRequestId.current
+    setFormatState('running')
+    setFormatDiagnostics([])
+    formatInWorker(source, FORMAT_LANGUAGE_FOR[language], formatOptions).then(
+      (outcome) => {
+        if (id !== formatRequestId.current) return
+        setFormatDiagnostics(outcome.diagnostics)
+        if (outcome.diagnostics.length > 0) {
+          setFormatState('failed')
+          return
+        }
+        if (!outcome.changed) {
+          setFormatState('unchanged')
+          return
+        }
+        setFormatState('changed')
+        setSource(outcome.text)
+      },
+      (reason: unknown) => {
+        if (id !== formatRequestId.current) return
+        setFormatState('failed')
+        setFormatDiagnostics([{ code: 'format.failed', detail: reasonOf(reason) }])
+      },
+    )
+  }, [source, language, formatOptions])
 
   const stats = result?.stats
 
@@ -166,12 +221,49 @@ export default function App() {
           <h2>{t(locale, 'input.label')}</h2>
           <textarea
             value={source}
-            onChange={(event) => setSource(event.target.value)}
+            onChange={(event) => {
+              setSource(event.target.value)
+              // What the last format did says nothing about the new text.
+              setFormatState('idle')
+              setFormatDiagnostics([])
+            }}
             placeholder={t(locale, 'input.placeholder')}
             spellCheck={false}
             data-testid="source-input"
             aria-label={t(locale, 'input.label')}
           />
+
+          <div className="format-bar">
+            <button
+              type="button"
+              className="format-button"
+              data-testid="format-button"
+              onClick={runFormat}
+              disabled={formatState === 'running' || source.trim() === ''}
+            >
+              {t(locale, 'format.label')}
+            </button>
+            <span className="format-status" data-testid="format-status" role="status">
+              {formatState === 'running' && t(locale, 'format.running')}
+              {formatState === 'changed' && t(locale, 'format.changed')}
+              {formatState === 'unchanged' && t(locale, 'format.unchanged')}
+              {formatState === 'failed' &&
+                formatDiagnostics.map((diagnostic) => (
+                  <span className="format-diagnostic" key={diagnostic.code}>
+                    {diagnosticExplanation(locale, diagnostic)}
+                  </span>
+                ))}
+            </span>
+          </div>
+
+          <details className="format-options">
+            <summary data-testid="format-options-summary">{t(locale, 'format.options')}</summary>
+            <FormatOptionsPanel
+              options={formatOptions}
+              onChange={setFormatOptions}
+              locale={locale}
+            />
+          </details>
         </section>
 
         <section className="panel">
@@ -193,7 +285,7 @@ export default function App() {
                   onSelect={(node) => scrollToOffset(node.start)}
                 />
                 <CodeView
-                  source={source}
+                  source={result.text}
                   segments={result.segments}
                   anchors={anchors}
                   palette={palette}

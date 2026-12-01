@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { FINDING_RULES, FINDING_SEVERITIES, OUTLINE_KINDS, SEMANTIC_ROLES } from '../src/core/types'
+import {
+  DIAGNOSTIC_CODES,
+  FINDING_RULES,
+  FINDING_SEVERITIES,
+  OUTLINE_KINDS,
+  SEMANTIC_ROLES,
+} from '../src/core/types'
 import {
   LOCALES,
   MESSAGES,
+  diagnosticExplanation,
   findingExplanation,
   findingRuleLabel,
   findingSeverityLabel,
@@ -71,6 +78,18 @@ describe('the message catalogue', () => {
         const explanation = findingExplanation(locale, rule, { actual: 4, limit: 4 })
         expect(explanation.trim().length, `${locale}.${rule}`).toBeGreaterThan(0)
         expect(explanation, `${locale}.${rule}`).not.toContain('{')
+      }
+    }
+  })
+
+  it('reports every diagnostic in every locale', () => {
+    // A diagnostic the reader cannot read is a diagnostic the reader does not
+    // have.
+    for (const locale of LOCALES) {
+      for (const code of DIAGNOSTIC_CODES) {
+        const explanation = diagnosticExplanation(locale, { code, detail: 'the detail' })
+        expect(explanation.trim().length, `${locale}.${code}`).toBeGreaterThan(0)
+        expect(explanation, `${locale}.${code}`).not.toContain('{')
       }
     }
   })

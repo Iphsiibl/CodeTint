@@ -54,7 +54,23 @@ plan; each issue is one vertical slice of the product.
   rate. The panel caps what it renders at 100 entries of each kind, filters by
   severity, and a click on a finding jumps to the line it names.
 
-Still to come: formatting (#5), the other three languages (#6–#8), sharing and
+- [#5](https://github.com/Iphsiibl/CodeTint/issues/5) — the pasted code can be
+  formatted with Prettier, on demand. The formatter is ready for the four
+  languages of v1 — TypeScript, TSX, JavaScript and JSON — and TypeScript is
+  the one the interface offers today, because it is the one with a grammar;
+  the other three arrive with their own tickets. It is Prettier's own
+  standalone build with the plugins it needs — estree, typescript and babel —
+  carried as the four files of the v1 bundle, 1.53 MB, and fetched the first
+  time a format is asked for, so the page still ships no formatter payload. A
+  part that fails to load is named in a diagnostic rather than swallowed. The
+  formatted text goes back into the source and the analysis runs again
+  against it, so every offset points at the text on screen. Code that is
+  already formatted is reported as needing no change, a file that does not
+  parse produces a diagnostic instead of an exception, and the style —
+  semicolons, quotes, indent width, line width, trailing commas, tabs,
+  bracket spacing and arrow parentheses — is the reader's to choose.
+
+Still to come: the other three languages (#6–#8), sharing and
 the palette choice in the share link (#9), the rest of the palette and locale
 work (#10), the degradation policy (#11), offline (#12) and the deployment
 (#13).
@@ -86,22 +102,22 @@ typechecks and tests, and GitHub Actions runs them on every push.
 
 ## Repository layout
 
-| Path                  | What it is                                       |
-| --------------------- | ------------------------------------------------ |
-| `src/core/`           | The analysis: no DOM, no colours, no interface   |
-| `src/ui/`             | The page                                         |
-| `src/worker/`         | The analysis, off the main thread                |
-| `src/palette/`        | The role-to-colour mapping, as data              |
-| `src/i18n/`           | Every string the interface shows                 |
-| `config/`             | The asset map, shared by the build and the tests |
-| `tests/`              | The unit tests                                   |
-| `e2e/`                | The browser tests                                |
-| `docs/specs/`         | The spec and its evidence report                 |
-| `docs/agents/`        | How this repo's agent skills are configured      |
-| `prototypes/`         | The measurements the spec is based on            |
-| `GLOSSARY.md`         | The domain vocabulary                            |
-| `AGENTS.md`           | Where the agent skills find their configuration  |
-| `CODING_STANDARDS.md` | The rules a review enforces                      |
+| Path                  | What it is                                           |
+| --------------------- | ---------------------------------------------------- |
+| `src/core/`           | The analysis: no DOM, no colours, no interface       |
+| `src/ui/`             | The page                                             |
+| `src/worker/`         | The analysis and the formatting, off the main thread |
+| `src/palette/`        | The role-to-colour mapping, as data                  |
+| `src/i18n/`           | Every string the interface shows                     |
+| `config/`             | The asset map, shared by the build and the tests     |
+| `tests/`              | The unit tests                                       |
+| `e2e/`                | The browser tests                                    |
+| `docs/specs/`         | The spec and its evidence report                     |
+| `docs/agents/`        | How this repo's agent skills are configured          |
+| `prototypes/`         | The measurements the spec is based on                |
+| `GLOSSARY.md`         | The domain vocabulary                                |
+| `AGENTS.md`           | Where the agent skills find their configuration      |
+| `CODING_STANDARDS.md` | The rules a review enforces                          |
 
 ## Licence
 
