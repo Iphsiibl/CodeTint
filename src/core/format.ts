@@ -21,7 +21,9 @@
  * fetches it and hands it over, exactly as `loadGrammar` hands the grammar to
  * `analyze`.
  */
-import { FORMAT_SPECS, type FormatLanguageId } from './grammarRegistry'
+import { FORMAT_SPECS } from '../languages/registry'
+import type { FormatLanguageId } from '../languages/registry'
+import type { PrettierPartId } from '../languages/prettier'
 import { reasonOf } from './errors'
 import type { Diagnostic } from './types'
 
@@ -88,33 +90,6 @@ export type PrettierFormatOptions = FormatOptions & {
  */
 export type PrettierStandalone = {
   format(source: string, options: PrettierFormatOptions): Promise<string>
-}
-
-/**
- * The parts of the browser bundle of Prettier.
- *
- * The bundle is four files: the standalone formatter, and the three plugins
- * that carry the parsers and the printers. The `estree` plugin is required by
- * every language: it holds the printers, and it holds the language list the
- * parser is inferred from.
- */
-export const PRETTIER_PART_IDS = ['standalone', 'estree', 'typescript', 'babel'] as const
-
-export type PrettierPartId = (typeof PRETTIER_PART_IDS)[number]
-
-/**
- * Where each part of the browser bundle of Prettier lives.
- *
- * The paths are the ones the site serves the files at. The map from those
- * paths to the files in the repository is the asset map's business
- * (`config/assets.ts`), and it reads these paths from here, so the two can
- * never disagree about what the site ships.
- */
-export const PRETTIER_ASSETS: Record<PrettierPartId, string> = {
-  standalone: 'codetint/prettier/standalone.mjs',
-  estree: 'codetint/prettier/estree.mjs',
-  typescript: 'codetint/prettier/typescript.mjs',
-  babel: 'codetint/prettier/babel.mjs',
 }
 
 /** A part of the bundle that did not load, and why it did not. */

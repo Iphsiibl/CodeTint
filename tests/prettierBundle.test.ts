@@ -10,13 +10,8 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { ASSETS } from '../config/assets'
-import {
-  DEFAULT_FORMAT_OPTIONS,
-  PRETTIER_ASSETS,
-  PRETTIER_PART_IDS,
-  formatSource,
-  type FormatBundle,
-} from '../src/core/format'
+import { DEFAULT_FORMAT_OPTIONS, formatSource, type FormatBundle } from '../src/core/format'
+import { PRETTIER_ASSETS, PRETTIER_PART_IDS } from '../src/languages/prettier'
 import { loadPrettierBundle, type PrettierImporter } from '../src/core/loader'
 
 const repoRoot = resolve(__dirname, '..')
@@ -49,9 +44,11 @@ function failingAt(part: string): PrettierImporter {
 describe('the Prettier bundle', () => {
   it('asks for the four parts of the bundle, and each of them is an asset of the site', async () => {
     const asked: string[] = []
-    await loadPrettierBundle(assetBase, async (url) => {
-      asked.push(url)
-      return await fromDisk(url)
+    await loadPrettierBundle(assetBase, {
+      importer: async (url) => {
+        asked.push(url)
+        return await fromDisk(url)
+      },
     })
 
     expect(asked).toHaveLength(4)
@@ -62,7 +59,7 @@ describe('the Prettier bundle', () => {
   })
 
   it('loads a bundle that formats TypeScript and JavaScript', async () => {
-    const bundle: FormatBundle = await loadPrettierBundle(assetBase, fromDisk)
+    const bundle: FormatBundle = await loadPrettierBundle(assetBase, { importer: fromDisk })
 
     const typescript = await formatSource(
       'const   x=1',
@@ -84,7 +81,7 @@ describe('the Prettier bundle', () => {
   })
 
   it.each(PRETTIER_PART_IDS)('names the %s part when it does not load', async (part) => {
-    const bundle = await loadPrettierBundle(assetBase, failingAt(part))
+    const bundle = await loadPrettierBundle(assetBase, { importer: failingAt(part) })
     const result = await formatSource(
       'const x = 1;\n',
       'typescript',
@@ -100,9 +97,11 @@ describe('the Prettier bundle', () => {
   })
 
   it('names a part that loads but is not a plugin', async () => {
-    const bundle = await loadPrettierBundle(assetBase, async (url) => {
-      if (url.includes(PRETTIER_ASSETS.estree)) return { somethingElse: true }
-      return await fromDisk(url)
+    const bundle = await loadPrettierBundle(assetBase, {
+      importer: async (url) => {
+        if (url.includes(PRETTIER_ASSETS.estree)) return { somethingElse: true }
+        return await fromDisk(url)
+      },
     })
 
     expect(bundle.missing.map((entry) => entry.part)).toEqual(['estree'])

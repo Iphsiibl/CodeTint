@@ -23,7 +23,44 @@
  * `variable.member`), so a rule is resolved by the LONGEST dotted prefix that
  * names a known capture.
  */
-import type { Segment, SemanticRole } from './types'
+import type { Segment, SegmentFlag, SemanticRole } from './types'
+
+/**
+ * Round a part-of-total ratio to a percentage with two decimals.
+ *
+ * The tint and the coarse fallback both report percentages; they use this one
+ * definition so the two can never disagree about how a ratio is rounded.
+ */
+export function percentage(part: number, total: number): number {
+  return total === 0 ? 0 : +((part / total) * 100).toFixed(2)
+}
+
+/**
+ * Add a tile, merging it into the previous one when it continues it.
+ *
+ * Adjacent tiles with the same role and the same flags are one tile: the
+ * segments tile the source exactly, and a merge must not hide a gap.
+ */
+export function mergeTiles(
+  segments: Segment[],
+  start: number,
+  end: number,
+  role: SemanticRole,
+  flags: readonly SegmentFlag[] = [],
+): void {
+  const previous = segments[segments.length - 1]
+  if (
+    previous !== undefined &&
+    previous.end === start &&
+    previous.role === role &&
+    previous.flags.length === flags.length &&
+    previous.flags.every((flag, index) => flag === flags[index])
+  ) {
+    previous.end = end
+    return
+  }
+  segments.push({ start, end, role, flags: [...flags] })
+}
 
 /**
  * capture name -> { role, tier }.
@@ -334,14 +371,9 @@ export function paintTree(
     if (node.childCount === 0) {
       const role = leafRole.get(node.id) ?? 'unknown'
       if (node.startIndex > cursor) {
-        segments.push({ start: cursor, end: node.startIndex, role: 'unknown', flags: ['gap'] })
+        mergeTiles(segments, cursor, node.startIndex, 'unknown', ['gap'])
       }
-      const last = segments[segments.length - 1]
-      if (last && last.role === role && last.end === node.startIndex && last.flags.length === 0) {
-        last.end = node.endIndex
-      } else {
-        segments.push({ start: node.startIndex, end: node.endIndex, role, flags: [] })
-      }
+      mergeTiles(segments, node.startIndex, node.endIndex, role)
       cursor = node.endIndex
       return
     }
@@ -352,7 +384,7 @@ export function paintTree(
   }
   collect(root)
   if (cursor < root.endIndex) {
-    segments.push({ start: cursor, end: root.endIndex, role: 'unknown', flags: ['gap'] })
+    mergeTiles(segments, cursor, root.endIndex, 'unknown', ['gap'])
   }
 
   return {
@@ -360,8 +392,8 @@ export function paintTree(
     stats: {
       leaves,
       coloured,
-      colouredPct: +((coloured / leaves) * 100).toFixed(2),
-      unknownPct: +(100 - (coloured / leaves) * 100).toFixed(2),
+      colouredPct: percentage(coloured, leaves),
+      unknownPct: percentage(leaves - coloured, leaves),
       unknownExplicit,
       unknownGap,
       roleCounts: Object.fromEntries(

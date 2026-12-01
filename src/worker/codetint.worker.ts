@@ -12,10 +12,23 @@
  * requests.
  */
 import { analyze } from '../core/analyze'
+import { evaluateBudget } from '../core/budget'
 import { reasonOf } from '../core/errors'
-import { formatSource, type FormatBundle } from '../core/format'
-import { loadGrammar, loadPrettierBundle } from '../core/loader'
+import { formatSource, type FormatBundle, type FormatResult } from '../core/format'
+import {
+  createLoader,
+  loadPrettierBundle,
+  type AssetReader,
+  type LoadedGrammar,
+  type Loader,
+} from '../core/loader'
+import type { AnalysisLanguage, Diagnostic } from '../core/types'
+import { detectLanguage } from '../languages/detect'
+import type { LanguageDetection } from '../languages/language'
+import { browserCacheStorage, createCachedAssetReader, createCachedImporter } from './assetCache'
 import type {
+  AnalysisPhase,
+  AnalysisTimings,
   AnalyzeRequest,
   AnalyzeResponse,
   FormatRequest,
@@ -30,6 +43,33 @@ type WorkerScope = {
 
 const scope = self as unknown as WorkerScope
 
+/**
+ * The reader the runtime assets come through.
+ *
+ * A production build reads through the Cache API, so a language used once is
+ * served from disk on every later visit and still works offline. The dev
+ * server reads from the network: editing a query file must take effect on the
+ * next reload, and a cache would hide the edit.
+ */
+const readAsset: AssetReader | undefined = import.meta.env.PROD
+  ? createCachedAssetReader({ storage: browserCacheStorage() })
+  : undefined
+
+/** The formatter's importer, cache-first when there is a cache reader. */
+const importPrettier = readAsset === undefined ? undefined : createCachedImporter(readAsset)
+
+/** The grammar loader for this worker's lifetime. */
+let loader: Loader | null = null
+
+function getLoader(assetBase: string, coreWasmUrl: string): Loader {
+  loader ??= createLoader({
+    assetBase,
+    coreWasmUrl,
+    ...(readAsset === undefined ? {} : { readAsset }),
+  })
+  return loader
+}
+
 /** The Prettier bundle, once it has been fetched whole. */
 let bundle: FormatBundle | null = null
 
@@ -42,27 +82,84 @@ let bundle: FormatBundle | null = null
  */
 async function getBundle(assetBase: string): Promise<FormatBundle> {
   if (bundle !== null) return bundle
-  const loaded = await loadPrettierBundle(assetBase)
+  const loaded = await loadPrettierBundle(
+    assetBase,
+    importPrettier === undefined ? {} : { importer: importPrettier },
+  )
   if (loaded.format !== null && loaded.missing.length === 0) bundle = loaded
   return loaded
 }
 
+/** Tell the interface which half of the analysis it is waiting for. */
+function report(requestId: number, phase: AnalysisPhase): void {
+  scope.postMessage({ type: 'progress', requestId, phase })
+}
+
 async function handleAnalyze(request: AnalyzeRequest): Promise<AnalyzeResponse> {
-  const grammar = await loadGrammar(request.language, {
-    assetBase: request.assetBase,
-    coreWasmUrl: request.coreWasmUrl,
-  })
-  const result = analyze(request.source, request.language, grammar)
-  return { type: 'result', requestId: request.requestId, result }
+  let language: AnalysisLanguage
+  let detection: LanguageDetection | null = null
+  if (request.language === 'auto') {
+    detection = detectLanguage(request.source)
+    language = detection.language ?? 'unknown'
+  } else {
+    language = request.language
+  }
+
+  let grammar: LoadedGrammar | null = null
+  let grammarMs = 0
+  let grammarState: AnalysisTimings['grammar'] = 'skipped'
+  if (language !== 'unknown') {
+    const instance = getLoader(request.assetBase, request.coreWasmUrl)
+    // A grammar already in the cache costs no load; say so instead of timing
+    // the cache hit as if it were work.
+    const cached = instance.getLoadedGrammar(language) !== undefined
+    report(request.requestId, 'grammar')
+    const started = performance.now()
+    // A grammar that cannot be loaded is a runtime failure, not a reason to
+    // fail the analysis: the coarse tint still has something to say.
+    grammar = await instance.loadGrammar(language).catch(() => null)
+    grammarMs = Math.round(performance.now() - started)
+    grammarState = cached ? 'cached' : 'loaded'
+  }
+
+  report(request.requestId, 'analysing')
+  const started = performance.now()
+  const result = analyze(request.source, request.language, grammar, { detection })
+  const analysisMs = Math.round(performance.now() - started)
+  return {
+    type: 'result',
+    requestId: request.requestId,
+    result,
+    timings: { grammarMs, analysisMs, grammar: grammarState },
+  }
 }
 
 async function handleFormat(request: FormatRequest): Promise<FormatResponse> {
+  if (request.language === null) {
+    return refused(request, 'language.unknown', 'no candidate grammar was available')
+  }
+
+  const verdict = evaluateBudget(request.source)
+  if (verdict.over) {
+    return refused(request, 'input.tooLarge', verdict.detail)
+  }
+
   const result = await formatSource(
     request.source,
     request.language,
     request.options,
     await getBundle(request.assetBase),
   )
+  return { type: 'format-result', requestId: request.requestId, result }
+}
+
+/** A formatting refusal: the text is unchanged and a diagnostic says why. */
+function refused(request: FormatRequest, code: Diagnostic['code'], detail: string): FormatResponse {
+  const result: FormatResult = {
+    text: request.source,
+    changed: false,
+    diagnostics: [{ code, detail }],
+  }
   return { type: 'format-result', requestId: request.requestId, result }
 }
 

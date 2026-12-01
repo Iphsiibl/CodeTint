@@ -1,0 +1,164 @@
+[
+  {
+    "text": "name",
+    "occurrence": 0,
+    "role": "property",
+    "why": "an object key names a property, not a string"
+  },
+  {
+    "text": "codetint",
+    "occurrence": 0,
+    "role": "string",
+    "why": "a quoted value is a string"
+  },
+  {
+    "text": "\"name\"",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the quotes belong to the key they delimit"
+  },
+  {
+    "text": "version",
+    "occurrence": 0,
+    "role": "property",
+    "why": "every object key is a property"
+  },
+  {
+    "text": "3",
+    "occurrence": 0,
+    "role": "number",
+    "why": "a bare number is a number"
+  },
+  {
+    "text": "private",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a key whose value is a boolean is still a property"
+  },
+  {
+    "text": "true",
+    "occurrence": 0,
+    "role": "boolean",
+    "why": "a JSON boolean is a boolean"
+  },
+  {
+    "text": "license",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a key whose value is null is still a property"
+  },
+  {
+    "text": "null",
+    "occurrence": 0,
+    "role": "null",
+    "why": "the JSON null literal is null"
+  },
+  {
+    "text": "formatter",
+    "occurrence": 0,
+    "role": "string",
+    "why": "a string inside an array is a string"
+  },
+  {
+    "text": "highlighter",
+    "occurrence": 0,
+    "role": "string",
+    "why": "the second string in the same array is a string too"
+  },
+  {
+    "text": "dependencies",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a key whose value is an array of objects is a property"
+  },
+  {
+    "text": "alpha",
+    "occurrence": 0,
+    "role": "string",
+    "why": "a string inside an object in an array is a string"
+  },
+  {
+    "text": "level",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a key inside an object in an array is a property"
+  },
+  {
+    "text": "1",
+    "occurrence": 0,
+    "role": "number",
+    "why": "a number inside an object in an array is a number"
+  },
+  {
+    "text": "beta",
+    "occurrence": 0,
+    "role": "string",
+    "why": "the second array element is read the same way as the first"
+  },
+  {
+    "text": "2",
+    "occurrence": 0,
+    "role": "number",
+    "why": "the second number in the array is a number"
+  },
+  {
+    "text": "scripts",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a key whose value is a nested object is a property"
+  },
+  {
+    "text": "build",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a key inside a nested object is a property"
+  },
+  {
+    "text": "vite build",
+    "occurrence": 0,
+    "role": "string",
+    "why": "the value of a nested key is a string"
+  },
+  {
+    "text": "test",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the second key of the nested object is a property"
+  },
+  {
+    "text": "vitest run",
+    "occurrence": 0,
+    "role": "string",
+    "why": "the second value of the nested object is a string"
+  },
+  {
+    "text": ":",
+    "occurrence": 0,
+    "role": "punctuation",
+    "why": "the colon between a key and its value is punctuation"
+  },
+  {
+    "text": "{",
+    "occurrence": 0,
+    "role": "punctuation",
+    "why": "an object brace is punctuation"
+  },
+  {
+    "text": "[",
+    "occurrence": 0,
+    "role": "punctuation",
+    "why": "an array bracket is punctuation"
+  },
+  {
+    "text": ",",
+    "occurrence": 0,
+    "role": "punctuation",
+    "why": "the comma between members is punctuation"
+  },
+  {
+    "text": "\"codetint\"",
+    "occurrence": 0,
+    "role": "string",
+    "why": "the quotes belong to the string they delimit"
+  }
+]

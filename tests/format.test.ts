@@ -17,7 +17,7 @@ import babelPlugin from 'prettier/plugins/babel'
 import estreePlugin from 'prettier/plugins/estree'
 import typescriptPlugin from 'prettier/plugins/typescript'
 import { DEFAULT_FORMAT_OPTIONS, formatSource, type FormatBundle } from '../src/core/format'
-import type { FormatLanguageId } from '../src/core/grammarRegistry'
+import type { FormatLanguageId } from '../src/languages/registry'
 
 /**
  * The browser bundle of Prettier, assembled from the four files it is made

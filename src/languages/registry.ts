@@ -8,7 +8,7 @@
  * language is chosen is the right trade.
  */
 
-import type { LanguageId } from './types'
+import type { LanguageId } from './language'
 
 export type { LanguageId }
 
@@ -133,6 +133,18 @@ const JAVASCRIPT_RESTRICTIONS = {
   ...JSX_TAG_RESTRICTIONS,
 } as const
 
+/**
+ * Suppress the community JSON set's conceal capture.
+ *
+ * The community rule hides a string's quote characters in an editor
+ * (`("\"" @conceal (#set! conceal ""))`). CodeTint never conceals anything,
+ * and the rewrite drops the directive but keeps the capture - which would
+ * paint every quote as punctuation while the string it delimits keeps its own
+ * role. A quote is part of the string, so the capture is suppressed and the
+ * quote takes the role of the string around it.
+ */
+const JSON_RESTRICTIONS = { conceal: [] } as const
+
 export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
   typescript: {
     id: 'typescript',
@@ -197,6 +209,24 @@ export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
     findingQueries: ['codetint/queries/authored/javascript-findings.scm'],
     restrictions: JAVASCRIPT_RESTRICTIONS,
   },
+  json: {
+    id: 'json',
+    label: 'JSON',
+    wasm: 'codetint/wasm/json.wasm',
+    // JSON has its own community set. The authored file adds the two rules the
+    // community set leaves out: the key capture that outranks the string one,
+    // and a string capture that reaches a string in a nested array.
+    tintQueries: [
+      'codetint/queries/nvim/json__highlights.scm',
+      'codetint/queries/authored/json.scm',
+    ],
+    outlineQueries: ['codetint/queries/authored/json-outline.scm'],
+    // JSON has no functions, parameters or console; the smell rules that read
+    // the tree find nothing to measure. The long-line rule reads the source
+    // and runs for every language, so it needs no query of its own.
+    findingQueries: [],
+    restrictions: JSON_RESTRICTIONS,
+  },
 }
 
 export const LANGUAGE_IDS = Object.keys(GRAMMARS) as LanguageId[]
@@ -235,4 +265,5 @@ export const FORMAT_LANGUAGE_FOR: Record<LanguageId, FormatLanguageId> = {
   typescript: 'typescript',
   tsx: 'tsx',
   javascript: 'javascript',
+  json: 'json',
 }

@@ -194,6 +194,49 @@ textarea {
 }
 
 /*
+ * The share bar sits under the format bar. Copying the code and making a link
+ * are about the whole snippet, the way formatting is, so they share the bar's
+ * look rather than the controls of any one panel.
+ */
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/*
+ * The link is long and is meant to be taken as a whole: one line, its own
+ * scroll, selected on focus so a reader can copy it by hand if they want to.
+ */
+.share-link {
+  margin-top: 0.5rem;
+}
+
+.share-url {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+  font-size: 0.75rem;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+}
+
+.share-notice {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.share-notice-error {
+  color: var(--error);
+}
+
+/*
  * The options are folded away until they are wanted: the reader is here to
  * read code, not to configure a formatter.
  */
@@ -236,7 +279,8 @@ textarea {
   padding: 0.4rem 0.5rem;
 }
 
-.code-view {
+.code-view,
+.plain-text {
   margin: 0;
   min-height: 24rem;
   max-height: 32rem;
@@ -264,6 +308,87 @@ textarea {
   .output-body {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/*
+ * The view switch changes how the output is drawn, not what it means. Plain
+ * text is the fallback that works for a screen reader and a monochrome
+ * printer, and it is never more than one button away.
+ */
+.view-bar {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.view-button {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  cursor: pointer;
+}
+
+.view-button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.view-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/*
+ * The highlight is deliberately not a palette colour: it marks a selection,
+ * not a role, and it has to look the same in every palette. The background is
+ * a translucent grey so the role colour underneath survives, and the outline
+ * uses the segment's own colour so the mark still has an edge in a palette
+ * whose colours are close together.
+ */
+.segment-highlighted {
+  background: rgb(128 128 128 / 0.35);
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+/*
+ * The tooltip names the role under the pointer. It is positioned against the
+ * viewport and never takes the pointer, so it cannot flicker by being entered.
+ */
+.role-tooltip {
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  max-width: 20rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.role-tooltip-role {
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.role-tooltip-name {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 12rem;
 }
 
 .outline {
@@ -512,6 +637,57 @@ textarea {
 .status {
   min-height: 1.4rem;
   margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* A wait is visible, and it names what it is waiting for. */
+.spinner {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.05em;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The figures sit beside the state, separated but on the same line. */
+.timing {
+  margin-left: 0.75rem;
+}
+
+.timing + .timing {
+  margin-left: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    /* A still ring is still a wait: keep its shape, drop only the motion. */
+    border-top-color: color-mix(in srgb, currentColor 30%, transparent);
+  }
+}
+
+.detection {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.diagnostics {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
   font-size: 0.8rem;
   color: var(--text-muted);
 }

@@ -42,9 +42,23 @@ export type SemanticRole = (typeof SEMANTIC_ROLES)[number]
  * this union grows with it. TSX is the TypeScript grammar with JSX: there is
  * no separate JSX language, because there is no separate JSX grammar.
  * JavaScript has a grammar of its own, because its node names differ from
- * the TypeScript ones and its rules are its own.
+ * the TypeScript ones and its rules are its own. JSON has a small grammar of
+ * its own as well: the JSON grammar has no identifiers at all.
  */
-export type LanguageId = 'typescript' | 'tsx' | 'javascript'
+import type { BudgetVerdict } from './budget'
+import type { LanguageDetection, LanguageId } from '../languages/language'
+
+export type { LanguageId }
+
+/**
+ * The language a result says it was analysed as.
+ *
+ * `unknown` is the honest answer when no grammar matched the input or when the
+ * grammar that should have read it was not available. The result is still a
+ * full result: the coarse lexical tint below tiles the Source, the outline and
+ * the findings are empty rather than invented, and a diagnostic says why.
+ */
+export type AnalysisLanguage = LanguageId | 'unknown'
 
 /**
  * A flag on a Segment.
@@ -219,7 +233,13 @@ export type Finding = {
  * itself: a file that did not parse, a formatter that is missing a part. The
  * reader is told about it, and the processing carries on.
  */
-export const DIAGNOSTIC_CODES = ['format.failed', 'format.partMissing'] as const
+export const DIAGNOSTIC_CODES = [
+  'format.failed',
+  'format.partMissing',
+  'input.tooLarge',
+  'language.unknown',
+  'parse.failed',
+] as const
 
 export type DiagnosticCode = (typeof DIAGNOSTIC_CODES)[number]
 
@@ -228,6 +248,13 @@ export type Diagnostic = {
   code: DiagnosticCode
   /** What went wrong, in the tool's own words. */
   detail: string
+}
+
+/** The words a coarse lexer recognises, supplied by the language layer. */
+export type CoarseVocabulary = {
+  keywords: ReadonlySet<string>
+  booleans: ReadonlySet<string>
+  nulls: ReadonlySet<string>
 }
 
 /**
@@ -241,7 +268,9 @@ export type Diagnostic = {
  */
 export type AnalysisResult = {
   /** The language the Source was analysed as. */
-  language: LanguageId
+  language: AnalysisLanguage
+  /** What detection saw for an automatic request, otherwise null. */
+  detection: LanguageDetection | null
   /**
    * The text that was analysed.
    *
@@ -256,8 +285,17 @@ export type AnalysisResult = {
   outline: OutlineNode[]
   /** The problems the Source shows: the smells, and the markers. */
   findings: Finding[]
+  /**
+   * The non-fatal problems the processing itself had.
+   *
+   * A parse error, an input past the size budget, or a fallback to the coarse
+   * tint: each is reported here, and the result above still stands.
+   */
+  diagnostics: Diagnostic[]
   /** What the analysis measured: coverage, leaf counts, role counts. */
   stats: AnalysisStats
+  /** The size decision the analysis made for this source. */
+  budget: BudgetVerdict
   /** True when the syntax tree contains an error node. */
   rootHasError: boolean
 }

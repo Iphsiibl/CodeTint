@@ -57,7 +57,7 @@ plan; each issue is one vertical slice of the product.
 - [#5](https://github.com/Iphsiibl/CodeTint/issues/5) — the pasted code can be
   formatted with Prettier, on demand. The formatter is ready for the four
   languages of v1 — TypeScript, TSX, JavaScript and JSON — and the interface
-  offers the three that have a grammar today; JSON arrives with its own ticket.
+  offered the three that had a grammar when it shipped; JSON followed in #8.
   It is Prettier's own standalone build with the plugins it needs — estree,
   typescript and babel — carried as the four files of the v1 bundle, 1.53 MB,
   and fetched the first time a format is asked for, so the page still ships no
@@ -98,16 +98,98 @@ plan; each issue is one vertical slice of the product.
   the capitalised-identifier type heuristic, the builtin-type capture, the
   member an assignment writes to, and the two JSX tag captures.
 
-Still to come: JSON (#8), sharing and
-the palette choice in the share link (#9), the rest of the palette and locale
-work (#10), the degradation policy (#11), offline (#12) and the deployment
-(#13).
+- [#8](https://github.com/Iphsiibl/CodeTint/issues/8) — JSON is analysed with the
+  JSON grammar, a 5,596-byte grammar that loads in 0.76 ms and parses a document
+  in 0.29 ms. Object keys form the outline: every member is an entry named by
+  its key, and a member whose value is an object or an array holds the entries
+  inside it, so the outline nests the way the document does. A key and its
+  value are never the same role — a key reads as a property, a value as a
+  string, a number, a boolean or null. The community JSON set stops at a string
+  that sits directly in a pair or in an array, so a string in a nested array had
+  no role; CodeTint's authored rules capture every string, and the key capture
+  outranks the string one. The community set's conceal rule would paint a
+  string's quotes as punctuation; it is suppressed, so a quote carries the role
+  of the string it delimits. JSON formats through Prettier's babel plugin with
+  the estree printer — the bundle #5 already ships, no new part. The fixture
+  suite pins 27 roles and the whole outline over a document with nested objects
+  and an array of objects; every leaf has a role, and no token is left
+  unclassified.
+
+- [#10](https://github.com/Iphsiibl/CodeTint/issues/10) — three palettes, dark,
+  light and high contrast, and a Chinese/English interface. The high-contrast
+  palette is not the old one retuned by eye: every pair of its 16 role colours
+  was measured under simulated protanopia, deuteranopia and tritanopia, and the
+  closest pair is now at CIEDE2000 distance **10.02** under the worst
+  deficiency (it was 1.60), while every colour still measures AAA on black.
+  The interface opens in the browser's language, switches at runtime and
+  remembers the choice. Nothing depends on colour alone: hovering a segment
+  names its role, clicking it highlights every occurrence of the same token,
+  and a plain-text view of the source is one button away for screen readers and
+  monochrome printing.
+
+- [#12](https://github.com/Iphsiibl/CodeTint/issues/12) — the page keeps working
+  when the network is gone. The grammars, the binding's wasm, their query files
+  and the four Prettier parts are put into the Cache API directly, in one cache
+  named after a hash of their bytes, so a language used once is never downloaded
+  again. A service worker precaches the app shell and serves asset requests
+  cache-first; every URL it caches is resolved against its own registration
+  scope, so the app still works from a sub-path. Reloading offline opens the
+  page and a previously used language still analyses and colours correctly.
+  The worker is registered in production builds only, so the dev server keeps
+  serving every file fresh.
+
+- [#11](https://github.com/Iphsiibl/CodeTint/issues/11) — input that cannot be
+  analysed degrades instead of failing. Language detection scores the four
+  grammars over the source, with strings and comments masked, and returns a
+  winner, a confidence and the alternatives; below 0.1 the answer is "no
+  language matched". A source with no grammar — a log, a stack trace, a file
+  that is not code — is still tiled by a language-agnostic lexer that paints
+  comments, strings, numbers, words, operators and punctuation, and still
+  reports stats and coverage, while the outline and findings stay honestly
+  empty. Source past 10,000 lines or 1 MB stops formatting on purpose: the
+  analysis still runs, its findings list is capped at 500, and a diagnostic
+  says which budget was crossed. A parse error keeps the partial tree and says
+  so. The language select defaults to "Detect automatically" and
+  can always be overridden; an explicit choice wins and is never silently
+  re-detected. Diagnostics render as text in both locales, and the Format
+  action is disabled with the reason on screen.
+
+- [#9](https://github.com/Iphsiibl/CodeTint/issues/9) — the code leaves the page
+  in two ways. Copy puts the analysed source on the clipboard and says whether
+  it landed; where the clipboard API is missing or refused (it exists only in a
+  secure context), a hidden selection copies instead, and a total failure is
+  reported with the browser's own reason. Share link writes the source, the
+  selected palette and the language into the URL fragment as base64url,
+  deflated with the platform's own `CompressionStream` and marked `u` when
+  compression is unavailable. Nothing is sent to a server: a browser does not
+  put a fragment on the wire. Opening the link restores all three, then takes
+  the payload out of the address bar. A snippet whose fragment would exceed
+  32,768 characters is refused with the size it reached and the limit, and a
+  payload that cannot be read is a notice, not a blank page. Measured: an
+  80-character sample becomes a 183-character link, and a 4.4 KB file becomes
+  559 characters.
+
+- [#13](https://github.com/Iphsiibl/CodeTint/issues/13) — the site is built for
+  the address it is served from. Every push to `main` that passes the checks
+  deploys the build to GitHub Pages at
+  [https://iphsiibl.github.io/CodeTint/](https://iphsiibl.github.io/CodeTint/)
+  with the official Pages actions, and a pull request runs the same checks
+  without publishing. The base is the repository name, so every grammar wasm,
+  query file, Prettier part, the binding's own wasm, the JS and CSS bundles and
+  the service worker's precache list resolve from `/CodeTint/`. The browser
+  suite drives the built site at that sub-path locally, and a unit test inspects
+  the built `dist/` and the workflow's YAML. The live-site check needs the first
+  push to `main`; see [Deployment](#deployment).
+
+That is the whole v1 plan: every issue is built. The issues stay open until
+`spec/0001-codetint-v1` is merged to `main`; the deployment's live check follows
+that merge (see [Deployment](#deployment)).
 
 ## Running it
 
 ```sh
 npm install
-npm run dev        # the app on http://localhost:5173
+npm run dev        # the app on http://localhost:5173/CodeTint/
 npm test           # the unit tests
 npm run e2e        # the browser tests (needs `npm run e2e:install` once)
 npm run e2e:fresh  # the browser tests, after freeing the port from a stale server
@@ -115,8 +197,29 @@ npm run typecheck  # the types
 npm run format     # prettier
 ```
 
+The dev and preview servers both mount the app at `/CodeTint/`, the path Pages
+serves, so a link that works locally is the link that works live.
+
 The same checks run automatically: a pre-commit hook formats the staged files,
 typechecks and tests, and GitHub Actions runs them on every push.
+
+## Deployment
+
+The site is published at https://iphsiibl.github.io/CodeTint/ by
+`.github/workflows/ci.yml`. A push to `main` runs the checks and, when they
+pass, uploads Vite's `dist/` with `actions/upload-pages-artifact` and publishes
+it with `actions/deploy-pages`; `workflow_dispatch` re-runs the deployment, and
+a pull request runs the checks only. The build uses `base: '/CodeTint/'`
+(`config/site.ts`), and the service worker's scope is that same path.
+
+One-time setup in the repository: **Settings → Pages → Build and deployment →
+Source** must be **GitHub Actions**.
+
+The live check — opening the URL, one paste-to-analysis cycle and every asset
+resolving — can only be made after the integration branch is pushed to `main`
+and the workflow runs. This ticket does not push or deploy; what it proves
+locally is the built artefact and the same cycle over the same sub-path. See
+[the plan](docs/plans/0013-deploy.md).
 
 ## What v1 does
 
@@ -126,27 +229,31 @@ typechecks and tests, and GitHub Actions runs them on every push.
 - Draws a structure outline of the file — what is defined where.
 - Reports nine kinds of smell, with thresholds calibrated against 1,882 real
   files rather than guessed.
-- Dark, light and high-contrast palettes; Chinese and English interface.
+- Dark, light and high-contrast palettes, the last measured safe under
+  simulated colour-vision deficiency; a Chinese and English interface that
+  opens in the browser's language. Hovering a segment names its role, clicking
+  it highlights every occurrence of that name, and the source is always
+  available as plain text.
 
 ## Repository layout
 
-| Path                  | What it is                                           |
-| --------------------- | ---------------------------------------------------- |
-| `src/core/`           | The analysis: no DOM, no colours, no interface       |
-| `src/ui/`             | The page                                             |
-| `src/worker/`         | The analysis and the formatting, off the main thread |
-| `src/palette/`        | The role-to-colour mapping, as data                  |
-| `src/i18n/`           | Every string the interface shows                     |
-| `config/`             | The asset map, shared by the build and the tests     |
-| `tests/`              | The unit tests                                       |
-| `e2e/`                | The browser tests                                    |
-| `docs/specs/`         | The spec and its evidence report                     |
-| `docs/plans/`         | The plan each ticket was implemented against         |
-| `docs/agents/`        | How this repo's agent skills are configured          |
-| `prototypes/`         | The measurements the spec is based on                |
-| `GLOSSARY.md`         | The domain vocabulary                                |
-| `AGENTS.md`           | Where the agent skills find their configuration      |
-| `CODING_STANDARDS.md` | The rules a review enforces                          |
+| Path                  | What it is                                                          |
+| --------------------- | ------------------------------------------------------------------- |
+| `src/core/`           | The analysis: no DOM, no colours, no interface                      |
+| `src/ui/`             | The page                                                            |
+| `src/worker/`         | The analysis and the formatting, off the main thread                |
+| `src/palette/`        | The role-to-colour mapping, as data                                 |
+| `src/i18n/`           | Every string the interface shows                                    |
+| `config/`             | The asset map and the deployed base path, shared by build and tests |
+| `tests/`              | The unit tests                                                      |
+| `e2e/`                | The browser tests                                                   |
+| `docs/specs/`         | The spec and its evidence report                                    |
+| `docs/plans/`         | The plan each ticket was implemented against                        |
+| `docs/agents/`        | How this repo's agent skills are configured                         |
+| `prototypes/`         | The measurements the spec is based on                               |
+| `GLOSSARY.md`         | The domain vocabulary                                               |
+| `AGENTS.md`           | Where the agent skills find their configuration                     |
+| `CODING_STANDARDS.md` | The rules a review enforces                                         |
 
 ## Licence
 
