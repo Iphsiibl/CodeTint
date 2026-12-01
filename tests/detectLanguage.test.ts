@@ -33,6 +33,22 @@ describe('detectLanguage', () => {
     expect(detection.confidence).toBeLessThanOrEqual(1)
   })
 
+  it('detects TypeScript from a type annotation alone', () => {
+    // A short snippet can carry no `interface`, no `type` and no other type
+    // syntax: one `: string` is all the evidence there is, and it is decisive
+    // because the JavaScript grammar does not accept it. Detecting JavaScript
+    // here would parse the snippet badly and disable its formatting.
+    const snippet = [
+      'export function greet(name: string): string {',
+      '  return `Hello, ${name}!`',
+      '}',
+    ].join('\n')
+    const detection = detectLanguage(snippet)
+    expect(detection.language).toBe('typescript')
+    expect(detection.confidence).toBeGreaterThan(0.5)
+    expect(detection.alternatives[1]?.language).toBe('javascript')
+  })
+
   it('detects JSON from a parseable document', () => {
     const detection = detectLanguage(JSON_SOURCE)
     expect(detection.language).toBe('json')
