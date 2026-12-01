@@ -14,83 +14,15 @@
  */
 import { measureCoverage } from './coverage'
 import { scanTokens } from './lexer'
-import type { AnalysisStats, Segment, SemanticRole } from './types'
-
-/**
- * The words a language-agnostic reader can recognise.
- *
- * The set is deliberately the common core of the four languages plus the words
- * that make TypeScript visible: a word outside it is left `unknown`, which is
- * honest about not having a grammar to interpret it.
- */
-const KEYWORDS = new Set([
-  'abstract',
-  'as',
-  'async',
-  'await',
-  'break',
-  'case',
-  'catch',
-  'class',
-  'const',
-  'continue',
-  'debugger',
-  'declare',
-  'default',
-  'delete',
-  'do',
-  'else',
-  'enum',
-  'export',
-  'extends',
-  'finally',
-  'for',
-  'from',
-  'function',
-  'get',
-  'if',
-  'implements',
-  'import',
-  'in',
-  'infer',
-  'instanceof',
-  'interface',
-  'keyof',
-  'let',
-  'namespace',
-  'new',
-  'of',
-  'private',
-  'protected',
-  'public',
-  'readonly',
-  'return',
-  'satisfies',
-  'set',
-  'static',
-  'super',
-  'switch',
-  'this',
-  'throw',
-  'try',
-  'type',
-  'typeof',
-  'var',
-  'void',
-  'while',
-  'with',
-  'yield',
-])
-
-const BOOLEANS = new Set(['true', 'false'])
-const NULLS = new Set(['null'])
+import { mergeTiles, percentage } from './roles'
+import type { AnalysisStats, CoarseVocabulary, Segment, SemanticRole } from './types'
 
 /** The coarse tint over the whole Source. Segments tile it exactly. */
-export function coarseTint(source: string): Segment[] {
+export function coarseTint(source: string, vocabulary: CoarseVocabulary): Segment[] {
   const segments: Segment[] = []
   for (const token of scanTokens(source)) {
-    const role = roleFor(token.kind, source.slice(token.start, token.end))
-    append(segments, token.start, token.end, role, token.kind === 'whitespace')
+    const role = roleFor(token.kind, source.slice(token.start, token.end), vocabulary)
+    mergeTiles(segments, token.start, token.end, role, token.kind === 'whitespace' ? ['gap'] : [])
   }
   return segments
 }
@@ -128,7 +60,7 @@ export function coarseStats(source: string, segments: readonly Segment[]): Analy
   }
 }
 
-function roleFor(kind: string, text: string): SemanticRole {
+function roleFor(kind: string, text: string, vocabulary: CoarseVocabulary): SemanticRole {
   switch (kind) {
     case 'comment':
       return 'comment'
@@ -141,35 +73,10 @@ function roleFor(kind: string, text: string): SemanticRole {
     case 'punctuation':
       return 'punctuation'
     case 'word':
-      if (BOOLEANS.has(text)) return 'boolean'
-      if (NULLS.has(text)) return 'null'
-      return KEYWORDS.has(text) ? 'keyword' : 'unknown'
+      if (vocabulary.booleans.has(text)) return 'boolean'
+      if (vocabulary.nulls.has(text)) return 'null'
+      return vocabulary.keywords.has(text) ? 'keyword' : 'unknown'
     default:
       return 'unknown'
   }
-}
-
-function percentage(part: number, total: number): number {
-  return total === 0 ? 0 : +((part / total) * 100).toFixed(2)
-}
-
-/** Add a segment, merging it into the previous one when it continues it. */
-function append(
-  segments: Segment[],
-  start: number,
-  end: number,
-  role: SemanticRole,
-  gap: boolean,
-): void {
-  const previous = segments[segments.length - 1]
-  if (
-    previous !== undefined &&
-    previous.end === start &&
-    previous.role === role &&
-    previous.flags.includes('gap') === gap
-  ) {
-    previous.end = end
-    return
-  }
-  segments.push({ start, end, role, flags: gap ? ['gap'] : [] })
 }

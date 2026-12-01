@@ -45,7 +45,10 @@ export type SemanticRole = (typeof SEMANTIC_ROLES)[number]
  * the TypeScript ones and its rules are its own. JSON has a small grammar of
  * its own as well: the JSON grammar has no identifiers at all.
  */
-export type LanguageId = 'typescript' | 'tsx' | 'javascript' | 'json'
+import type { BudgetVerdict } from './budget'
+import type { LanguageDetection, LanguageId } from '../languages/language'
+
+export type { LanguageId }
 
 /**
  * The language a result says it was analysed as.
@@ -247,6 +250,13 @@ export type Diagnostic = {
   detail: string
 }
 
+/** The words a coarse lexer recognises, supplied by the language layer. */
+export type CoarseVocabulary = {
+  keywords: ReadonlySet<string>
+  booleans: ReadonlySet<string>
+  nulls: ReadonlySet<string>
+}
+
 /**
  * The output of one analysis.
  *
@@ -259,6 +269,8 @@ export type Diagnostic = {
 export type AnalysisResult = {
   /** The language the Source was analysed as. */
   language: AnalysisLanguage
+  /** What detection saw for an automatic request, otherwise null. */
+  detection: LanguageDetection | null
   /**
    * The text that was analysed.
    *
@@ -282,6 +294,8 @@ export type AnalysisResult = {
   diagnostics: Diagnostic[]
   /** What the analysis measured: coverage, leaf counts, role counts. */
   stats: AnalysisStats
+  /** The size decision the analysis made for this source. */
+  budget: BudgetVerdict
   /** True when the syntax tree contains an error node. */
   rootHasError: boolean
 }

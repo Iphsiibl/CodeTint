@@ -33,6 +33,29 @@ describe('the analysis core', () => {
     }
   })
 
+  it('keeps language knowledge in the language profiles, not in core', () => {
+    // The core may score evidence and lex words, but it may not know how a
+    // particular language is spelled (CODING_STANDARDS, rule 5). Forbid the
+    // shapes, not one spelling: a language named in code, a keyword table, a
+    // keyword alternation, a markup signal, or a data format's parser.
+    const languageName = /(['"`])(?:typescript|tsx|javascript|json)\1/i
+    const keywordTable =
+      /new Set\(\s*\[[^\]]*'(?:const|let|var|implements|declare|readonly|satisfies|keyof|infer|abstract)'/s
+    const keywordAlternation = /\\b\(\?:[^)]*\|/
+    const markupSignal = /['"`]<\//
+    const dataParser = /\bJSON\.parse\b/
+    for (const file of coreFiles) {
+      const source = readFileSync(file, 'utf8')
+      // A comment may name a language or quote a compiler message; code may not.
+      const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '')
+      expect(code, relative(repoRoot, file)).not.toMatch(languageName)
+      expect(code, relative(repoRoot, file)).not.toMatch(keywordTable)
+      expect(code, relative(repoRoot, file)).not.toMatch(keywordAlternation)
+      expect(code, relative(repoRoot, file)).not.toMatch(markupSignal)
+      expect(code, relative(repoRoot, file)).not.toMatch(dataParser)
+    }
+  })
+
   it('does not touch the browser', () => {
     for (const file of coreFiles) {
       const source = readFileSync(file, 'utf8')

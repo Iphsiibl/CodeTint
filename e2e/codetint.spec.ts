@@ -161,6 +161,48 @@ test.describe('the tinted output', () => {
   })
 })
 
+/**
+ * Loading feedback is observable: a delayed grammar keeps the spinner up, and
+ * both phases report a figure once the result is ready.
+ */
+test.describe('the loading feedback', () => {
+  // Service workers are not routed by Playwright; the page under test works
+  // without one, and blocking it lets the grammar request be held.
+  test.use({ serviceWorkers: 'block' })
+
+  test('spins while the grammar loads and reports both timings when ready', async ({ page }) => {
+    let releaseGrammar = () => {}
+    const grammarGate = new Promise<void>((resolve) => {
+      releaseGrammar = resolve
+    })
+    await page.route('**/codetint/wasm/typescript.wasm', async (route) => {
+      await grammarGate
+      await route.continue()
+    })
+
+    await openApp(page)
+    await paste(page, SNIPPET)
+
+    await expect(page.getByTestId('spinner')).toBeVisible()
+    await expect(page.getByTestId('status')).toHaveAttribute('aria-busy', 'true')
+    await expect(page.getByTestId('status')).toContainText('Loading grammar')
+
+    releaseGrammar()
+
+    await expect(page.getByTestId('status')).toContainText('Ready')
+    await expect(page.getByTestId('status')).toHaveAttribute('aria-busy', 'false')
+    await expect(page.getByTestId('spinner')).toHaveCount(0)
+    await expect(page.getByTestId('grammar-timing')).toContainText(/Grammar \d+ ms/)
+    await expect(page.getByTestId('analysis-timing')).toContainText(/Analysis \d+ ms/)
+
+    // A grammar already in memory is reported as cached, not as a made-up
+    // number of milliseconds.
+    await page.getByTestId('source-input').fill(`${SNIPPET}\nconst extra = 1`)
+    await expect(page.getByTestId('grammar-timing')).toHaveText('Grammar cached')
+    await expect(page.getByTestId('analysis-timing')).toContainText(/Analysis \d+ ms/)
+  })
+})
+
 test.describe('the outline', () => {
   test('lists what the file defines, and scrolls to the place an entry names', async ({ page }) => {
     await openApp(page)

@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { LanguageDetection } from './core/detectLanguage'
 import { reasonOf } from './core/errors'
 import { DEFAULT_FORMAT_OPTIONS, type FormatOptions } from './core/format'
-import { FORMAT_LANGUAGE_FOR, LANGUAGE_IDS } from './core/grammarRegistry'
 import type { AnalysisResult, Diagnostic, OutlineNode } from './core/types'
 import { browserLanguages, initialLocale, readStoredLocale, storeLocale } from './i18n/locale'
 import {
@@ -14,7 +12,9 @@ import {
   type Locale,
   type MessageKey,
 } from './i18n/messages'
-import { getPalette, PALETTES } from './palette/palettes'
+import type { LanguageDetection } from './languages/language'
+import { FORMAT_LANGUAGE_FOR, LANGUAGE_IDS } from './languages/registry'
+import { getPalette, PALETTES, type PaletteId } from './palette/palettes'
 import { copyText } from './share/clipboard'
 import { decodeShareFragment, encodeShareLink } from './share/link'
 import { CodeView } from './ui/CodeView'
@@ -22,7 +22,7 @@ import { FindingsPanel, capFindings, type SeverityFilter } from './ui/FindingsPa
 import { FormatOptionsPanel } from './ui/FormatOptionsPanel'
 import { OutlinePanel } from './ui/OutlinePanel'
 import { analyzeInWorker, formatInWorker } from './worker/client'
-import type { RequestedLanguage } from './worker/protocol'
+import type { AnalysisPhase, AnalysisTimings, RequestedLanguage } from './worker/protocol'
 
 type Status = 'empty' | 'analysing' | 'ready' | 'error'
 
@@ -66,8 +66,7 @@ export default function App() {
   // Detection is the default, and an explicit choice is always kept: the
   // select says which, and nothing re-detects behind the reader's back.
   const [language, setLanguage] = useState<RequestedLanguage>('auto')
-  const [detection, setDetection] = useState<LanguageDetection | null>(null)
-  const [paletteId, setPaletteId] = useState(PALETTES[0]!.id)
+  const [paletteId, setPaletteId] = useState<PaletteId>(PALETTES[0]!.id)
   // The interface opens in the language the reader's browser asks for, unless
   // they have already chosen one here before.
   const [locale, setLocale] = useState<Locale>(() =>
@@ -76,6 +75,8 @@ export default function App() {
   const [view, setView] = useState<View>('tinted')
   const [result, setResult] = useState<AnalysisResult | null>(null)
   const [status, setStatus] = useState<Status>('empty')
+  const [phase, setPhase] = useState<AnalysisPhase | null>(null)
+  const [timings, setTimings] = useState<AnalysisTimings | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [severity, setSeverity] = useState<SeverityFilter>('all')
   const [formatOptions, setFormatOptions] = useState<FormatOptions>(DEFAULT_FORMAT_OPTIONS)
@@ -119,12 +120,9 @@ export default function App() {
 
     void decodeShareFragment(fragment).then((outcome) => {
       if (outcome.ok) {
-        const sharedLanguage = LANGUAGE_IDS.find((id) => id === outcome.input.language)
         setSource(outcome.input.source)
-        if (sharedLanguage !== undefined) setLanguage(sharedLanguage)
-        if (PALETTES.some((entry) => entry.id === outcome.input.paletteId)) {
-          setPaletteId(outcome.input.paletteId)
-        }
+        setLanguage(outcome.input.language)
+        setPaletteId(outcome.input.paletteId)
         setShareNotice({ kind: 'restored' })
         stripFragment()
         return
@@ -160,25 +158,32 @@ export default function App() {
   const run = useCallback((text: string, lang: RequestedLanguage) => {
     if (text.trim() === '') {
       setResult(null)
-      setDetection(null)
+      setPhase(null)
+      setTimings(null)
       setStatus('empty')
       return
     }
     const id = ++requestId.current
     setStatus('analysing')
-    analyzeInWorker(text, lang).then(
+    setPhase(null)
+    setTimings(null)
+    analyzeInWorker(text, lang, (next) => {
+      if (id === requestId.current) setPhase(next)
+    }).then(
       (reply) => {
         // A newer request has already started; its result is the one that counts.
         if (id !== requestId.current) return
         setResult(reply.result)
-        setDetection(reply.detection)
+        setPhase(null)
+        setTimings(reply.timings)
         setError(null)
         setStatus('ready')
       },
       (reason: unknown) => {
         if (id !== requestId.current) return
         setResult(null)
-        setDetection(null)
+        setPhase(null)
+        setTimings(null)
         setError(reasonOf(reason))
         setStatus('error')
       },
@@ -197,7 +202,7 @@ export default function App() {
   const chosen = result?.language ?? null
   const formatLanguage =
     chosen === null || chosen === 'unknown' ? null : FORMAT_LANGUAGE_FOR[chosen]
-  const oversized = result?.diagnostics.some((one) => one.code === 'input.tooLarge') ?? false
+  const oversized = result?.budget.over ?? false
 
   /**
    * Format the source.
@@ -280,6 +285,15 @@ export default function App() {
   }, [source, paletteId, language, result])
 
   const stats = result?.stats
+  const detection: LanguageDetection | null = result?.detection ?? null
+  const grammarTiming =
+    timings === null
+      ? null
+      : timings.grammar === 'cached'
+        ? t(locale, 'timing.grammarCached')
+        : timings.grammar === 'skipped'
+          ? t(locale, 'timing.grammarSkipped')
+          : tWith(locale, 'timing.grammar', { ms: timings.grammarMs })
 
   // The outline and the findings point at offsets in the source. The code view
   // writes an anchor at each of them, so picking an entry is a matter of
@@ -331,7 +345,6 @@ export default function App() {
               value={language}
               onChange={(event) => {
                 setLanguage(event.target.value as RequestedLanguage)
-                setDetection(null)
               }}
               data-testid="language-select"
             >
@@ -347,7 +360,7 @@ export default function App() {
             {t(locale, 'output.palette')}
             <select
               value={paletteId}
-              onChange={(event) => setPaletteId(event.target.value)}
+              onChange={(event) => setPaletteId(event.target.value as PaletteId)}
               data-testid="palette-select"
             >
               {PALETTES.map((entry) => (
@@ -511,12 +524,32 @@ export default function App() {
 
         <section className="panel">
           <h2>{t(locale, view === 'tinted' ? 'output.label' : 'output.plain')}</h2>
-          <div className="status" data-testid="status">
-            {status === 'analysing' && t(locale, 'status.analysing')}
+          <div
+            className="status"
+            data-testid="status"
+            role="status"
+            aria-busy={status === 'analysing'}
+          >
+            {status === 'analysing' && (
+              <>
+                <span className="spinner" data-testid="spinner" aria-hidden="true" />
+                {t(locale, phase === 'grammar' ? 'status.loadingGrammar' : 'status.analysing')}
+              </>
+            )}
             {status === 'error' && t(locale, 'status.error')}
             {status === 'empty' && t(locale, 'status.empty')}
             {status === 'ready' && !result?.rootHasError && t(locale, 'status.ready')}
             {status === 'ready' && result?.rootHasError && t(locale, 'status.parseError')}
+            {status === 'ready' && timings !== null && (
+              <>
+                <span className="timing" data-testid="grammar-timing">
+                  {grammarTiming}
+                </span>
+                <span className="timing" data-testid="analysis-timing">
+                  {tWith(locale, 'timing.analysis', { ms: timings.analysisMs })}
+                </span>
+              </>
+            )}
             {error !== null && status === 'error' && <span className="error-detail">{error}</span>}
           </div>
           {language === 'auto' && detection !== null && (

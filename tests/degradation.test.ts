@@ -9,7 +9,8 @@
  */
 import { describe, expect, it } from 'vitest'
 import { analyze } from '../src/core/analyze'
-import type { Segment, SemanticRole } from '../src/core/types'
+import type { Segment } from '../src/core/types'
+import { roleAt, roleOfSpan } from './helpers/source'
 import { getGrammar } from './helpers/grammar'
 
 /** A log with a stack trace: a reader's input, not a grammar's. */
@@ -27,14 +28,15 @@ describe('coarse tint', () => {
     expect(result.language).toBe('unknown')
     expect(result.segments.length).toBeGreaterThan(0)
 
-    expect(roleOfText(result.segments, LOG, 'const')).toBe('keyword')
-    expect(roleOfText(result.segments, LOG, '"down"')).toBe('string')
-    expect(roleOfText(result.segments, LOG, '// retrying')).toBe('comment')
-    expect(roleOfText(result.segments, LOG, '127')).toBe('number')
-    expect(roleOfText(result.segments, LOG, '0xff')).toBe('number')
-    expect(roleOfText(result.segments, LOG, '=>')).toBe('operator')
-    expect(roleOfText(result.segments, LOG, '(')).toBe('punctuation')
-    expect(roleOfText(result.segments, LOG, 'null')).toBe('null')
+    expect(roleAt(result.segments, LOG, 'const', 0)).toBe('keyword')
+    expect(roleAt(result.segments, LOG, '"down"', 0)).toBe('string')
+    expect(roleAt(result.segments, LOG, '// retrying', 0)).toBe('comment')
+    expect(roleAt(result.segments, LOG, '127', 0)).toBe('number')
+    expect(roleAt(result.segments, LOG, '0xff', 0)).toBe('number')
+    expect(roleAt(result.segments, LOG, '=>', 0)).toBe('operator')
+    const paren = LOG.indexOf('(')
+    expect(roleOfSpan(result.segments, paren, paren + 1)).toBe('punctuation')
+    expect(roleAt(result.segments, LOG, 'null', 0)).toBe('null')
   })
 
   it('reports why it fell back and keeps the outline and findings honest', () => {
@@ -123,20 +125,4 @@ function assertTiles(segments: readonly Segment[], source: string): void {
     cursor = segment.end
   }
   expect(cursor).toBe(source.length)
-}
-
-/** The role of the nth occurrence of `text`. */
-function roleOfText(
-  segments: readonly Segment[],
-  source: string,
-  text: string,
-  occurrence = 0,
-): SemanticRole | undefined {
-  let index = -1
-  for (let seen = 0; seen <= occurrence; seen += 1) {
-    index = source.indexOf(text, index + 1)
-    if (index === -1) throw new Error(`the source has no occurrence ${occurrence} of ${text}`)
-  }
-  const end = index + text.length
-  return segments.find((segment) => segment.start <= index && end <= segment.end)?.role
 }

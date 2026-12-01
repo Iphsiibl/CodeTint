@@ -27,8 +27,18 @@ import type { SemanticRole } from '../core/types'
  */
 export type PaletteVariant = 'dark' | 'light' | 'high-contrast'
 
+/** The palette a reader chose. */
+export type PaletteId = 'dark' | 'light' | 'high-contrast'
+
+export const PALETTE_IDS: readonly PaletteId[] = ['dark', 'light', 'high-contrast']
+
+/** Whether a string names a palette the tool ships. */
+export function isPaletteId(value: string): value is PaletteId {
+  return (PALETTE_IDS as readonly string[]).includes(value)
+}
+
 export type Palette = {
-  id: string
+  id: PaletteId
   /** The variant the palette is designed for. */
   variant: PaletteVariant
   /** The surface the palette's colours are measured against. */

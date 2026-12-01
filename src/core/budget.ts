@@ -9,6 +9,7 @@
  * A byte limit sits beside the line limit because a minified file can be a
  * megabyte on one line. Both are documented in `docs/plans/0011-degradation.md`.
  */
+import { buildLineIndex } from './lineIndex'
 
 /** The size past which formatting is skipped and findings are limited. */
 export type SizeBudget = {
@@ -67,11 +68,46 @@ export function utf8Size(source: string): number {
   return bytes
 }
 
-/** True when either the byte limit or the line limit is passed. */
-export function isOverBudget(
+/** The decision the budget made, and the words that explain it. */
+export type BudgetVerdict = {
+  /** True when either limit is passed. */
+  over: boolean
+  /** The source's size in UTF-8 bytes. */
+  bytes: number
+  /** The source's line count. */
+  lines: number
+  maxBytes: number
+  maxLines: number
+  /** The diagnostic detail: the measured size and the limits it met. */
+  detail: string
+}
+
+/**
+ * Decide whether a measured source is over budget.
+ *
+ * This is the single place the size decision is made: the analysis, the
+ * formatter and the interface all read this verdict instead of recomputing
+ * bytes, lines or a threshold of their own.
+ */
+export function budgetVerdict(
   bytes: number,
   lines: number,
   budget: SizeBudget = DEFAULT_SIZE_BUDGET,
-): boolean {
-  return bytes > budget.maxBytes || lines > budget.maxLines
+): BudgetVerdict {
+  return {
+    over: bytes > budget.maxBytes || lines > budget.maxLines,
+    bytes,
+    lines,
+    maxBytes: budget.maxBytes,
+    maxLines: budget.maxLines,
+    detail: `${lines} lines, ${bytes} bytes`,
+  }
+}
+
+/** Measure a source and decide whether it is over budget. */
+export function evaluateBudget(
+  source: string,
+  budget: SizeBudget = DEFAULT_SIZE_BUDGET,
+): BudgetVerdict {
+  return budgetVerdict(utf8Size(source), buildLineIndex(source).lineCount(), budget)
 }

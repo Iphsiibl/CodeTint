@@ -47,34 +47,38 @@
 1. `src/core/types.ts` — add `AnalysisLanguage` (`LanguageId | 'unknown'`), the
    new diagnostic codes, `diagnostics` on `AnalysisResult`, and the `language`
    field widened to the analysis language.
-2. `src/core/budget.ts` — `SizeBudget`, `DEFAULT_SIZE_BUDGET`, `utf8Size` and
-   `isOverBudget`, so the threshold is one documented object.
+2. `src/core/budget.ts` — `SizeBudget`, `DEFAULT_SIZE_BUDGET`, `utf8Size`,
+   and `budgetVerdict`/`evaluateBudget`, so the threshold is one documented
+   object and one decision the core, the worker and the interface share.
 3. `src/core/lexer.ts` — a language-agnostic single-pass lexer: comments,
    strings, numbers, words, operators, punctuation and whitespace, with every
    token tiling the source and every branch always advancing.
 4. `src/core/coarseTint.ts` — map those tokens onto the existing semantic roles
    (keywords, booleans, `null`, strings, numbers, comments, operators,
-   punctuation) and compute the same stats shape as the tree path.
-5. `src/core/detectLanguage.ts` — score TypeScript, TSX, JavaScript and JSON
-   over the masked source (strings and comments blanked), normalize to 0–1, and
-   return the best candidate with its alternatives. Below 0.1 the answer is
-   "unknown".
+   punctuation) and compute the same stats shape as the tree path. The
+   vocabulary is passed in from `src/languages/profiles.ts`.
+5. `src/languages/detect.ts` and `src/languages/profiles.ts` — score TypeScript,
+   TSX, JavaScript and JSON over the masked source (strings and comments
+   blanked), normalize to 0–1, and return the best candidate with its
+   alternatives. Below 0.1 the answer is "unknown". The scorer in
+   `src/core/languageScore.ts` is generic; the profiles hold the evidence.
 6. `src/core/analyze.ts` — make the grammar optional, never throw for a missing
    grammar or a null tree, take the size budget, cap findings, and add the
    matching diagnostics. A tree with `hasError` is still analysed, but reports
    `parse.failed`.
 7. `src/worker/protocol.ts`, `src/worker/codetint.worker.ts`,
-   `src/worker/client.ts` — accept `'auto'`, run detection in the worker, pass
-   the detection back with the result, and refuse formatting for an unknown
-   language or an over-budget source before loading Prettier.
+   `src/worker/client.ts` — accept `'auto'`, run detection in the worker, carry
+   the detection on the result, and refuse formatting for an unknown language or
+   an over-budget source before loading Prettier.
 8. `src/App.tsx` — default the select to "Detect automatically", show the
    detected language and confidence, render diagnostics as a list, disable the
    Format action with a reason for unknown/oversized input, and keep an
    explicit choice authoritative.
 9. `src/i18n/messages.ts`, `src/styles.css` — words for every new state in both
    locales, and styling for the detection line and diagnostic list.
-10. `tests/detectLanguage.test.ts` — pure detection: TypeScript, JavaScript,
-    TSX, JSON, a stack trace, confidence ordering, and an explicit override.
+10. `tests/detectLanguage.test.ts` — detection observed through `analyze()`:
+    TypeScript, JavaScript, TSX, JSON, a stack trace, confidence ordering, and
+    an explicit override that suppresses detection.
 11. `tests/degradation.test.ts` — coarse tiling and roles, arbitrary and
     binary-ish text without a throw, the empty outline/findings, the oversized
     budget, and a parse failure.

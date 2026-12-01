@@ -16,6 +16,10 @@
  * link is shown and when the fragment is read.
  */
 
+import type { RequestedLanguage } from '../languages/language'
+import { LANGUAGE_IDS } from '../languages/registry'
+import { isPaletteId, type PaletteId } from '../palette/palettes'
+
 /** The fragment parameter that holds the payload. */
 export const SHARE_FRAGMENT_KEY = 's'
 
@@ -35,9 +39,9 @@ export type ShareInput = {
   /** The analysed source text. */
   source: string
   /** The id of the palette the reader chose. */
-  paletteId: string
-  /** The id of the language the source was read as. */
-  language: string
+  paletteId: PaletteId
+  /** The concrete language the source was read as, or `auto` when none was. */
+  language: RequestedLanguage
 }
 
 /** A link the encoder produced. */
@@ -255,12 +259,29 @@ export async function decodeShareFragment(fragment: string): Promise<DecodeOutco
       detail: 'the payload does not hold a source, a palette and a language',
     }
   }
+  if (!isPaletteId(parsed.p)) {
+    return { ok: false, reason: 'malformed', detail: `the payload names an unknown palette` }
+  }
+  if (!isRequestedLanguage(parsed.l)) {
+    return { ok: false, reason: 'malformed', detail: 'the payload names an unknown language' }
+  }
 
   return {
     ok: true,
     input: { source: parsed.s, paletteId: parsed.p, language: parsed.l },
     compressed: mode === 'z',
   }
+}
+
+/**
+ * Whether a language is one the tool can name.
+ *
+ * The check lives here, once, so a fragment is either accepted whole or
+ * refused whole: the app never has to guard a value that came out of the
+ * codec.
+ */
+export function isRequestedLanguage(value: string): value is RequestedLanguage {
+  return value === 'auto' || (LANGUAGE_IDS as readonly string[]).includes(value)
 }
 
 function isPayload(value: unknown): value is Payload {

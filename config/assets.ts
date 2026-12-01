@@ -20,7 +20,7 @@
  * The build (`vite.config.ts`) and the tests (`tests/helpers/assets.ts`) both
  * read this map, so they can never disagree about what the site ships.
  */
-import { PRETTIER_ASSETS } from '../src/core/format'
+import { PRETTIER_ASSETS } from '../src/languages/prettier'
 
 export const ASSETS: Record<string, string> = {
   'codetint/wasm/web-tree-sitter.wasm': 'node_modules/web-tree-sitter/web-tree-sitter.wasm',

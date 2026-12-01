@@ -641,6 +641,42 @@ textarea {
   color: var(--text-muted);
 }
 
+/* A wait is visible, and it names what it is waiting for. */
+.spinner {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.05em;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The figures sit beside the state, separated but on the same line. */
+.timing {
+  margin-left: 0.75rem;
+}
+
+.timing + .timing {
+  margin-left: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    /* A still ring is still a wait: keep its shape, drop only the motion. */
+    border-top-color: color-mix(in srgb, currentColor 30%, transparent);
+  }
+}
+
 .detection {
   margin: 0 0 0.5rem;
   font-size: 0.8rem;

@@ -18,12 +18,8 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ASSETS, contentTypeFor } from '../config/assets'
 import { analyze } from '../src/core/analyze'
-import {
-  DEFAULT_FORMAT_OPTIONS,
-  PRETTIER_ASSETS,
-  PRETTIER_PART_IDS,
-  formatSource,
-} from '../src/core/format'
+import { DEFAULT_FORMAT_OPTIONS, formatSource } from '../src/core/format'
+import { PRETTIER_ASSETS, PRETTIER_PART_IDS } from '../src/languages/prettier'
 import { createLoader, loadPrettierBundle } from '../src/core/loader'
 import type { AssetReader } from '../src/core/loader'
 import {

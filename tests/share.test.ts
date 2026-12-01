@@ -205,6 +205,12 @@ describe('a fragment that cannot be read', () => {
         '{"v":2,"s":"const x = 1","p":"dark","l":"typescript"}',
       )}`,
       'JSON that is not an object': `#s=u${plain('"const x = 1"')}`,
+      'JSON naming a palette this build does not ship': `#s=u${plain(
+        '{"v":1,"s":"a","p":"neon","l":"typescript"}',
+      )}`,
+      'JSON naming a language this build does not know': `#s=u${plain(
+        '{"v":1,"s":"a","p":"dark","l":"cobol"}',
+      )}`,
       'a compressed payload that is really garbage': `#s=z${plain('garbage')}`,
     }
 

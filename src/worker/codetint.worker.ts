@@ -12,11 +12,9 @@
  * requests.
  */
 import { analyze } from '../core/analyze'
-import { DEFAULT_SIZE_BUDGET, isOverBudget, utf8Size } from '../core/budget'
-import { detectLanguage, type LanguageDetection } from '../core/detectLanguage'
+import { evaluateBudget } from '../core/budget'
 import { reasonOf } from '../core/errors'
 import { formatSource, type FormatBundle, type FormatResult } from '../core/format'
-import { buildLineIndex } from '../core/lineIndex'
 import {
   createLoader,
   loadPrettierBundle,
@@ -25,8 +23,12 @@ import {
   type Loader,
 } from '../core/loader'
 import type { AnalysisLanguage, Diagnostic } from '../core/types'
+import { detectLanguage } from '../languages/detect'
+import type { LanguageDetection } from '../languages/language'
 import { browserCacheStorage, createCachedAssetReader, createCachedImporter } from './assetCache'
 import type {
+  AnalysisPhase,
+  AnalysisTimings,
   AnalyzeRequest,
   AnalyzeResponse,
   FormatRequest,
@@ -88,6 +90,11 @@ async function getBundle(assetBase: string): Promise<FormatBundle> {
   return loaded
 }
 
+/** Tell the interface which half of the analysis it is waiting for. */
+function report(requestId: number, phase: AnalysisPhase): void {
+  scope.postMessage({ type: 'progress', requestId, phase })
+}
+
 async function handleAnalyze(request: AnalyzeRequest): Promise<AnalyzeResponse> {
   let language: AnalysisLanguage
   let detection: LanguageDetection | null = null
@@ -99,16 +106,32 @@ async function handleAnalyze(request: AnalyzeRequest): Promise<AnalyzeResponse> 
   }
 
   let grammar: LoadedGrammar | null = null
+  let grammarMs = 0
+  let grammarState: AnalysisTimings['grammar'] = 'skipped'
   if (language !== 'unknown') {
+    const instance = getLoader(request.assetBase, request.coreWasmUrl)
+    // A grammar already in the cache costs no load; say so instead of timing
+    // the cache hit as if it were work.
+    const cached = instance.getLoadedGrammar(language) !== undefined
+    report(request.requestId, 'grammar')
+    const started = performance.now()
     // A grammar that cannot be loaded is a runtime failure, not a reason to
     // fail the analysis: the coarse tint still has something to say.
-    grammar = await getLoader(request.assetBase, request.coreWasmUrl)
-      .loadGrammar(language)
-      .catch(() => null)
+    grammar = await instance.loadGrammar(language).catch(() => null)
+    grammarMs = Math.round(performance.now() - started)
+    grammarState = cached ? 'cached' : 'loaded'
   }
 
-  const result = analyze(request.source, language, grammar)
-  return { type: 'result', requestId: request.requestId, result, detection }
+  report(request.requestId, 'analysing')
+  const started = performance.now()
+  const result = analyze(request.source, request.language, grammar, { detection })
+  const analysisMs = Math.round(performance.now() - started)
+  return {
+    type: 'result',
+    requestId: request.requestId,
+    result,
+    timings: { grammarMs, analysisMs, grammar: grammarState },
+  }
 }
 
 async function handleFormat(request: FormatRequest): Promise<FormatResponse> {
@@ -116,10 +139,9 @@ async function handleFormat(request: FormatRequest): Promise<FormatResponse> {
     return refused(request, 'language.unknown', 'no candidate grammar was available')
   }
 
-  const lines = buildLineIndex(request.source).lineCount()
-  const bytes = utf8Size(request.source)
-  if (isOverBudget(bytes, lines, DEFAULT_SIZE_BUDGET)) {
-    return refused(request, 'input.tooLarge', `${lines} lines, ${bytes} bytes`)
+  const verdict = evaluateBudget(request.source)
+  if (verdict.over) {
+    return refused(request, 'input.tooLarge', verdict.detail)
   }
 
   const result = await formatSource(

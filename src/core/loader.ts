@@ -11,14 +11,10 @@
  * grammar load (evidence report, section D7).
  */
 import { Language, Parser, Query } from 'web-tree-sitter'
-import { GRAMMARS, type LanguageId } from './grammarRegistry'
-import {
-  PRETTIER_ASSETS,
-  PRETTIER_PART_IDS,
-  type FormatBundle,
-  type MissingPrettierPart,
-  type PrettierStandalone,
-} from './format'
+import { GRAMMARS } from '../languages/registry'
+import type { LanguageId } from '../languages/language'
+import { PRETTIER_ASSETS, PRETTIER_PART_IDS } from '../languages/prettier'
+import type { FormatBundle, MissingPrettierPart, PrettierStandalone } from './format'
 import { reasonOf } from './errors'
 import { auditPredicates, rewriteQuery, type PredicateAudit } from './queryRewrite'
 

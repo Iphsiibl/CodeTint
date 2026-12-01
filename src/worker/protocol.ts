@@ -1,10 +1,22 @@
 import type { FormatOptions, FormatResult } from '../core/format'
-import type { FormatLanguageId } from '../core/grammarRegistry'
-import type { LanguageDetection } from '../core/detectLanguage'
-import type { AnalysisResult, LanguageId } from '../core/types'
+import type { AnalysisResult } from '../core/types'
+import type { RequestedLanguage } from '../languages/language'
+import type { FormatLanguageId } from '../languages/registry'
 
-/** What the reader asked for: a language, or detection. */
-export type RequestedLanguage = LanguageId | 'auto'
+export type { RequestedLanguage } from '../languages/language'
+
+/** What the worker is doing, in the order it does it. */
+export type AnalysisPhase = 'grammar' | 'analysing'
+
+/** How long each half of an analysis took, and whether the grammar was cached. */
+export type AnalysisTimings = {
+  /** Milliseconds spent loading and compiling the grammar. */
+  grammarMs: number
+  /** Milliseconds spent parsing, tinting, outlining and finding. */
+  analysisMs: number
+  /** `skipped` when no grammar was needed, such as for an unknown language. */
+  grammar: 'loaded' | 'cached' | 'skipped'
+}
 
 export type AnalyzeRequest = {
   type: 'analyze'
@@ -17,13 +29,19 @@ export type AnalyzeRequest = {
   coreWasmUrl: string
 }
 
+/** A phase report, so the interface can say what the wait is for. */
+export type AnalyzeProgress = {
+  type: 'progress'
+  requestId: number
+  phase: AnalysisPhase
+}
+
 export type AnalyzeResponse =
   | {
       type: 'result'
       requestId: number
       result: AnalysisResult
-      /** What detection saw when the request asked for it, otherwise null. */
-      detection: LanguageDetection | null
+      timings: AnalysisTimings
     }
   | { type: 'error'; requestId: number; message: string }
 
@@ -43,4 +61,4 @@ export type FormatResponse =
   | { type: 'error'; requestId: number; message: string }
 
 export type WorkerRequest = AnalyzeRequest | FormatRequest
-export type WorkerResponse = AnalyzeResponse | FormatResponse
+export type WorkerResponse = AnalyzeResponse | FormatResponse | AnalyzeProgress

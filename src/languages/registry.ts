@@ -8,7 +8,7 @@
  * language is chosen is the right trade.
  */
 
-import type { LanguageId } from './types'
+import type { LanguageId } from './language'
 
 export type { LanguageId }
 

@@ -16,11 +16,20 @@
  * tree-sitter binding reports (evidence report, section D3). Coverage is
  * reported in UTF-8 bytes.
  */
-import { DEFAULT_SIZE_BUDGET, isOverBudget, utf8Size, type SizeBudget } from './budget'
+import {
+  DEFAULT_SIZE_BUDGET,
+  budgetVerdict,
+  utf8Size,
+  type BudgetVerdict,
+  type SizeBudget,
+} from './budget'
 import { coarseStats, coarseTint } from './coarseTint'
 import { measureCoverage } from './coverage'
 import { buildFindings } from './findings'
-import { GRAMMARS, type LanguageId } from './grammarRegistry'
+import { detectLanguage } from '../languages/detect'
+import type { LanguageDetection, LanguageId } from '../languages/language'
+import { GRAMMARS } from '../languages/registry'
+import { COARSE_VOCABULARY } from '../languages/profiles'
 import { buildLineIndex } from './lineIndex'
 import type { LoadedGrammar } from './loader'
 import { buildOutline } from './outline'
@@ -35,6 +44,12 @@ type CaptureQuery = {
 export type AnalyzeOptions = {
   /** The size past which findings are limited. Defaults to the documented budget. */
   budget?: SizeBudget
+  /**
+   * What detection saw, when the caller already ran it (the worker does, so it
+   * can load the grammar the detection chose). Omitted for an automatic
+   * request, the analysis detects for itself.
+   */
+  detection?: LanguageDetection | null
 }
 
 /** Group every capture by the node it landed on. */
@@ -57,32 +72,35 @@ export function groupCaptures(query: CaptureQuery, root: PaintNode): Map<number,
  */
 export function analyze(
   source: string,
-  language: AnalysisLanguage,
+  language: AnalysisLanguage | 'auto',
   grammar?: LoadedGrammar | null,
   options: AnalyzeOptions = {},
 ): AnalysisResult {
+  // An explicit choice always wins and suppresses detection; an automatic one
+  // asks the detector, unless the caller already did.
+  const detection = language === 'auto' ? (options.detection ?? detectLanguage(source)) : null
+  const chosen: AnalysisLanguage =
+    language === 'auto' ? (detection?.language ?? 'unknown') : language
+
   const budget = options.budget ?? DEFAULT_SIZE_BUDGET
   const lines = buildLineIndex(source)
-  const bytes = utf8Size(source)
-  const oversized = isOverBudget(bytes, lines.lineCount(), budget)
-  const tooLarge = (): Diagnostic => ({
-    code: 'input.tooLarge',
-    detail: `${lines.lineCount()} lines, ${bytes} bytes`,
-  })
+  const verdict: BudgetVerdict = budgetVerdict(utf8Size(source), lines.lineCount(), budget)
+  const oversized = verdict.over
+  const tooLarge = (): Diagnostic => ({ code: 'input.tooLarge', detail: verdict.detail })
 
   // No grammar means no tree: the coarse lexer is the whole analysis. The
   // outline and the findings stay empty rather than being invented from text
   // the tool cannot read.
-  const spec = language === 'unknown' ? undefined : GRAMMARS[language as LanguageId]
+  const spec = chosen === 'unknown' ? undefined : GRAMMARS[chosen as LanguageId]
   if (grammar === undefined || grammar === null || spec === undefined) {
     const missing =
-      language === 'unknown' || spec === undefined
+      chosen === 'unknown' || spec === undefined
         ? 'no candidate grammar was available'
-        : `the ${language} grammar is not available`
+        : `the ${chosen} grammar is not available`
     const diagnostics: Diagnostic[] = []
     if (oversized) diagnostics.push(tooLarge())
     diagnostics.push({ code: 'language.unknown', detail: missing })
-    return coarseResult(source, diagnostics)
+    return coarseResult(source, diagnostics, detection, verdict)
   }
 
   const tree = grammar.parser.parse(source)
@@ -90,7 +108,7 @@ export function analyze(
     const diagnostics: Diagnostic[] = []
     if (oversized) diagnostics.push(tooLarge())
     diagnostics.push({ code: 'parse.failed', detail: 'the source could not be parsed' })
-    return coarseResult(source, diagnostics)
+    return coarseResult(source, diagnostics, detection, verdict)
   }
 
   const captures = groupCaptures(grammar.tintQuery, tree.rootNode)
@@ -107,28 +125,37 @@ export function analyze(
   if (oversized && findings.length > budget.maxFindings) findings.length = budget.maxFindings
 
   return {
-    language,
+    language: chosen,
+    detection,
     text: source,
     segments,
     outline: buildOutline(tree.rootNode, grammar.outlineQuery, lines),
     findings,
     diagnostics,
     stats: { ...painted.stats, coverage: measureCoverage(source, segments) },
+    budget: verdict,
     rootHasError: tree.rootNode.hasError,
   }
 }
 
 /** The result the coarse lexer alone can produce. */
-function coarseResult(source: string, diagnostics: Diagnostic[]): AnalysisResult {
-  const segments = coarseTint(source)
+function coarseResult(
+  source: string,
+  diagnostics: Diagnostic[],
+  detection: LanguageDetection | null,
+  verdict: BudgetVerdict,
+): AnalysisResult {
+  const segments = coarseTint(source, COARSE_VOCABULARY)
   return {
     language: 'unknown',
+    detection,
     text: source,
     segments,
     outline: [],
     findings: [],
     diagnostics,
     stats: coarseStats(source, segments),
+    budget: verdict,
     rootHasError: false,
   }
 }
