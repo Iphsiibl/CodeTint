@@ -30,6 +30,7 @@ beforeAll(async () => {
     ensureGrammar('typescript'),
     ensureGrammar('tsx'),
     ensureGrammar('javascript'),
+    ensureGrammar('json'),
   ])
 })
 

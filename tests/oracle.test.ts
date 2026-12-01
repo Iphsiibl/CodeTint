@@ -11,8 +11,8 @@ import {
   findTypeScriptFiles,
 } from './helpers/corpus'
 import { analyze } from '../src/core/analyze'
-import type { LanguageId, Segment } from '../src/core/types'
-import { oracleTokens } from './helpers/oracle'
+import type { Segment } from '../src/core/types'
+import { oracleTokens, type OracleLanguage } from './helpers/oracle'
 
 const tsFiles = findTypeScriptFiles(CORPUS_ROOT, FILE_LIMIT)
 const tsxFiles = findTsxFiles(TSX_CORPUS_ROOT, FILE_LIMIT)
@@ -89,7 +89,7 @@ type Measurement = {
  * fewer than 1 % of the tokens disagree with neither the primary nor the
  * alternate label.
  */
-function expectMeasurement(label: LanguageId, measured: Measurement): void {
+function expectMeasurement(label: OracleLanguage, measured: Measurement): void {
   console.log(
     `oracle (${label}): ${measured.files} files, ${measured.matched} tokens, ` +
       `strict ${measured.strictPct.toFixed(2)} %, alternate ${measured.altAgree}, ` +
@@ -103,7 +103,7 @@ function expectMeasurement(label: LanguageId, measured: Measurement): void {
 }
 
 /** Measure one language's role mapping against the compiler API. */
-function measure(files: readonly string[], language: LanguageId): Measurement {
+function measure(files: readonly string[], language: OracleLanguage): Measurement {
   let matched = 0
   let agree = 0
   let altAgree = 0

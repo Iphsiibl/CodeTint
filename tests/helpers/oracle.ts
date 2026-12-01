@@ -28,6 +28,15 @@ export type OracleToken = {
 }
 
 /**
+ * The languages the compiler API can read.
+ *
+ * JSON is deliberately absent: a JSON file has no identifiers, so there is no
+ * second opinion to compare the role mapping against. Its fixture suite pins
+ * the roles directly.
+ */
+export type OracleLanguage = Exclude<LanguageId, 'json'>
+
+/**
  * The file name and script kind each language is read with.
  *
  * The compiler reads the script kind from the file name, so the name is not
@@ -35,7 +44,7 @@ export type OracleToken = {
  * because a name without its kind, or a kind without its name, would parse
  * the source as the wrong language.
  */
-const SCRIPT: Record<LanguageId, { file: string; kind: ts.ScriptKind }> = {
+const SCRIPT: Record<OracleLanguage, { file: string; kind: ts.ScriptKind }> = {
   typescript: { file: 'oracle.ts', kind: ts.ScriptKind.TS },
   tsx: { file: 'oracle.tsx', kind: ts.ScriptKind.TSX },
   javascript: { file: 'oracle.js', kind: ts.ScriptKind.JS },
@@ -263,7 +272,10 @@ function classifyPrivateIdentifier(id: ts.PrivateIdentifier): OracleLabel {
  * expression. The file name carries the extension the compiler reads the
  * script kind from.
  */
-export function oracleTokens(source: string, language: LanguageId = 'typescript'): OracleToken[] {
+export function oracleTokens(
+  source: string,
+  language: OracleLanguage = 'typescript',
+): OracleToken[] {
   const file = ts.createSourceFile(
     SCRIPT[language].file,
     source,

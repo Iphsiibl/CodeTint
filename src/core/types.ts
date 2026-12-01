@@ -42,9 +42,10 @@ export type SemanticRole = (typeof SEMANTIC_ROLES)[number]
  * this union grows with it. TSX is the TypeScript grammar with JSX: there is
  * no separate JSX language, because there is no separate JSX grammar.
  * JavaScript has a grammar of its own, because its node names differ from
- * the TypeScript ones and its rules are its own.
+ * the TypeScript ones and its rules are its own. JSON has a small grammar of
+ * its own as well: the JSON grammar has no identifiers at all.
  */
-export type LanguageId = 'typescript' | 'tsx' | 'javascript'
+export type LanguageId = 'typescript' | 'tsx' | 'javascript' | 'json'
 
 /**
  * A flag on a Segment.
