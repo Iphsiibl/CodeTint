@@ -115,6 +115,18 @@ plan; each issue is one vertical slice of the product.
   and an array of objects; every leaf has a role, and no token is left
   unclassified.
 
+- [#10](https://github.com/Iphsiibl/CodeTint/issues/10) — three palettes, dark,
+  light and high contrast, and a Chinese/English interface. The high-contrast
+  palette is not the old one retuned by eye: every pair of its 16 role colours
+  was measured under simulated protanopia, deuteranopia and tritanopia, and the
+  closest pair is now at CIEDE2000 distance **10.02** under the worst
+  deficiency (it was 1.60), while every colour still measures AAA on black.
+  The interface opens in the browser's language, switches at runtime and
+  remembers the choice. Nothing depends on colour alone: hovering a segment
+  names its role, clicking it highlights every occurrence of the same token,
+  and a plain-text view of the source is one button away for screen readers and
+  monochrome printing.
+
 - [#12](https://github.com/Iphsiibl/CodeTint/issues/12) — the page keeps working
   when the network is gone. The grammars, the binding's wasm, their query files
   and the four Prettier parts are put into the Cache API directly, in one cache
@@ -157,8 +169,7 @@ plan; each issue is one vertical slice of the product.
   80-character sample becomes a 183-character link, and a 4.4 KB file becomes
   559 characters.
 
-Still to come: the rest of the palette and locale work (#10) and the deployment
-(#13).
+Still to come: the deployment (#13).
 
 ## Running it
 
@@ -183,7 +194,11 @@ typechecks and tests, and GitHub Actions runs them on every push.
 - Draws a structure outline of the file — what is defined where.
 - Reports nine kinds of smell, with thresholds calibrated against 1,882 real
   files rather than guessed.
-- Dark, light and high-contrast palettes; Chinese and English interface.
+- Dark, light and high-contrast palettes, the last measured safe under
+  simulated colour-vision deficiency; a Chinese and English interface that
+  opens in the browser's language. Hovering a segment names its role, clicking
+  it highlights every occurrence of that name, and the source is always
+  available as plain text.
 
 ## Repository layout
 
