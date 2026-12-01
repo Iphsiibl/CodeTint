@@ -359,6 +359,59 @@ test.describe('the formatter', () => {
   })
 })
 
+const TSX_SNIPPET = `import { useState } from 'react'
+
+export function Counter() {
+  const [count, setCount] = useState(0)
+  return (
+    <div className="counter">
+      <Panel count={count} />
+      <button onClick={() => setCount(count + 1)}>{count}</button>
+    </div>
+  )
+}
+
+function Panel({ count }: { count: number }) {
+  return <p>{count}</p>
+}
+`
+
+const MESSY_TSX = 'export const C=()=><div className="a">hi</div>'
+const FORMATTED_TSX = 'export const C = () => <div className="a">hi</div>;\n'
+
+test.describe('TSX', () => {
+  test('colours a component tag and an intrinsic tag differently', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('tsx')
+    await page.getByTestId('source-input').fill(TSX_SNIPPET)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    // A capitalised tag names a component; a lower-case one names an
+    // intrinsic element. The two are different roles, so the reader can tell
+    // them apart without knowing the convention.
+    const component = page
+      .locator('.segment[data-role="type-reference"]', { hasText: 'Panel' })
+      .first()
+    const intrinsic = page.locator('.segment[data-role="variable"]', { hasText: 'div' }).first()
+    await expect(component).toBeVisible()
+    await expect(intrinsic).toBeVisible()
+
+    // The rest of the TSX path is there too: the component is in the outline.
+    await expect(outlineEntry(page, 'Counter')).toBeVisible()
+  })
+
+  test('formats a pasted TSX file', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('tsx')
+    await page.getByTestId('source-input').fill(MESSY_TSX)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await page.getByTestId('format-button').click()
+    await expect(page.getByTestId('format-status')).toContainText('Formatted')
+    await expect(page.getByTestId('source-input')).toHaveValue(FORMATTED_TSX)
+  })
+})
+
 test.describe('accessibility', () => {
   test('has no violations', async ({ page }) => {
     await openApp(page)

@@ -180,7 +180,7 @@ export default function App() {
             >
               {LANGUAGE_IDS.map((id) => (
                 <option key={id} value={id}>
-                  {t(locale, `language.${id}` as 'language.typescript')}
+                  {t(locale, `language.${id}` as MessageKey)}
                 </option>
               ))}
             </select>

@@ -56,9 +56,9 @@ plan; each issue is one vertical slice of the product.
 
 - [#5](https://github.com/Iphsiibl/CodeTint/issues/5) — the pasted code can be
   formatted with Prettier, on demand. The formatter is ready for the four
-  languages of v1 — TypeScript, TSX, JavaScript and JSON — and TypeScript is
-  the one the interface offers today, because it is the one with a grammar;
-  the other three arrive with their own tickets. It is Prettier's own
+  languages of v1 — TypeScript, TSX, JavaScript and JSON — and the interface
+  offers the two that have a grammar today; JavaScript and JSON arrive with
+  their own tickets. It is Prettier's own
   standalone build with the plugins it needs — estree, typescript and babel —
   carried as the four files of the v1 bundle, 1.53 MB, and fetched the first
   time a format is asked for, so the page still ships no formatter payload. A
@@ -70,7 +70,17 @@ plan; each issue is one vertical slice of the product.
   semicolons, quotes, indent width, line width, trailing commas, tabs,
   bracket spacing and arrow parentheses — is the reader's to choose.
 
-Still to come: the other three languages (#6–#8), sharing and
+- [#6](https://github.com/Iphsiibl/CodeTint/issues/6) — TSX and JSX are
+  analysed with the TSX grammar: there is no separate JSX grammar. A
+  capitalised tag reads as a class reference, because it names a component; a
+  lower-case tag reads as a variable, because it names an intrinsic element.
+  The outline, the findings and the formatter work on a TSX file exactly as
+  they do on a TypeScript one, and TSX is formatted by the TypeScript parser
+  with JSX enabled. The role mapping agrees with the TypeScript compiler API
+  on **99.57 %** of the tokens over 40 real TSX files, with no hard
+  disagreement.
+
+Still to come: the other two languages (#7–#8), sharing and
 the palette choice in the share link (#9), the rest of the palette and locale
 work (#10), the degradation policy (#11), offline (#12) and the deployment
 (#13).

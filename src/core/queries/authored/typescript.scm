@@ -19,6 +19,7 @@
 ;   constant                       tier 62 -> variable
 ;   function / function.method      tier 74 -> definition
 ;   variable.member                tier 70 -> property
+;   property.key                   tier 76 -> property
 ;   type                           tier 83 -> type-reference
 ;   type.builtin                   tier 82 -> type-reference
 ;   variable                       tier 55 -> variable
@@ -102,6 +103,24 @@
 ; the grammar puts the name straight into the `enum_body`.
 (enum_body
   (property_identifier) @definition.property)
+
+; An object literal's key is a property, whether its value is a literal, a
+; name or a function. The community set calls a function-valued key a
+; `function.method`, which would paint `{ handler: () => {} }` as a definition.
+; 641 disagreements.
+(pair
+  key: (property_identifier) @property.key)
+
+; A mapped type binds its key: `{ [K in keyof T]: T[K] }`. The binding
+; introduces a named entity, like a type parameter. 4 disagreements.
+(mapped_type_clause
+  name: (type_identifier) @definition.type)
+
+; The `this` parameter of a function type: `function f(this: Window) {}`.
+; The community locals rule binds `identifier` parameters only, so `this` fell
+; through to the builtin `this` value. 4 disagreements.
+(required_parameter
+  pattern: (this) @variable.parameter)
 
 ; TypeScript overload signatures (`function f(): void;`) parse as
 ; `function_signature`, not `function_declaration`. 60 disagreements.

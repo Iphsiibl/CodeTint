@@ -1,0 +1,194 @@
+[
+  {
+    "text": "Counter",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of the exported function"
+  },
+  {
+    "text": "Heading",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "a capitalised JSX tag names a component"
+  },
+  {
+    "text": "Heading",
+    "occurrence": 1,
+    "role": "type-reference",
+    "why": "the closing tag names the same component"
+  },
+  {
+    "text": "Heading",
+    "occurrence": 2,
+    "role": "definition",
+    "why": "the name of the component function"
+  },
+  {
+    "text": "components",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "the object a component is read from"
+  },
+  {
+    "text": "components",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "a dot-tag's object is a value, not a component"
+  },
+  {
+    "text": "Badge",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the key of an object literal"
+  },
+  {
+    "text": "Badge",
+    "occurrence": 1,
+    "role": "type-reference",
+    "why": "the last property of a dot-tag names the component"
+  },
+  {
+    "text": "span",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "a self-closing intrinsic element"
+  },
+  {
+    "text": "T",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "a type parameter introduces a named entity"
+  },
+  {
+    "text": "T",
+    "occurrence": 1,
+    "role": "type-reference",
+    "why": "a type annotation refers to the type parameter"
+  },
+  {
+    "text": "div",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "a lower-case JSX tag names an intrinsic element, not a component"
+  },
+  {
+    "text": "div",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "the closing intrinsic tag is not a component either"
+  },
+  {
+    "text": "h2",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "an intrinsic heading element"
+  },
+  {
+    "text": "button",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "an intrinsic element"
+  },
+  {
+    "text": "className",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a JSX attribute is a property of the element"
+  },
+  {
+    "text": "aria-pressed",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a boolean JSX attribute is a property too"
+  },
+  {
+    "text": "onClick",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a JSX event attribute is a property"
+  },
+  {
+    "text": "react",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the module an import statement imports from"
+  },
+  {
+    "text": "useState",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the imported binding at its import site"
+  },
+  {
+    "text": "useState",
+    "occurrence": 1,
+    "role": "call",
+    "why": "the same name at its call site"
+  },
+  {
+    "text": "setCount",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "a binding in a destructuring declaration"
+  },
+  {
+    "text": "setCount",
+    "occurrence": 1,
+    "role": "call",
+    "why": "the binding at its call site"
+  },
+  {
+    "text": "count",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "a binding in a destructuring declaration"
+  },
+  {
+    "text": "count",
+    "occurrence": 2,
+    "role": "variable",
+    "why": "a reference inside a JSX expression"
+  },
+  {
+    "text": "Props",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of a type alias"
+  },
+  {
+    "text": "Props",
+    "occurrence": 1,
+    "role": "type-reference",
+    "why": "a type annotation refers to the alias"
+  },
+  {
+    "text": "label",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "a member of a type literal"
+  },
+  {
+    "text": "label",
+    "occurrence": 1,
+    "role": "parameter",
+    "why": "a destructured function parameter"
+  },
+  {
+    "text": "label",
+    "occurrence": 2,
+    "role": "variable",
+    "why": "a reference inside a JSX expression"
+  },
+  {
+    "text": "string",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "a predefined type"
+  },
+  {
+    "text": "false",
+    "occurrence": 0,
+    "role": "boolean",
+    "why": "a boolean literal in a JSX expression"
+  }
+]

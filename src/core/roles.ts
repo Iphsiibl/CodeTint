@@ -76,6 +76,9 @@ export const CAPTURE_RULES: ReadonlyArray<{
   { capture: 'module', role: 'import', tier: 74 },
 
   // ---- properties ----------------------------------------------------------------
+  // An object literal's key is a property even when its value is a function:
+  // the query names the capture, and `typescript.scm` says why it is needed.
+  { capture: 'property.key', role: 'property', tier: 76 },
   { capture: 'variable.member', role: 'property', tier: 70 },
   { capture: 'property', role: 'property', tier: 70 },
   { capture: 'attribute', role: 'property', tier: 70 },

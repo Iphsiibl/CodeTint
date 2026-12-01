@@ -87,6 +87,20 @@ describe('the formatting seam', () => {
     expect(result.text).toBe(oracle)
   })
 
+  it('formats TSX with the TypeScript parser and JSX enabled', async () => {
+    const source = 'const App = () => <div className="a">hi</div>\n'
+    const result = await formatSource(source, 'tsx', DEFAULT_FORMAT_OPTIONS, bundle)
+
+    expect(result.diagnostics).toEqual([])
+    expect(result.text).toBe('const App = () => <div className="a">hi</div>;\n')
+
+    // The same text read as plain TypeScript is not TypeScript at all: JSX is
+    // off for a `.ts` file, so it fails rather than formatting the tags.
+    const asTypeScript = await formatSource(source, 'typescript', DEFAULT_FORMAT_OPTIONS, bundle)
+    expect(asTypeScript.diagnostics).toHaveLength(1)
+    expect(asTypeScript.diagnostics[0]?.code).toBe('format.failed')
+  })
+
   it('applies the options it is given', async () => {
     const options = {
       semi: false,

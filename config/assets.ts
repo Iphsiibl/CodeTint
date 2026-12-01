@@ -26,6 +26,7 @@ export const ASSETS: Record<string, string> = {
   'codetint/wasm/web-tree-sitter.wasm': 'node_modules/web-tree-sitter/web-tree-sitter.wasm',
   'codetint/wasm/typescript.wasm':
     'node_modules/tree-sitter-typescript/tree-sitter-typescript.wasm',
+  'codetint/wasm/tsx.wasm': 'node_modules/tree-sitter-typescript/tree-sitter-tsx.wasm',
   [PRETTIER_ASSETS.standalone]: 'node_modules/prettier/standalone.mjs',
   [PRETTIER_ASSETS.estree]: 'node_modules/prettier/plugins/estree.mjs',
   [PRETTIER_ASSETS.typescript]: 'node_modules/prettier/plugins/typescript.mjs',
@@ -35,7 +36,9 @@ export const ASSETS: Record<string, string> = {
     'prototypes/queries/nvim/typescript__highlights.scm',
   'codetint/queries/nvim/ecma__locals.scm': 'prototypes/queries/nvim/ecma__locals.scm',
   'codetint/queries/nvim/typescript__locals.scm': 'prototypes/queries/nvim/typescript__locals.scm',
+  'codetint/queries/nvim/jsx__highlights.scm': 'prototypes/queries/nvim/jsx__highlights.scm',
   'codetint/queries/authored/typescript.scm': 'src/core/queries/authored/typescript.scm',
+  'codetint/queries/authored/tsx.scm': 'src/core/queries/authored/tsx.scm',
   'codetint/queries/authored/typescript-outline.scm':
     'src/core/queries/authored/typescript-outline.scm',
   'codetint/queries/authored/typescript-findings.scm':

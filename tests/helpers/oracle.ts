@@ -12,7 +12,7 @@
  * real files.
  */
 import ts from 'typescript'
-import type { SemanticRole } from '../../src/core/types'
+import type { LanguageId, SemanticRole } from '../../src/core/types'
 
 export type OracleLabel = {
   role: SemanticRole
@@ -69,6 +69,20 @@ function isParameterOwnedBinding(bindingElement: ts.BindingElement): boolean {
   return !!declaration && declaration.kind === ts.SyntaxKind.Parameter
 }
 
+/** Is `node` the tag name of the JSX element that contains it? */
+function isJsxTagName(node: ts.Node): boolean {
+  const parent = node.parent
+  if (!parent) return false
+  if (
+    !ts.isJsxOpeningElement(parent) &&
+    !ts.isJsxSelfClosingElement(parent) &&
+    !ts.isJsxClosingElement(parent)
+  ) {
+    return false
+  }
+  return parent.tagName === node
+}
+
 function classifyIdentifier(id: ts.Identifier): OracleLabel {
   const parent = id.parent
   if (!parent) return { role: 'variable', alt: null }
@@ -112,6 +126,10 @@ function classifyIdentifier(id: ts.Identifier): OracleLabel {
 
   // ---- member access ----
   if (ts.isPropertyAccessExpression(parent) && parent.name === id) {
+    // The last name of a JSX member tag - `<Context.Provider />` - is the
+    // component, so it is a class reference, not a property of the object
+    // before the dot.
+    if (isJsxTagName(parent)) return { role: 'type-reference', alt: 'property' }
     if (grandparent && ts.isCallExpression(grandparent) && grandparent.expression === parent) {
       return { role: 'call', alt: null }
     }
@@ -127,6 +145,11 @@ function classifyIdentifier(id: ts.Identifier): OracleLabel {
   }
 
   // ---- type positions ----
+  // `value as const` parses the keyword `const` as an identifier in a type
+  // reference. It is a keyword there, not the name of a type.
+  if (id.text === 'const' && ts.isTypeReferenceNode(parent) && parent.typeName === id) {
+    return { role: 'keyword', alt: null }
+  }
   if (ts.isTypeReferenceNode(parent) && parent.typeName === id)
     return { role: 'type-reference', alt: null }
   if (ts.isExpressionWithTypeArguments(parent) && parent.expression === id) {
@@ -217,14 +240,19 @@ function classifyPrivateIdentifier(id: ts.PrivateIdentifier): OracleLabel {
   return { role: 'property', alt: null }
 }
 
-/** Every identifier in the source, with the role the compiler API gives it. */
-export function oracleTokens(source: string): OracleToken[] {
+/**
+ * Every identifier in the source, with the role the compiler API gives it.
+ *
+ * The language decides how the source is parsed: TSX must be parsed as TSX, or
+ * the JSX in it is a syntax error. The file name carries the extension the
+ * compiler reads the script kind from.
+ */
+export function oracleTokens(source: string, language: LanguageId = 'typescript'): OracleToken[] {
   const file = ts.createSourceFile(
-    'oracle.ts',
+    language === 'tsx' ? 'oracle.tsx' : 'oracle.ts',
     source,
     ts.ScriptTarget.Latest,
     true,
-    ts.ScriptKind.TS,
   )
   const tokens: OracleToken[] = []
 
