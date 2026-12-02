@@ -46,6 +46,7 @@ describe('the asset map', () => {
     for (const path of [
       'codetint/queries/nvim/ecma__highlights.scm',
       'codetint/queries/nvim/ecma__locals.scm',
+      'codetint/queries/nvim/css__highlights.scm',
       'codetint/queries/helix/python__highlights.scm',
       'codetint/queries/helix/python__locals.scm',
     ]) {

@@ -1,0 +1,134 @@
+[
+  {
+    "text": "@import",
+    "occurrence": 0,
+    "role": "keyword",
+    "why": "an at-rule keyword is a keyword"
+  },
+  {
+    "text": "base.css",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the file an @import brings in"
+  },
+  {
+    "text": "root",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "a pseudo-class names the class it selects"
+  },
+  {
+    "text": "--brand",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a custom property is a property"
+  },
+  {
+    "text": "card",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "a class selector names the class it styles"
+  },
+  {
+    "text": "color",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the name of the property a declaration sets"
+  },
+  {
+    "text": "var",
+    "occurrence": 0,
+    "role": "call",
+    "why": "a CSS function is called, not defined"
+  },
+  {
+    "text": "--brand",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "a custom property read back is a variable"
+  },
+  {
+    "text": "padding",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the name of the property a declaration sets"
+  },
+  {
+    "text": "hover",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "a pseudo-class names the class it selects"
+  },
+  {
+    "text": "text-decoration",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the name of the property a declaration sets"
+  },
+  {
+    "text": "underline",
+    "occurrence": 0,
+    "role": "string",
+    "why": "a plain value is a literal value"
+  },
+  {
+    "text": "main",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "an id selector names a unique name"
+  },
+  {
+    "text": "display",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the name of the property a declaration sets"
+  },
+  {
+    "text": "flex",
+    "occurrence": 0,
+    "role": "string",
+    "why": "a plain value is a literal value"
+  },
+  {
+    "text": "@media",
+    "occurrence": 0,
+    "role": "keyword",
+    "why": "an at-rule keyword is a keyword"
+  },
+  {
+    "text": "min-width",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the name of the feature a query asks for"
+  },
+  {
+    "text": "blue",
+    "occurrence": 0,
+    "role": "string",
+    "why": "a plain value is a literal value"
+  },
+  {
+    "text": "fade",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "an animation is a named entity the stylesheet defines"
+  },
+  {
+    "text": "opacity",
+    "occurrence": 0,
+    "role": "property",
+    "why": "the name of the property a declaration sets"
+  },
+  {
+    "text": "0",
+    "occurrence": 0,
+    "role": "number",
+    "why": "a number is a number"
+  },
+  {
+    "text": "from",
+    "occurrence": 0,
+    "role": "keyword",
+    "why": "a keyframe step is a keyword"
+  }
+]

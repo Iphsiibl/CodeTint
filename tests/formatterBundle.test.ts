@@ -81,6 +81,22 @@ describe('the formatter bundle', () => {
     expect(asked.some((url) => url.includes(PRETTIER_ASSETS.typescript))).toBe(false)
   })
 
+  it('fetches the CSS printer, and not the JavaScript one', async () => {
+    // CSS has a printer of its own. The bundle it pulls is the standalone
+    // build and the CSS printer, and never the JavaScript one.
+    const asked: string[] = []
+    await loadFormatterBundle(assetBase, 'css', {
+      importer: async (url) => {
+        asked.push(url)
+        return await fromDisk(url)
+      },
+    })
+
+    expect(asked).toHaveLength(2)
+    expect(asked.some((url) => url.includes(PRETTIER_ASSETS.postcss))).toBe(true)
+    expect(asked.some((url) => url.includes(PRETTIER_ASSETS.estree))).toBe(false)
+  })
+
   it('pulls nothing at all for a language that names no formatter', async () => {
     const asked: string[] = []
     const bundle = await loadFormatterBundle(assetBase, NO_FORMATTER, {
@@ -95,7 +111,7 @@ describe('the formatter bundle', () => {
     expect(bundle.missing).toEqual([])
   })
 
-  it('loads a bundle that formats TypeScript and JavaScript', async () => {
+  it('loads a bundle that formats TypeScript, JavaScript and CSS', async () => {
     const typescript = await loadFormatterBundle(assetBase, 'typescript', { importer: fromDisk })
     const formatted = await formatSource(
       'const   x=1',
@@ -115,6 +131,11 @@ describe('the formatter bundle', () => {
     )
     expect(formattedJs.text).toBe('const x = 1;\n')
     expect(formattedJs.diagnostics).toEqual([])
+
+    const css = await loadFormatterBundle(assetBase, 'css', { importer: fromDisk })
+    const formattedCss = await formatSource('.a{color:red}', 'css', DEFAULT_FORMAT_OPTIONS, css)
+    expect(formattedCss.text).toBe('.a {\n  color: red;\n}\n')
+    expect(formattedCss.diagnostics).toEqual([])
   })
 
   it.each(TYPESCRIPT_PARTS)('names the %s part when it does not load', async (part) => {

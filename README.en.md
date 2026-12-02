@@ -14,9 +14,9 @@ Everything runs in the browser: no backend, no account, your code never leaves t
 
 ## What it does
 
-- Reads TypeScript, TSX/JSX, JavaScript, JSON and Python; the language is detected by default and can always be chosen by hand.
+- Reads TypeScript, TSX/JSX, JavaScript, JSON, Python and CSS; the language is detected by default and can always be chosen by hand.
 - Tints every segment with one of 17 semantic roles, so a definition reads differently from a call site, a type reference and an import.
-- Draws the file's structure from the syntax tree — imports, exports, functions, classes, types, interfaces, enums and top-level constants — nested by real containment, with line numbers and spans.
+- Draws the file's structure from the syntax tree — imports, exports, functions, classes, types, interfaces, enums and top-level constants, and the rules of a stylesheet — nested by real containment, with line numbers and spans.
 - Reports nine kinds of smell (deep nesting, long lines, long functions, long parameter lists, loose equality, console statements, TODO markers, empty catches, `var` declarations) with thresholds calibrated against 1,882 real files, each with a severity and an explanation.
 - Ships dark, light and high-contrast palettes; the high-contrast one is checked under simulated colour-vision deficiency. The interface is English and Chinese, opening in the browser's language.
 - Offers more than colour: hovering a segment names its role, clicking it highlights every occurrence, and a plain-text view is always one button away.

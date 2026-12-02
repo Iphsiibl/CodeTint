@@ -73,6 +73,7 @@ const KIND_PRECEDENCE: Record<OutlineKind, number> = {
   interface: 88,
   type: 86,
   enum: 84,
+  rule: 80,
   constant: 50,
   property: 40,
   import: 30,

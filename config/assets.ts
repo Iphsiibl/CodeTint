@@ -32,10 +32,12 @@ export const ASSETS: Record<string, string> = {
     'node_modules/tree-sitter-javascript/tree-sitter-javascript.wasm',
   'codetint/wasm/json.wasm': 'node_modules/tree-sitter-json/tree-sitter-json.wasm',
   'codetint/wasm/python.wasm': 'node_modules/tree-sitter-python/tree-sitter-python.wasm',
+  'codetint/wasm/css.wasm': 'node_modules/tree-sitter-css/tree-sitter-css.wasm',
   [PRETTIER_ASSETS.standalone]: 'node_modules/prettier/standalone.mjs',
   [PRETTIER_ASSETS.estree]: 'node_modules/prettier/plugins/estree.mjs',
   [PRETTIER_ASSETS.typescript]: 'node_modules/prettier/plugins/typescript.mjs',
   [PRETTIER_ASSETS.babel]: 'node_modules/prettier/plugins/babel.mjs',
+  [PRETTIER_ASSETS.postcss]: 'node_modules/prettier/plugins/postcss.mjs',
   'codetint/queries/nvim/ecma__highlights.scm': 'prototypes/queries/nvim/ecma__highlights.scm',
   'codetint/queries/nvim/typescript__highlights.scm':
     'prototypes/queries/nvim/typescript__highlights.scm',
@@ -46,6 +48,7 @@ export const ASSETS: Record<string, string> = {
     'prototypes/queries/nvim/javascript__highlights.scm',
   'codetint/queries/nvim/javascript__locals.scm': 'prototypes/queries/nvim/javascript__locals.scm',
   'codetint/queries/nvim/json__highlights.scm': 'prototypes/queries/nvim/json__highlights.scm',
+  'codetint/queries/nvim/css__highlights.scm': 'prototypes/queries/nvim/css__highlights.scm',
   'codetint/queries/helix/python__highlights.scm':
     'prototypes/queries/helix/python__highlights.scm',
   'codetint/queries/helix/python__locals.scm': 'prototypes/queries/helix/python__locals.scm',
@@ -65,6 +68,9 @@ export const ASSETS: Record<string, string> = {
   'codetint/queries/authored/python.scm': 'src/core/queries/authored/python.scm',
   'codetint/queries/authored/python-outline.scm': 'src/core/queries/authored/python-outline.scm',
   'codetint/queries/authored/python-findings.scm': 'src/core/queries/authored/python-findings.scm',
+  'codetint/queries/authored/css.scm': 'src/core/queries/authored/css.scm',
+  'codetint/queries/authored/css-outline.scm': 'src/core/queries/authored/css-outline.scm',
+  'codetint/queries/authored/css-findings.scm': 'src/core/queries/authored/css-findings.scm',
 }
 
 /**

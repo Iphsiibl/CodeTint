@@ -77,6 +77,10 @@ export const CAPTURE_RULES: ReadonlyArray<{
   { capture: 'import.source', role: 'import', tier: 92 },
   { capture: 'import', role: 'import', tier: 92 },
   { capture: 'export', role: 'export', tier: 92 },
+  // A bare `definition` is the name of a named entity of a kind the vocabulary
+  // does not separate: an animation a stylesheet defines, for one. The
+  // `definition.*` family below names the kinds it does.
+  { capture: 'definition', role: 'definition', tier: 90 },
   { capture: 'definition.function', role: 'definition', tier: 90 },
   { capture: 'definition.class', role: 'definition', tier: 90 },
   { capture: 'definition.interface', role: 'definition', tier: 90 },

@@ -2,9 +2,10 @@
  * The parts of the browser bundle of Prettier, and the formatter they make.
  *
  * The bundle is the standalone formatter and the plugins that carry the
- * parsers and the printers. The `estree` plugin is required by every
- * language Prettier formats here: it holds the printers, and it holds the
- * language list the parser is inferred from.
+ * parsers and the printers. The `estree` plugin carries the printers and the
+ * language list the parser is inferred from, and every JavaScript language
+ * needs it. A language Prettier reads with a printer of its own - CSS, for
+ * one - needs that printer instead, and does not need `estree` at all.
  *
  * The part names and their paths are language knowledge (the `typescript` and
  * `babel` plugins are named after the syntax they parse), so they live beside
@@ -20,7 +21,7 @@ import type { ModuleImporter } from './formatters'
 import type { LanguageId } from './language'
 import { FORMAT_SPECS } from './registry'
 
-export const PRETTIER_PART_IDS = ['standalone', 'estree', 'typescript', 'babel'] as const
+export const PRETTIER_PART_IDS = ['standalone', 'estree', 'typescript', 'babel', 'postcss'] as const
 
 export type PrettierPartId = (typeof PRETTIER_PART_IDS)[number]
 
@@ -37,6 +38,7 @@ export const PRETTIER_ASSETS: Record<PrettierPartId, string> = {
   estree: 'codetint/prettier/estree.mjs',
   typescript: 'codetint/prettier/typescript.mjs',
   babel: 'codetint/prettier/babel.mjs',
+  postcss: 'codetint/prettier/postcss.mjs',
 }
 
 /**
@@ -51,6 +53,9 @@ export const PRETTIER_PARTS_FOR: Partial<Record<LanguageId, readonly PrettierPar
   tsx: ['standalone', 'estree', 'typescript'],
   javascript: ['standalone', 'estree', 'babel'],
   json: ['standalone', 'estree', 'babel'],
+  // CSS has a printer of its own: the `postcss` plugin carries the parser
+  // and the printer for it, and the `estree` printer is not among them.
+  css: ['standalone', 'postcss'],
 }
 
 /** The standalone build of Prettier, as the bundle carries it. */

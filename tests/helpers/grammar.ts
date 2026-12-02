@@ -34,6 +34,7 @@ beforeAll(async () => {
     ensureGrammar('javascript'),
     ensureGrammar('json'),
     ensureGrammar('python'),
+    ensureGrammar('css'),
   ])
 })
 

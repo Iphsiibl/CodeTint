@@ -10,6 +10,44 @@ import type { DetectionProfile } from '../core/languageScore'
 import type { CoarseVocabulary } from '../core/types'
 
 /**
+ * The CSS profile's evidence.
+ *
+ * The three patterns are written out once, because the gate that decides
+ * whether the profile scores at all and the signals that decide how much it
+ * scores have to agree: a gate that lets a file through and a signal that
+ * cannot see it would be a profile that never fires.
+ */
+
+/**
+ * An at-rule: `@media`, `@import`, `@keyframes` and their kin.
+ *
+ * The keyword has to be followed by something on the same line, because that
+ * is what a prelude is: `@media (min-width: 40rem) {`. A Python decorator -
+ * `@property` - is followed by a line break instead, and a decorator is not
+ * an at-rule.
+ */
+const CSS_AT_RULE =
+  '@(?:charset|import|namespace|media|supports|keyframes|font-face|page|layer|container|scope|property|counter-style)\\b[ \\t]*[^\\s]'
+
+/**
+ * A custom property: `--brand: #2f6f4f;`.
+ *
+ * The two hyphens are what make it CSS's own.
+ */
+const CSS_CUSTOM_PROPERTY = '[-]{2}[A-Za-z][\\w-]*\\s*:'
+
+/**
+ * A class or an id selector.
+ *
+ * The dot or the hash has to START the selector - it has to be preceded by
+ * the start of the line, a bracket or a space - or a member access in another
+ * language (`self.value`) would be read as one. And it has to be followed by
+ * something a selector continues with, or a method call in another language
+ * would be read as one.
+ */
+const CSS_SELECTOR = '(?:^|[{};,\\s])\\s*[.#][A-Za-z_-][\\w-]*(?=\\s*[,{:\\[\\>+~])'
+
+/**
  * The candidate order, which is also the order ties are broken in.
  *
  * TSX comes first on purpose: a source that shows JSX is TSX by definition,
@@ -168,6 +206,26 @@ export const DETECTION_PROFILES: readonly DetectionProfile[] = [
       },
       { kind: 'count', pattern: '\\b(?:None|True|False)\\b', weight: 1, cap: 2 },
       { kind: 'count', pattern: '\\bprint\\s*\\(', weight: 1, cap: 1 },
+    ],
+  },
+  {
+    language: 'css',
+    maximum: 20,
+    // A source has to hold something only a stylesheet holds, or it is not
+    // CSS: an at-rule, a custom property, or a class or id selector. The
+    // gate is what keeps the profile from taking a file that merely mentions
+    // a CSS word - and, more importantly, from taking a file of another
+    // language that happens to hold a dot and a colon.
+    requires: `${CSS_AT_RULE}|${CSS_CUSTOM_PROPERTY}|${CSS_SELECTOR}`,
+    signals: [
+      // An at-rule is CSS's own: no other language writes `@media`.
+      { kind: 'count', pattern: CSS_AT_RULE, weight: 6, cap: 2 },
+      // A custom property is CSS's own as well.
+      { kind: 'count', pattern: CSS_CUSTOM_PROPERTY, weight: 4, cap: 1 },
+      // A class or an id selector.
+      { kind: 'count', pattern: CSS_SELECTOR, weight: 5, cap: 2 },
+      // A declaration: a name, a colon and a value, ended by a semicolon.
+      { kind: 'count', pattern: '[-a-zA-Z]+\\s*:\\s*[^;{}]+;', weight: 2, cap: 3 },
     ],
   },
 ]

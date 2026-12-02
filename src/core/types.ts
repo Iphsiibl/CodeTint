@@ -111,6 +111,9 @@ export type AnalysisStats = {
  * The Outline is the skeleton of the Source: the imports and exports at the
  * top, the named entities below them, and the members inside those. These are
  * the kinds the Outline speaks in.
+ *
+ * `rule` is what a stylesheet speaks in: a rule set, an at-rule and a
+ * keyframes block are all rules.
  */
 export const OUTLINE_KINDS = [
   'import',
@@ -123,6 +126,7 @@ export const OUTLINE_KINDS = [
   'enum',
   'constant',
   'property',
+  'rule',
 ] as const
 
 export type OutlineKind = (typeof OUTLINE_KINDS)[number]

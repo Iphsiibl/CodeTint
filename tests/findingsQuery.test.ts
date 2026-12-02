@@ -16,11 +16,19 @@ const AUTHORED_QUERIES = [
  * Python does not have - a `var`, a `catch`, a `console` and a loose
  * equality - so their captures are not in the file at all: a rule about a
  * construct that is not there can never fire.
+ *
+ * CSS has two of them: the long line and the TODO marker. The other seven
+ * name constructs a stylesheet does not have, so only the comment - where a
+ * marker is left - is in the file.
  */
 const SUBSET_QUERIES = [
   {
     path: join(__dirname, '..', 'src', 'core', 'queries', 'authored', 'python-findings.scm'),
     captures: ['control', 'function', 'else-branch', 'comment', 'parameter', 'parameters'],
+  },
+  {
+    path: join(__dirname, '..', 'src', 'core', 'queries', 'authored', 'css-findings.scm'),
+    captures: ['comment'],
   },
 ]
 

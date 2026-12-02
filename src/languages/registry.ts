@@ -246,6 +246,20 @@ export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
     findingQueries: ['codetint/queries/authored/python-findings.scm'],
     restrictions: {},
   },
+  css: {
+    id: 'css',
+    label: 'CSS',
+    wasm: 'codetint/wasm/css.wasm',
+    // The community set is nvim-treesitter's CSS set. It compiles clean
+    // against tree-sitter-css 0.25.0, and its one `#lua-match?` predicate
+    // uses a pattern the rewrite table already knows (`^[-][-]`, for the
+    // custom properties), so no new entry is needed (evidence report,
+    // section 5).
+    tintQueries: ['codetint/queries/nvim/css__highlights.scm', 'codetint/queries/authored/css.scm'],
+    outlineQueries: ['codetint/queries/authored/css-outline.scm'],
+    findingQueries: ['codetint/queries/authored/css-findings.scm'],
+    restrictions: {},
+  },
 }
 
 export const LANGUAGE_IDS = Object.keys(GRAMMARS) as LanguageId[]
@@ -278,6 +292,7 @@ export const FORMAT_SPECS: Partial<Record<LanguageId, FormatSpec>> = {
   tsx: { formatter: 'prettier', fileName: 'source.tsx' },
   javascript: { formatter: 'prettier', fileName: 'source.js' },
   json: { formatter: 'prettier', fileName: 'source.json' },
+  css: { formatter: 'prettier', fileName: 'source.css' },
 }
 
 /** The formatter a language names, or null when it names none. */

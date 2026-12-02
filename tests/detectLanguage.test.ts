@@ -14,6 +14,7 @@ import { analyze } from '../src/core/analyze'
 import type { AnalysisResult } from '../src/core/types'
 import { TYPESCRIPT_MODULE } from './fixtures/typescript-module'
 import { PYTHON_MODULE } from './fixtures/python-module'
+import { CSS_MODULE } from './fixtures/css-module'
 import { getGrammar } from './helpers/grammar'
 
 const JAVASCRIPT_MODULE = readFileSync(join(__dirname, 'fixtures', 'javascript-module.js'), 'utf8')
@@ -160,9 +161,9 @@ describe('Python and the languages it must not take', () => {
   })
 
   it('does not take a file that belongs to a language that has not landed', () => {
-    // YAML, CSS and HTML have no profile of their own yet, so a file of
-    // either is no language's - and certainly not Python's. The assertion is
-    // about Python alone, so it stays true when those languages land.
+    // YAML and HTML have no profile of their own yet, so a file of either is
+    // no language's - and certainly not Python's. The assertion is about
+    // Python alone, so it stays true when those languages land.
     const sources = [
       'name: codetint\nitems:\n  - one\n  - two\n',
       '.a {\n  color: red;\n}\n',
@@ -175,6 +176,61 @@ describe('Python and the languages it must not take', () => {
       expect(detection.language).not.toBe('python')
       const python = detection.alternatives.find((candidate) => candidate.language === 'python')
       expect(python?.confidence ?? 0, source).toBe(0)
+    }
+  })
+})
+
+describe('CSS and the languages it must not take', () => {
+  it('detects CSS from its own syntax', () => {
+    const detection = detectionOf(analyze(CSS_MODULE, 'auto', getGrammar('css')))
+
+    expect(detection.language).toBe('css')
+    expect(detection.confidence).toBeGreaterThan(0.5)
+  })
+
+  it('detects a stylesheet with no at-rule and no custom property', () => {
+    // A rule set on its own is evidence enough: a class selector is CSS's
+    // own, and nothing else writes one.
+    const detection = detectionOf(analyze('.a {\n  color: red;\n}\n', 'auto'))
+
+    expect(detection.language).toBe('css')
+  })
+
+  it('does not take a file that belongs to another language', () => {
+    // Detection is where a new language quietly steals another one's files.
+    // Each of the other languages is detected as itself, and CSS is nowhere
+    // near it.
+    const cases = [
+      { source: TYPESCRIPT_MODULE, language: 'typescript' as const },
+      { source: TSX_MODULE, language: 'tsx' as const },
+      { source: JAVASCRIPT_MODULE, language: 'javascript' as const },
+      { source: JSON_SOURCE, language: 'json' as const },
+      { source: PYTHON_MODULE, language: 'python' as const },
+    ]
+
+    for (const { source, language } of cases) {
+      const detection = detectionOf(analyze(source, 'auto', getGrammar(language)))
+
+      expect(detection.language, language).toBe(language)
+      const css = detection.alternatives.find((candidate) => candidate.language === 'css')
+      expect(css?.confidence ?? 0, language).toBeLessThan(detection.confidence)
+    }
+  })
+
+  it('does not take a file that belongs to a language that has not landed', () => {
+    // YAML and HTML have no profile of their own yet, so a file of either is
+    // no language's - and certainly not CSS's.
+    const sources = [
+      'name: codetint\nitems:\n  - one\n  - two\n',
+      '<div class="card">\n  <p>hello</p>\n</div>\n',
+    ]
+
+    for (const source of sources) {
+      const detection = detectionOf(analyze(source, 'auto'))
+
+      expect(detection.language).not.toBe('css')
+      const css = detection.alternatives.find((candidate) => candidate.language === 'css')
+      expect(css?.confidence ?? 0, source).toBe(0)
     }
   })
 })

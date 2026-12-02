@@ -32,11 +32,11 @@ export type OracleToken = {
  *
  * JSON is deliberately absent: a JSON file has no identifiers, so there is no
  * second opinion to compare the role mapping against. Its fixture suite pins
- * the roles directly. Python is absent for the same reason and one more: the
- * TypeScript compiler API cannot read Python at all, so there is no second
- * opinion to have.
+ * the roles directly. Python and CSS are absent for the same reason and one
+ * more: the TypeScript compiler API cannot read them at all, so there is no
+ * second opinion to have.
  */
-export type OracleLanguage = Exclude<LanguageId, 'json' | 'python'>
+export type OracleLanguage = Exclude<LanguageId, 'json' | 'python' | 'css'>
 
 /**
  * The file name and script kind each language is read with.

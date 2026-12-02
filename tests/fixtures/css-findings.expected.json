@@ -1,0 +1,14 @@
+{
+  "long-line": {
+    "severity": "info",
+    "kind": "smell",
+    "facts": { "actual": 122, "limit": 120 },
+    "span": "color:"
+  },
+  "todo-comment": {
+    "severity": "info",
+    "kind": "marker",
+    "facts": {},
+    "span": "TODO"
+  }
+}

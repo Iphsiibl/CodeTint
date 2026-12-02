@@ -15,14 +15,15 @@ import * as prettier from 'prettier'
 import * as standalone from 'prettier/standalone'
 import babelPlugin from 'prettier/plugins/babel'
 import estreePlugin from 'prettier/plugins/estree'
+import postcssPlugin from 'prettier/plugins/postcss'
 import typescriptPlugin from 'prettier/plugins/typescript'
 import { DEFAULT_FORMAT_OPTIONS, formatSource, type FormatterBundle } from '../src/core/format'
 import type { LanguageId } from '../src/languages/language'
 import { NO_FORMATTER } from './helpers/formatter'
 
 /**
- * The browser bundle of Prettier, assembled from the four files it is made
- * of. The seam takes the bundle as an input, so the test hands it one.
+ * The browser bundle of Prettier, assembled from the files it is made of.
+ * The seam takes the bundle as an input, so the test hands it one.
  */
 const bundle: FormatterBundle = {
   formatter: {
@@ -30,7 +31,7 @@ const bundle: FormatterBundle = {
       standalone.format(source, {
         ...options,
         filepath: options.fileName,
-        plugins: [estreePlugin, babelPlugin, typescriptPlugin],
+        plugins: [estreePlugin, babelPlugin, typescriptPlugin, postcssPlugin],
       } as unknown as Parameters<typeof standalone.format>[1]),
   },
   missing: [],
@@ -71,6 +72,12 @@ const SAMPLES: Sample[] = [
     source: '{"a":1,"b":[1,2]}',
     expected: '{ "a": 1, "b": [1, 2] }\n',
   },
+  {
+    language: 'css',
+    filepath: 'source.css',
+    source: '.a{color:red;padding:12px}',
+    expected: '.a {\n  color: red;\n  padding: 12px;\n}\n',
+  },
 ]
 
 describe('the formatting seam', () => {
@@ -103,6 +110,20 @@ describe('the formatting seam', () => {
     const asTypeScript = await formatSource(source, 'typescript', DEFAULT_FORMAT_OPTIONS, bundle)
     expect(asTypeScript.diagnostics).toHaveLength(1)
     expect(asTypeScript.diagnostics[0]?.code).toBe('format.failed')
+  })
+
+  it('formats CSS with the CSS parser, and not with the JavaScript one', async () => {
+    const source = '.a{color:red}\n'
+    const result = await formatSource(source, 'css', DEFAULT_FORMAT_OPTIONS, bundle)
+
+    expect(result.diagnostics).toEqual([])
+    expect(result.text).toBe('.a {\n  color: red;\n}\n')
+
+    // The same text read as JavaScript is not JavaScript at all: a rule set
+    // is not a statement, so it fails rather than formatting the braces.
+    const asJavaScript = await formatSource(source, 'javascript', DEFAULT_FORMAT_OPTIONS, bundle)
+    expect(asJavaScript.diagnostics).toHaveLength(1)
+    expect(asJavaScript.diagnostics[0]?.code).toBe('format.failed')
   })
 
   it('applies the options it is given', async () => {

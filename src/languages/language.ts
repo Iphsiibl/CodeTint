@@ -7,7 +7,7 @@
  */
 
 /** A language with a grammar and a query set. */
-export type LanguageId = 'typescript' | 'tsx' | 'javascript' | 'json' | 'python'
+export type LanguageId = 'typescript' | 'tsx' | 'javascript' | 'json' | 'python' | 'css'
 
 /** What an analysis actually read the source as; `unknown` means the coarse tint. */
 export type AnalysisLanguage = LanguageId | 'unknown'

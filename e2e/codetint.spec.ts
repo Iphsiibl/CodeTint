@@ -669,6 +669,84 @@ test.describe('Python', () => {
   })
 })
 
+const CSS_SNIPPET = `@import 'base.css';
+
+.card {
+  color: var(--brand);
+  padding: 12px 16px;
+}
+
+@media (min-width: 40rem) {
+  .card {
+    color: blue;
+  }
+}
+`
+
+const MESSY_CSS = '.a{color:red;padding:12px}'
+const FORMATTED_CSS = '.a {\n  color: red;\n  padding: 12px;\n}\n'
+
+test.describe('CSS', () => {
+  test('colours a stylesheet by role', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('css')
+    await page.getByTestId('source-input').fill(CSS_SNIPPET)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    // The import, the property and the call are three different roles, so
+    // the reader can tell them apart.
+    const imported = page.locator('.segment[data-role="import"]', { hasText: 'base.css' })
+    await expect(imported.first()).toBeVisible()
+
+    const property = page.locator('.segment[data-role="property"]', { hasText: 'padding' })
+    await expect(property.first()).toBeVisible()
+
+    const call = page.locator('.segment[data-role="call"]', { hasText: 'var' })
+    await expect(call.first()).toBeVisible()
+
+    // The outline lists what the sheet defines, and says what kind each
+    // entry is: a rule set and an at-rule are rules, a declaration is a
+    // property.
+    const rule = outlineEntry(page, '.card')
+    await expect(rule).toBeVisible()
+    await expect(rule).toHaveAttribute('data-kind', 'rule')
+    await expect(outlineEntry(page, '@media')).toHaveAttribute('data-kind', 'rule')
+    await expect(outlineEntry(page, 'padding')).toHaveAttribute('data-kind', 'property')
+  })
+
+  test('pulls the CSS grammar only when CSS is read', async ({ page }) => {
+    const requests: string[] = []
+    page.on('request', (request) => requests.push(request.url()))
+
+    await openApp(page)
+
+    // The page itself carries no grammar: nothing has been pasted yet.
+    expect(
+      requests.find((url) => url.includes('/codetint/wasm/css.wasm')),
+      'the page load does not pull the grammar',
+    ).toBeUndefined()
+
+    await page.getByTestId('source-input').fill(CSS_SNIPPET)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    expect(
+      requests.find((url) => url.includes('/codetint/wasm/css.wasm')),
+      'the grammar is fetched as a file of its own',
+    ).toBeDefined()
+  })
+
+  test('formats a pasted stylesheet', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('css')
+    await page.getByTestId('source-input').fill(MESSY_CSS)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await page.getByTestId('format-button').click()
+    await expect(page.getByTestId('format-status')).toContainText('Formatted')
+    await expect(page.getByTestId('source-input')).toHaveValue(FORMATTED_CSS)
+  })
+})
+
 test.describe('degradation', () => {
   const LOG = `2026-01-01T09:00:00Z ERROR connect failed
 Error: read ECONNREFUSED 127.0.0.1:5432

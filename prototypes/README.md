@@ -136,3 +136,26 @@ its nine `#lua-match?` predicates use six Lua patterns, none of which the
 product's rewrite table knows, two of them being Lua character classes with no
 JavaScript equivalent. The evidence report measures both claims.
 
+### The CSS query set ships with the product
+
+The CSS language's community query set is nvim-treesitter's, and it is the one
+set under `queries/nvim/` the site serves for a language of its own:
+`queries/nvim/css__highlights.scm` is the file the CSS tint stack loads, and
+it is fetched on demand like every other runtime asset.
+
+It is vendored here, byte for byte, from
+
+| file | upstream | bytes | SHA-256 |
+|---|---|---|---|
+| `queries/nvim/css__highlights.scm` | `nvim-treesitter/nvim-treesitter` → `queries/css/highlights.scm` | 1,177 | `6641fed120530bfbce5682ab88b2a8d14d99bfcd971ac9f78cd91738b4b0578a` |
+
+and is licensed by nvim-treesitter under the MIT licence, the same licence as
+the rest of `queries/nvim/`. `node fetch-queries.mjs` fetches it again, so the
+vendored copy can be checked against upstream at any time.
+
+It compiles clean against `tree-sitter-css` 0.25.0 and needs no new entry in
+the product's rewrite table: its one `#lua-match?` predicate uses the pattern
+`^[-][-]`, which the table already knows — it is the rule for the CSS custom
+properties. The evidence report measures that.
+
+
