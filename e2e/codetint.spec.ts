@@ -508,7 +508,8 @@ test.describe('JavaScript', () => {
   })
 })
 
-const JSON_SNIPPET = `{  "name": "codetint",
+const JSON_SNIPPET = `{
+  "name": "codetint",
   "version": 1,
   "private": true,
   "license": null,
