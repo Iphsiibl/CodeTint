@@ -86,7 +86,9 @@ async function getBundle(assetBase: string, language: LanguageId): Promise<Forma
   const loaded = await loadFormatterBundle(
     assetBase,
     language,
-    importBundle === undefined ? {} : { importer: importBundle },
+    importBundle === undefined
+      ? {}
+      : { importer: importBundle, ...(readAsset === undefined ? {} : { readAsset }) },
   )
   if (loaded.formatter !== null && loaded.missing.length === 0) bundles.set(language, loaded)
   return loaded

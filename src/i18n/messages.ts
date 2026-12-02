@@ -157,6 +157,8 @@ export const MESSAGES = {
     'format.skippedLarge': 'Skipped: the input is over the size budget.',
     'format.skippedUnknown': 'Skipped: no grammar matched the input.',
     'format.skippedNoFormatter': 'Skipped: this language has no formatter.',
+    'format.noOptions':
+      "No style options: this language is formatted with its formatter's own defaults.",
     'locale.en': 'English',
     'locale.zh': '中文',
     'palette.dark': 'Dark',
@@ -307,6 +309,7 @@ export const MESSAGES = {
     'format.skippedLarge': '已跳过：输入超出大小预算。',
     'format.skippedUnknown': '已跳过：没有匹配该输入的语法。',
     'format.skippedNoFormatter': '已跳过：这种语言没有格式化器。',
+    'format.noOptions': '没有样式选项：这种语言按其格式化器自身的默认设置排版。',
     'locale.en': 'English',
     'locale.zh': '中文',
     'palette.dark': '深色',

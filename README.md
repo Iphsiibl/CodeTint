@@ -39,8 +39,8 @@
 
 - **纯前端 + Worker**：tree-sitter 的 wasm 语法在 Web Worker 里解析，分析不阻塞输入。
 - **三套独立的 query**：着色、大纲、异味各读各的 query stack，分析核心对具体语言一无所知；语言相关的节点名只出现在 `src/core/queries/authored/*.scm` 与 `src/languages/` 里。
-- **格式化和着色分开**：Prettier 的 standalone 构建按需加载，只在点击「格式化」时付出代价。Python 目前没有格式化器，格式化按钮会直接说明原因。
-- **资产可缓存**：语法、query 文件与 Prettier 部件进 Cache API，服务 worker 预缓存应用外壳，断网可用。
+- **格式化和着色分开**：格式化器的包按需加载，只在点击「格式化」时付出代价。TypeScript、TSX/JSX、JavaScript 与 JSON 由 Prettier 格式化，Python 由与 Black 兼容的 Ruff 格式化。
+- **资产可缓存**：语法、query 文件与格式化器的包进 Cache API，服务 worker 预缓存应用外壳，断网可用。
 - 配色是数据（`src/palette/`），界面文案集中在 `src/i18n/`；领域词汇见 [GLOSSARY.md](GLOSSARY.md)，评审规则见 [CODING_STANDARDS.md](CODING_STANDARDS.md)。
 
 ## 本地运行

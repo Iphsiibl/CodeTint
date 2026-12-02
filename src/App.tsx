@@ -14,6 +14,7 @@ import {
 } from './i18n/messages'
 import type { LanguageDetection } from './languages/language'
 import { formatterFor, LANGUAGE_IDS } from './languages/registry'
+import { formatterTakesOptions } from './languages/formatters'
 import { getPalette, PALETTES, type PaletteId } from './palette/palettes'
 import { copyText } from './share/clipboard'
 import { decodeShareFragment, encodeShareLink } from './share/link'
@@ -215,6 +216,11 @@ export default function App() {
   const chosen = result?.language ?? null
   const formatLanguage = chosen === null || chosen === 'unknown' ? null : chosen
   const formatter = formatLanguage === null ? null : formatterFor(formatLanguage)
+  // A formatter does not have to take the reader's style options. Prettier's
+  // are a dozen knobs the reader chooses; Ruff's are a different set that the
+  // product does not offer, so Python is formatted with Ruff's defaults and
+  // the panel that would do nothing is not shown (ADR 0004).
+  const takesOptions = formatter !== null && formatterTakesOptions(formatter)
   const oversized = result?.budget.over ?? false
 
   /**
@@ -537,14 +543,22 @@ export default function App() {
             </p>
           )}
 
-          <details className="format-options">
-            <summary data-testid="format-options-summary">{t(locale, 'format.options')}</summary>
-            <FormatOptionsPanel
-              options={formatOptions}
-              onChange={setFormatOptions}
-              locale={locale}
-            />
-          </details>
+          {takesOptions ? (
+            <details className="format-options">
+              <summary data-testid="format-options-summary">{t(locale, 'format.options')}</summary>
+              <FormatOptionsPanel
+                options={formatOptions}
+                onChange={setFormatOptions}
+                locale={locale}
+              />
+            </details>
+          ) : (
+            formatter !== null && (
+              <p className="format-options-note" data-testid="format-options-note">
+                {t(locale, 'format.noOptions')}
+              </p>
+            )
+          )}
         </section>
 
         <section className="panel">

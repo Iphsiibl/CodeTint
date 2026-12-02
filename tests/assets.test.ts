@@ -38,6 +38,16 @@ describe('the asset map', () => {
     }
   })
 
+  it('ships the vendored formatter files', () => {
+    // Ruff's build is vendored rather than taken from npm at build time, so
+    // nothing but this test says that it is still shipped. A bundle whose
+    // wasm is missing is not a formatter, and nothing else fails.
+    const served = Object.keys(ASSETS)
+    for (const path of ['codetint/ruff/ruff_fmt_bg.js', 'codetint/ruff/ruff_fmt_bg.wasm']) {
+      expect(served, path).toContain(path)
+    }
+  })
+
   it('ships the vendored community query sets', () => {
     // The community sets are vendored files rather than packages, so nothing
     // but this test says that they are still shipped. A language whose set

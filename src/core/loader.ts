@@ -214,11 +214,24 @@ export type FormatterBundleOptions = {
    * imports the URL directly, which is what a Node test wants.
    */
   importer?: ModuleImporter
+  /**
+   * How an asset is read, for the parts of a bundle that are not modules.
+   *
+   * A formatter whose bundle is a wasm as well as a module needs the wasm's
+   * bytes, and a wasm is read rather than imported. The default reads the
+   * URL over the network, which is what a Node test wants.
+   */
+  readAsset?: AssetReader
 }
 
 /** Import a module from a URL. */
 async function importModule(url: string): Promise<unknown> {
   return await import(/* @vite-ignore */ url)
+}
+
+/** Read an asset over the network. */
+async function fetchAsset(url: string): Promise<Response> {
+  return await fetch(url)
 }
 
 /**
@@ -241,5 +254,6 @@ export async function loadFormatterBundle(
     return { formatter: null, missing: [] }
   }
   const importer = options.importer ?? importModule
-  return await FORMATTER_LOADERS[formatter](assetBase, language, importer)
+  const readAsset = options.readAsset ?? fetchAsset
+  return await FORMATTER_LOADERS[formatter]({ assetBase, language, importer, readAsset })
 }
