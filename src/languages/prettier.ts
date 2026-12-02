@@ -17,7 +17,7 @@
  */
 import { reasonOf } from '../core/errors'
 import type { Formatter, FormatterBundle, MissingFormatterPart } from '../core/format'
-import type { ModuleImporter } from './formatters'
+import type { BundleContext } from './formatters'
 import type { LanguageId } from './language'
 import { FORMAT_SPECS } from './registry'
 
@@ -97,19 +97,15 @@ function prettierFormatter(
  * reader is told which part is missing instead of being given a file that
  * was formatted by half of Prettier.
  */
-export async function loadPrettierBundle(
-  assetBase: string,
-  language: LanguageId,
-  importer: ModuleImporter,
-): Promise<FormatterBundle> {
+export async function loadPrettierBundle(context: BundleContext): Promise<FormatterBundle> {
   const missing: MissingFormatterPart[] = []
   const plugins: unknown[] = []
   let standalone: PrettierStandalone | null = null
 
-  for (const part of PRETTIER_PARTS_FOR[language] ?? []) {
-    const url = new URL(PRETTIER_ASSETS[part], assetBase).href
+  for (const part of PRETTIER_PARTS_FOR[context.language] ?? []) {
+    const url = new URL(PRETTIER_ASSETS[part], context.assetBase).href
     try {
-      const module = await importer(url)
+      const module = await context.importer(url)
       const candidate = (module as { default?: unknown }).default ?? module
       if (part === 'standalone') {
         const build = candidate as { format?: unknown }
@@ -133,7 +129,7 @@ export async function loadPrettierBundle(
     }
   }
 
-  const fileName = FORMAT_SPECS[language]?.fileName
+  const fileName = FORMAT_SPECS[context.language]?.fileName
   if (standalone === null || fileName === undefined) {
     return { formatter: null, missing }
   }

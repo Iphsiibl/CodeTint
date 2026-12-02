@@ -592,6 +592,20 @@ class Cache:
         return len(self._entries)
 `
 
+const MESSY_PYTHON = `import os
+from pathlib import Path
+def read_source(path: str) -> str:
+    return Path(path).read_text(encoding="utf8")
+`
+
+const FORMATTED_PYTHON = `import os
+from pathlib import Path
+
+
+def read_source(path: str) -> str:
+    return Path(path).read_text(encoding="utf8")
+`
+
 test.describe('Python', () => {
   test('colours a Python file by role', async ({ page }) => {
     await openApp(page)
@@ -639,22 +653,48 @@ test.describe('Python', () => {
     ).toBeDefined()
   })
 
-  test('says that this language has no formatter, on screen', async ({ page }) => {
-    // A language with no formatter is a first-class state, not an error: the
-    // button is disabled and the reason is where the reader can read it.
+  test('formats a pasted Python file with Ruff', async ({ page }) => {
+    // Prettier does not read Python, so Python is formatted by Ruff. Ruff's
+    // formatter is Black-compatible: it puts the spaces around the operator
+    // and leaves the blank lines between the definitions.
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('python')
+    await page.getByTestId('source-input').fill(MESSY_PYTHON)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await page.getByTestId('format-button').click()
+    await expect(page.getByTestId('format-status')).toContainText('Formatted')
+    await expect(page.getByTestId('source-input')).toHaveValue(FORMATTED_PYTHON)
+  })
+
+  test('offers no style options for Python, and says why', async ({ page }) => {
+    // The options are the formatter's own, and Ruff's are a different set
+    // that the product does not offer. A panel that would do nothing is not
+    // shown; the reason is shown instead.
     await openApp(page)
     await page.getByTestId('language-select').selectOption('python')
     await page.getByTestId('source-input').fill(PYTHON_SNIPPET)
     await expect(page.getByTestId('status')).toContainText('Ready')
 
-    await expect(page.getByTestId('format-button')).toBeDisabled()
-    await expect(page.getByTestId('format-status')).toContainText('no formatter')
+    await expect(page.getByTestId('format-options-summary')).toHaveCount(0)
+    await expect(page.getByTestId('format-options-note')).toContainText('No style options')
   })
 
-  test('does not say "Formatted." about a language that has no formatter', async ({ page }) => {
+  test('offers the style options for a language whose formatter has them', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('typescript')
+    await page.getByTestId('source-input').fill(MESSY_SOURCE)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await expect(page.getByTestId('format-options-summary')).toBeVisible()
+    await expect(page.getByTestId('format-options-note')).toHaveCount(0)
+  })
+
+  test('does not say "Formatted." about another language', async ({ page }) => {
     // The verdict of the last format is about the language it was applied to.
-    // A reader who formats TypeScript and then reads Python must be told
-    // why Python cannot be formatted, not that something was formatted.
+    // A reader who formats TypeScript and then reads Python must not be
+    // told that something was formatted, when what was formatted was the
+    // TypeScript.
     await openApp(page)
     await page.getByTestId('source-input').fill(MESSY_SOURCE)
     await expect(page.getByTestId('status')).toContainText('Ready')
@@ -664,7 +704,6 @@ test.describe('Python', () => {
 
     await page.getByTestId('language-select').selectOption('python')
 
-    await expect(page.getByTestId('format-status')).toContainText('no formatter')
     await expect(page.getByTestId('format-status')).not.toContainText('Formatted')
   })
 })

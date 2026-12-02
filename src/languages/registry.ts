@@ -293,6 +293,8 @@ export const FORMAT_SPECS: Partial<Record<LanguageId, FormatSpec>> = {
   javascript: { formatter: 'prettier', fileName: 'source.js' },
   json: { formatter: 'prettier', fileName: 'source.json' },
   css: { formatter: 'prettier', fileName: 'source.css' },
+  // Prettier does not read Python, so Python is formatted by Ruff.
+  python: { formatter: 'ruff', fileName: 'source.py' },
 }
 
 /** The formatter a language names, or null when it names none. */

@@ -22,6 +22,7 @@
  * read this map, so they can never disagree about what the site ships.
  */
 import { PRETTIER_ASSETS } from '../src/languages/prettier'
+import { RUFF_ASSETS } from '../src/languages/ruff'
 
 export const ASSETS: Record<string, string> = {
   'codetint/wasm/web-tree-sitter.wasm': 'node_modules/web-tree-sitter/web-tree-sitter.wasm',
@@ -38,6 +39,8 @@ export const ASSETS: Record<string, string> = {
   [PRETTIER_ASSETS.typescript]: 'node_modules/prettier/plugins/typescript.mjs',
   [PRETTIER_ASSETS.babel]: 'node_modules/prettier/plugins/babel.mjs',
   [PRETTIER_ASSETS.postcss]: 'node_modules/prettier/plugins/postcss.mjs',
+  [RUFF_ASSETS.glue]: 'vendor/ruff/ruff_fmt_bg.js',
+  [RUFF_ASSETS.wasm]: 'vendor/ruff/ruff_fmt_bg.wasm',
   'codetint/queries/nvim/ecma__highlights.scm': 'prototypes/queries/nvim/ecma__highlights.scm',
   'codetint/queries/nvim/typescript__highlights.scm':
     'prototypes/queries/nvim/typescript__highlights.scm',

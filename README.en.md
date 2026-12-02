@@ -39,8 +39,8 @@ How each number was measured, the failures that remain and the trade-offs behind
 
 - **Browser only, in a worker**: tree-sitter grammars compiled to wasm parse inside a Web Worker, so analysis never blocks typing.
 - **Three separate query stacks**: tinting, outline and findings each read their own queries, and the analysis core knows nothing about any one language; language-specific node names live only in `src/core/queries/authored/*.scm` and `src/languages/`.
-- **Formatting is separate from analysis**: Prettier's standalone build is fetched on demand, and only when you click Format. Python names no formatter yet, and the Format button says so rather than failing.
-- **Cacheable assets**: grammars, query files and Prettier parts go into the Cache API and a service worker precaches the app shell, so a used language still works offline.
+- **Formatting is separate from analysis**: the formatter's bundle is fetched on demand, and only when you click Format. Prettier formats TypeScript, TSX/JSX, JavaScript and JSON; Ruff, whose formatter is Black-compatible, formats Python.
+- **Cacheable assets**: grammars, query files and formatter bundles go into the Cache API and a service worker precaches the app shell, so a used language still works offline.
 - Palettes are data (`src/palette/`) and interface strings live in `src/i18n/`; the domain vocabulary is in [GLOSSARY.md](GLOSSARY.md) and the review rules in [CODING_STANDARDS.md](CODING_STANDARDS.md).
 
 ## Running it locally
