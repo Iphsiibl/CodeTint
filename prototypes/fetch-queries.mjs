@@ -21,6 +21,7 @@ const SETS = {
       'tsx/highlights.scm', 'tsx/locals.scm', 'tsx/tags.scm',
       'javascript/highlights.scm', 'javascript/locals.scm', 'javascript/tags.scm',
       'json/highlights.scm', 'json/locals.scm',
+      'python/highlights.scm', 'python/locals.scm',
       'css/highlights.scm', 'css/locals.scm',
       'html/highlights.scm', 'html/injections.scm', 'html/locals.scm',
       'markdown/highlights.scm', 'markdown/injections.scm',

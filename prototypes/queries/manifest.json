@@ -68,6 +68,14 @@
         "bytes": 309,
         "inherits": []
       },
+      "python/highlights.scm": {
+        "bytes": 7178,
+        "inherits": []
+      },
+      "python/locals.scm": {
+        "bytes": 1186,
+        "inherits": []
+      },
       "css/highlights.scm": {
         "bytes": 1351,
         "inherits": []

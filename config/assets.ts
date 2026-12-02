@@ -31,6 +31,7 @@ export const ASSETS: Record<string, string> = {
   'codetint/wasm/javascript.wasm':
     'node_modules/tree-sitter-javascript/tree-sitter-javascript.wasm',
   'codetint/wasm/json.wasm': 'node_modules/tree-sitter-json/tree-sitter-json.wasm',
+  'codetint/wasm/python.wasm': 'node_modules/tree-sitter-python/tree-sitter-python.wasm',
   [PRETTIER_ASSETS.standalone]: 'node_modules/prettier/standalone.mjs',
   [PRETTIER_ASSETS.estree]: 'node_modules/prettier/plugins/estree.mjs',
   [PRETTIER_ASSETS.typescript]: 'node_modules/prettier/plugins/typescript.mjs',
@@ -45,6 +46,9 @@ export const ASSETS: Record<string, string> = {
     'prototypes/queries/nvim/javascript__highlights.scm',
   'codetint/queries/nvim/javascript__locals.scm': 'prototypes/queries/nvim/javascript__locals.scm',
   'codetint/queries/nvim/json__highlights.scm': 'prototypes/queries/nvim/json__highlights.scm',
+  'codetint/queries/helix/python__highlights.scm':
+    'prototypes/queries/helix/python__highlights.scm',
+  'codetint/queries/helix/python__locals.scm': 'prototypes/queries/helix/python__locals.scm',
   'codetint/queries/authored/typescript.scm': 'src/core/queries/authored/typescript.scm',
   'codetint/queries/authored/jsx.scm': 'src/core/queries/authored/jsx.scm',
   'codetint/queries/authored/javascript.scm': 'src/core/queries/authored/javascript.scm',
@@ -58,6 +62,9 @@ export const ASSETS: Record<string, string> = {
     'src/core/queries/authored/javascript-findings.scm',
   'codetint/queries/authored/json.scm': 'src/core/queries/authored/json.scm',
   'codetint/queries/authored/json-outline.scm': 'src/core/queries/authored/json-outline.scm',
+  'codetint/queries/authored/python.scm': 'src/core/queries/authored/python.scm',
+  'codetint/queries/authored/python-outline.scm': 'src/core/queries/authored/python-outline.scm',
+  'codetint/queries/authored/python-findings.scm': 'src/core/queries/authored/python-findings.scm',
 }
 
 /**

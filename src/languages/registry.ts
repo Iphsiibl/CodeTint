@@ -228,6 +228,24 @@ export const GRAMMARS: Record<LanguageId, GrammarSpec> = {
     findingQueries: [],
     restrictions: JSON_RESTRICTIONS,
   },
+  python: {
+    id: 'python',
+    label: 'Python',
+    wasm: 'codetint/wasm/python.wasm',
+    // The community set is Helix's, not nvim-treesitter's: nvim's Python
+    // `highlights.scm` does not compile against tree-sitter-python 0.25.0, and
+    // its nine `#lua-match?` predicates use six Lua patterns that the rewrite
+    // table does not know. Helix's set compiles clean and uses no Lua
+    // predicate at all (evidence report, section 2).
+    tintQueries: [
+      'codetint/queries/helix/python__highlights.scm',
+      'codetint/queries/helix/python__locals.scm',
+      'codetint/queries/authored/python.scm',
+    ],
+    outlineQueries: ['codetint/queries/authored/python-outline.scm'],
+    findingQueries: ['codetint/queries/authored/python-findings.scm'],
+    restrictions: {},
+  },
 }
 
 export const LANGUAGE_IDS = Object.keys(GRAMMARS) as LanguageId[]

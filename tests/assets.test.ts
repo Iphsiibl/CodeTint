@@ -37,4 +37,19 @@ describe('the asset map', () => {
       )
     }
   })
+
+  it('ships the vendored community query sets', () => {
+    // The community sets are vendored files rather than packages, so nothing
+    // but this test says that they are still shipped. A language whose set
+    // is missing simply has no rules, and nothing fails.
+    const served = Object.keys(ASSETS)
+    for (const path of [
+      'codetint/queries/nvim/ecma__highlights.scm',
+      'codetint/queries/nvim/ecma__locals.scm',
+      'codetint/queries/helix/python__highlights.scm',
+      'codetint/queries/helix/python__locals.scm',
+    ]) {
+      expect(served, path).toContain(path)
+    }
+  })
 })

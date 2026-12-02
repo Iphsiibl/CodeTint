@@ -1,0 +1,146 @@
+[
+  {
+    "text": "os",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the module an import statement imports from"
+  },
+  {
+    "text": "pathlib",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the module a from-import comes from"
+  },
+  {
+    "text": "Path",
+    "occurrence": 0,
+    "role": "import",
+    "why": "the name a from-import binds"
+  },
+  {
+    "text": "DEFAULT_LIMIT",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "a constant binding is a variable"
+  },
+  {
+    "text": "read_source",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of a function"
+  },
+  {
+    "text": "path",
+    "occurrence": 0,
+    "role": "parameter",
+    "why": "a function parameter"
+  },
+  {
+    "text": "limit",
+    "occurrence": 0,
+    "role": "parameter",
+    "why": "a function parameter"
+  },
+  {
+    "text": "DEFAULT_LIMIT",
+    "occurrence": 1,
+    "role": "variable",
+    "why": "the default value of a parameter"
+  },
+  {
+    "text": "None",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "a return annotation names the type of nothing"
+  },
+  {
+    "text": "text",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "a local binding"
+  },
+  {
+    "text": "Path",
+    "occurrence": 1,
+    "role": "type-reference",
+    "why": "a capitalised name names a class"
+  },
+  {
+    "text": "read_text",
+    "occurrence": 0,
+    "role": "call",
+    "why": "the method at its call site"
+  },
+  {
+    "text": "len",
+    "occurrence": 0,
+    "role": "call",
+    "why": "a builtin at its call site"
+  },
+  {
+    "text": "ValueError",
+    "occurrence": 0,
+    "role": "type-reference",
+    "why": "a capitalised name names a class"
+  },
+  {
+    "text": "Cache",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of a class"
+  },
+  {
+    "text": "__init__",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of a method"
+  },
+  {
+    "text": "self",
+    "occurrence": 0,
+    "role": "variable",
+    "why": "the receiver of a member access, as `this` is in the other languages"
+  },
+  {
+    "text": "_entries",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a member an object is read through"
+  },
+  {
+    "text": "get",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of a method"
+  },
+  {
+    "text": "key",
+    "occurrence": 0,
+    "role": "parameter",
+    "why": "a function parameter"
+  },
+  {
+    "text": "property",
+    "occurrence": 0,
+    "role": "property",
+    "why": "a decorator is an attribute of the definition it decorates"
+  },
+  {
+    "text": "size",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of a property"
+  },
+  {
+    "text": "名前",
+    "occurrence": 0,
+    "role": "definition",
+    "why": "the name of a function, in a name Python allows"
+  },
+  {
+    "text": "値",
+    "occurrence": 0,
+    "role": "parameter",
+    "why": "a parameter, in a name Python allows"
+  }
+]

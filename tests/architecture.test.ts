@@ -38,7 +38,7 @@ describe('the analysis core', () => {
     // particular language is spelled (CODING_STANDARDS, rule 5). Forbid the
     // shapes, not one spelling: a language named in code, a keyword table, a
     // keyword alternation, a markup signal, or a data format's parser.
-    const languageName = /(['"`])(?:typescript|tsx|javascript|json)\1/i
+    const languageName = /(['"`])(?:typescript|tsx|javascript|json|python)\1/i
     const keywordTable =
       /new Set\(\s*\[[^\]]*'(?:const|let|var|implements|declare|readonly|satisfies|keyof|infer|abstract)'/s
     const keywordAlternation = /\\b\(\?:[^)]*\|/

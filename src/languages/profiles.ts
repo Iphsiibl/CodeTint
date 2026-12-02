@@ -136,6 +136,40 @@ export const DETECTION_PROFILES: readonly DetectionProfile[] = [
       },
     ],
   },
+  {
+    language: 'python',
+    maximum: 20,
+    // A source has to hold at least one construct that only Python has, or
+    // it is not Python: a `def`, a class with a colon or a bracket, a
+    // `from ... import ...`, or an import that ends its line. The gate is
+    // what keeps the profile from taking a file that merely mentions a
+    // Python word.
+    requires:
+      '\\bdef\\s+[A-Za-z_]|\\bclass\\s+[A-Za-z_]\\w*\\s*[( :]|\\bfrom\\s+[\\w.]+\\s+import\\b|\\bimport\\s+[A-Za-z_][\\w.]*(\\s+as\\s+[A-Za-z_]\\w*)?[ \\t]*(\\r?\\n|$)',
+    signals: [
+      { kind: 'count', pattern: '\\bdef\\s+[A-Za-z_]', weight: 6, cap: 2 },
+      { kind: 'count', pattern: '\\bclass\\s+[A-Za-z_]\\w*\\s*[( :]', weight: 6, cap: 1 },
+      { kind: 'count', pattern: '\\bfrom\\s+[\\w.]+\\s+import\\b', weight: 5, cap: 1 },
+      // An import that ends its line is Python's: a JavaScript one names a
+      // module after it, and a TypeScript one names a binding in brackets.
+      {
+        kind: 'count',
+        pattern: '\\bimport\\s+[A-Za-z_][\\w.]*(\\s+as\\s+[A-Za-z_]\\w*)?[ \\t]*(\\r?\\n|$)',
+        weight: 4,
+        cap: 1,
+      },
+      { kind: 'count', pattern: '->\\s*[A-Za-z_\\[]', weight: 3, cap: 1 },
+      { kind: 'count', pattern: '\\bself\\b', weight: 2, cap: 1 },
+      {
+        kind: 'count',
+        pattern: '\\b(?:elif|except|finally|lambda|nonlocal|yield|assert|raise|del|pass)\\b',
+        weight: 2,
+        cap: 2,
+      },
+      { kind: 'count', pattern: '\\b(?:None|True|False)\\b', weight: 1, cap: 2 },
+      { kind: 'count', pattern: '\\bprint\\s*\\(', weight: 1, cap: 1 },
+    ],
+  },
 ]
 
 /**

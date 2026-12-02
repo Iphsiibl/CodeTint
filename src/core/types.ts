@@ -38,9 +38,9 @@ export type SemanticRole = (typeof SEMANTIC_ROLES)[number]
 /**
  * The languages CodeTint can analyse.
  *
- * The v1 product ships four. The other one arrives with its own ticket, and
- * this union grows with it. TSX is the TypeScript grammar with JSX: there is
- * no separate JSX language, because there is no separate JSX grammar.
+ * The v1 product ships four. Python is the fifth, and this union grows with
+ * every language that lands. TSX is the TypeScript grammar with JSX: there
+ * is no separate JSX language, because there is no separate JSX grammar.
  * JavaScript has a grammar of its own, because its node names differ from
  * the TypeScript ones and its rules are its own. JSON has a small grammar of
  * its own as well: the JSON grammar has no identifiers at all.

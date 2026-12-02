@@ -110,3 +110,29 @@ upstream query sources and are not modified — except by the load-time rewrite 
 
 The vendored wasm files are release artefacts of `tree-sitter-grammars/*` (MIT)
 and `tree-sitter-yaml` (MIT), pinned to the versions listed above.
+
+### The Python query sets ship with the product
+
+The Python language's community query set is Helix's, and it is the one set
+under `queries/helix/` that the site itself serves: `queries/helix/python__highlights.scm`
+and `queries/helix/python__locals.scm` are the two files the Python tint stack
+loads, and they are fetched on demand like every other runtime asset.
+
+They are vendored here, byte for byte, from
+
+| file | upstream | bytes | SHA-256 |
+|---|---|---|---|
+| `queries/helix/python__highlights.scm` | `helix-editor/helix` → `runtime/queries/python/highlights.scm` | 7,178 | `409de5d66392c8a45dc6ea6e796680a9a7574c40cdbb4028b3ff131bb1855438` |
+| `queries/helix/python__locals.scm` | `helix-editor/helix` → `runtime/queries/python/locals.scm` | 1,186 | `0dd4ff27a89515026c29413ab7c3facd1b187d719358c2148e181c13f00af38d` |
+
+and are licensed by Helix under the Mozilla Public License 2.0, the same
+licence as the rest of `queries/helix/`. `node fetch-queries.mjs` fetches them
+again, so the vendored copy can be checked against upstream at any time.
+
+They are Helix's rather than nvim-treesitter's because nvim's Python
+`highlights.scm` does not compile against `tree-sitter-python` 0.25.0 — it
+names a node the grammar does not have (`Bad node name 'except'`) — and because
+its nine `#lua-match?` predicates use six Lua patterns, none of which the
+product's rewrite table knows, two of them being Lua character classes with no
+JavaScript equivalent. The evidence report measures both claims.
+

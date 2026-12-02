@@ -1,0 +1,32 @@
+{
+  "deep-nesting": {
+    "severity": "warning",
+    "kind": "smell",
+    "facts": { "actual": 4, "limit": 4 },
+    "span": "if value > 3"
+  },
+  "long-line": {
+    "severity": "info",
+    "kind": "smell",
+    "facts": { "actual": 124, "limit": 120 },
+    "span": "long_line ="
+  },
+  "long-function": {
+    "severity": "info",
+    "kind": "smell",
+    "facts": { "actual": 161, "limit": 150 },
+    "span": "def long_function"
+  },
+  "long-parameter-list": {
+    "severity": "warning",
+    "kind": "smell",
+    "facts": { "actual": 7, "limit": 6 },
+    "span": "seven"
+  },
+  "todo-comment": {
+    "severity": "info",
+    "kind": "marker",
+    "facts": {},
+    "span": "TODO"
+  }
+}

@@ -13,6 +13,7 @@ import { describe, expect, it } from 'vitest'
 import { analyze } from '../src/core/analyze'
 import type { AnalysisResult } from '../src/core/types'
 import { TYPESCRIPT_MODULE } from './fixtures/typescript-module'
+import { PYTHON_MODULE } from './fixtures/python-module'
 import { getGrammar } from './helpers/grammar'
 
 const JAVASCRIPT_MODULE = readFileSync(join(__dirname, 'fixtures', 'javascript-module.js'), 'utf8')
@@ -119,5 +120,61 @@ describe('language detection through analyze', () => {
     expect(result.diagnostics.some((diagnostic) => diagnostic.code === 'language.unknown')).toBe(
       false,
     )
+  })
+})
+
+describe('Python and the languages it must not take', () => {
+  it('detects Python from its own syntax', () => {
+    const detection = detectionOf(analyze(PYTHON_MODULE, 'auto', getGrammar('python')))
+
+    expect(detection.language).toBe('python')
+    expect(detection.confidence).toBeGreaterThan(0.5)
+  })
+
+  it('does not take a file that belongs to another language', () => {
+    // Detection is where a new language quietly steals another one's files.
+    // Each of the other languages is detected as itself, and Python is
+    // nowhere near it.
+    const cases = [
+      { source: TYPESCRIPT_MODULE, language: 'typescript' as const },
+      { source: TSX_MODULE, language: 'tsx' as const },
+      { source: JAVASCRIPT_MODULE, language: 'javascript' as const },
+      { source: JSON_SOURCE, language: 'json' as const },
+    ]
+
+    for (const { source, language } of cases) {
+      const detection = detectionOf(analyze(source, 'auto', getGrammar(language)))
+
+      expect(detection.language, language).toBe(language)
+      const python = detection.alternatives.find((candidate) => candidate.language === 'python')
+      expect(python?.confidence ?? 0, language).toBeLessThan(detection.confidence)
+    }
+  })
+
+  it('reports no language for a file that only mentions a Python word', () => {
+    // `self` is a convention, not a syntax: a file that holds nothing else
+    // Python has no language of its own.
+    const detection = detectionOf(analyze('self.value = 1\n', 'auto'))
+
+    expect(detection.language).toBeNull()
+  })
+
+  it('does not take a file that belongs to a language that has not landed', () => {
+    // YAML, CSS and HTML have no profile of their own yet, so a file of
+    // either is no language's - and certainly not Python's. The assertion is
+    // about Python alone, so it stays true when those languages land.
+    const sources = [
+      'name: codetint\nitems:\n  - one\n  - two\n',
+      '.a {\n  color: red;\n}\n',
+      '<div class="card">\n  <p>hello</p>\n</div>\n',
+    ]
+
+    for (const source of sources) {
+      const detection = detectionOf(analyze(source, 'auto'))
+
+      expect(detection.language).not.toBe('python')
+      const python = detection.alternatives.find((candidate) => candidate.language === 'python')
+      expect(python?.confidence ?? 0, source).toBe(0)
+    }
   })
 })

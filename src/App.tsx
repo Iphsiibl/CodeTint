@@ -143,6 +143,17 @@ export default function App() {
     setShareState({ kind: 'idle' })
   }, [source, language, paletteId])
 
+  // What the last format did says nothing about another language. A reader
+  // who formats TypeScript and then reads Python must not be told
+  // "Formatted." about a language that has no formatter at all - the reason
+  // belongs on the screen instead. A format that is still running is about
+  // the language it started with, so it is let go of too.
+  useEffect(() => {
+    formatRequestId.current += 1
+    setFormatState('idle')
+    setFormatDiagnostics([])
+  }, [result?.language])
+
   // The document's language is interface text too, and it tells a screen
   // reader which voice to use.
   useEffect(() => {

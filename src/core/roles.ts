@@ -118,7 +118,11 @@ export const CAPTURE_RULES: ReadonlyArray<{
   { capture: 'property.key', role: 'property', tier: 76 },
   { capture: 'variable.member', role: 'property', tier: 70 },
   { capture: 'property', role: 'property', tier: 70 },
-  { capture: 'attribute', role: 'property', tier: 70 },
+  // An attribute is what a decorator and a markup attribute have in common:
+  // it is applied to the thing it decorates. The tier has to outrank the
+  // community sets' own reading of a decorator as a function, or a language's
+  // own rules could not say what a decorator is.
+  { capture: 'attribute', role: 'property', tier: 76 },
 
   // ---- variables ------------------------------------------------------------------
   { capture: 'constant', role: 'variable', tier: 62 },

@@ -508,8 +508,7 @@ test.describe('JavaScript', () => {
   })
 })
 
-const JSON_SNIPPET = `{
-  "name": "codetint",
+const JSON_SNIPPET = `{  "name": "codetint",
   "version": 1,
   "private": true,
   "license": null,
@@ -564,6 +563,108 @@ test.describe('JSON', () => {
     await page.getByTestId('format-button').click()
     await expect(page.getByTestId('format-status')).toContainText('Formatted')
     await expect(page.getByTestId('source-input')).toHaveValue(FORMATTED_JSON)
+  })
+})
+
+const PYTHON_SNIPPET = `import os
+from pathlib import Path
+
+DEFAULT_LIMIT = 1024
+
+
+def read_source(path: str, limit: int = DEFAULT_LIMIT) -> str:
+    """Read a source file into memory."""
+    return Path(path).read_text(encoding="utf8")
+
+
+class Cache:
+    """A small cache of source files."""
+
+    def __init__(self) -> None:
+        self._entries: dict[str, str] = {}
+
+    def get(self, key: str) -> str:
+        return self._entries[key]
+
+    @property
+    def size(self) -> int:
+        return len(self._entries)
+`
+
+test.describe('Python', () => {
+  test('colours a Python file by role', async ({ page }) => {
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('python')
+    await page.getByTestId('source-input').fill(PYTHON_SNIPPET)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    // The import, the definition and the call are three different roles, so
+    // the reader can tell them apart.
+    const imported = page.locator('.segment[data-role="import"]', { hasText: 'pathlib' })
+    await expect(imported.first()).toBeVisible()
+
+    const definition = page.locator('.segment[data-role="definition"]', { hasText: 'read_source' })
+    await expect(definition.first()).toBeVisible()
+
+    const call = page.locator('.segment[data-role="call"]', { hasText: 'read_text' })
+    await expect(call.first()).toBeVisible()
+
+    // The outline lists what the file defines: a function, a class, a method
+    // and a property.
+    await expect(outlineEntry(page, 'read_source')).toBeVisible()
+    await expect(outlineEntry(page, 'Cache')).toBeVisible()
+    await expect(outlineEntry(page, 'get')).toBeVisible()
+    await expect(outlineEntry(page, 'size')).toBeVisible()
+  })
+
+  test('pulls the Python grammar only when Python is read', async ({ page }) => {
+    const requests: string[] = []
+    page.on('request', (request) => requests.push(request.url()))
+
+    await openApp(page)
+
+    // The page itself carries no grammar: nothing has been pasted yet.
+    expect(
+      requests.find((url) => url.includes('/codetint/wasm/python.wasm')),
+      'the page load does not pull the grammar',
+    ).toBeUndefined()
+
+    await page.getByTestId('source-input').fill(PYTHON_SNIPPET)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    expect(
+      requests.find((url) => url.includes('/codetint/wasm/python.wasm')),
+      'the grammar is fetched as a file of its own',
+    ).toBeDefined()
+  })
+
+  test('says that this language has no formatter, on screen', async ({ page }) => {
+    // A language with no formatter is a first-class state, not an error: the
+    // button is disabled and the reason is where the reader can read it.
+    await openApp(page)
+    await page.getByTestId('language-select').selectOption('python')
+    await page.getByTestId('source-input').fill(PYTHON_SNIPPET)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await expect(page.getByTestId('format-button')).toBeDisabled()
+    await expect(page.getByTestId('format-status')).toContainText('no formatter')
+  })
+
+  test('does not say "Formatted." about a language that has no formatter', async ({ page }) => {
+    // The verdict of the last format is about the language it was applied to.
+    // A reader who formats TypeScript and then reads Python must be told
+    // why Python cannot be formatted, not that something was formatted.
+    await openApp(page)
+    await page.getByTestId('source-input').fill(MESSY_SOURCE)
+    await expect(page.getByTestId('status')).toContainText('Ready')
+
+    await page.getByTestId('format-button').click()
+    await expect(page.getByTestId('format-status')).toContainText('Formatted')
+
+    await page.getByTestId('language-select').selectOption('python')
+
+    await expect(page.getByTestId('format-status')).toContainText('no formatter')
+    await expect(page.getByTestId('format-status')).not.toContainText('Formatted')
   })
 })
 
